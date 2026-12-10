@@ -72,7 +72,7 @@ func TestRevealRelClearsExplorerSearch(t *testing.T) {
 	a.treeQuery = "安静"
 	tt := ui.NewTester(a.view, 900, 500)
 	tt.Frame()
-	if _, ok := tt.Find("app.js"); ok {
+	if filteredIncludes(a, filepath.Join("scripts", "app.js")) {
 		t.Fatal("the search fixture did not filter app.js out")
 	}
 
@@ -101,7 +101,7 @@ func TestSelectRelRevealsFilteredFile(t *testing.T) {
 	delete(a.openDirs, "scripts")
 	tt := ui.NewTester(a.view, 900, 500)
 	tt.Frame()
-	if _, ok := tt.Find("app.js"); ok {
+	if filteredIncludes(a, filepath.Join("scripts", "app.js")) {
 		t.Fatal("the search fixture did not filter app.js out")
 	}
 
@@ -160,4 +160,20 @@ func TestSelectFolderScrollsIntoView(t *testing.T) {
 	if got := a.explorer.TreeScroll.Y; got >= before {
 		t.Fatalf("revealing the top folder did not scroll up: before=%v after=%v", before, got)
 	}
+}
+
+// filteredIncludes reports whether the Explorer search results list rel.
+func filteredIncludes(a *app, rel string) bool {
+	notes, assets := a.filteredFiles()
+	for _, n := range notes {
+		if n.Rel == rel {
+			return true
+		}
+	}
+	for _, f := range assets {
+		if f.Rel == rel {
+			return true
+		}
+	}
+	return false
 }
