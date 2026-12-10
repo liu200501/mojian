@@ -166,14 +166,14 @@ func TestProjectChip(t *testing.T) {
 	if tt.HasText("2 files") || tt.HasText("1 file") {
 		t.Fatal("the project chip still shows a file count")
 	}
-	if err := tt.Click("Switch project: Quiet"); err != nil {
+	if err := tt.Click("切换项目：Quiet"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if !tt.HasText("PROJECTS") {
+	if !tt.HasText("项目") {
 		t.Fatalf("no project popover: %q", tt.Texts())
 	}
-	if !tt.HasText("Open Folder…") {
+	if !tt.HasText("打开文件夹…") {
 		t.Fatal("the project popover has no Open Folder")
 	}
 }
@@ -200,14 +200,14 @@ func TestCloseRemoteProjectReleasesLastConnection(t *testing.T) {
 
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if err := tt.Click("Switch project: app"); err != nil {
+	if err := tt.Click("切换项目：app"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if _, ok := tt.Find("Remove project /srv/app"); !ok {
+	if _, ok := tt.Find("移除项目 /srv/app"); !ok {
 		t.Fatalf("the remote project row has no remove button: %q", tt.Texts())
 	}
-	if err := tt.Click("Remove project /srv/app"); err != nil {
+	if err := tt.Click("移除项目 /srv/app"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -268,14 +268,14 @@ func TestCloseLocalProjectSwitchesToRecent(t *testing.T) {
 
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if err := tt.Click("Switch project: Active"); err != nil {
+	if err := tt.Click("切换项目：Active"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if _, ok := tt.Find("Remove project " + active); !ok {
+	if _, ok := tt.Find("移除项目 " + active); !ok {
 		t.Fatalf("the local project row has no remove button: %q", tt.Texts())
 	}
-	if err := tt.Click("Remove project " + active); err != nil {
+	if err := tt.Click("移除项目 " + active); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -323,11 +323,11 @@ func TestRemoveUnloadedRecentProject(t *testing.T) {
 
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if err := tt.Click("Switch project: Active"); err != nil {
+	if err := tt.Click("切换项目：Active"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if err := tt.Click("Remove project " + old); err != nil {
+	if err := tt.Click("移除项目 " + old); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -402,11 +402,11 @@ func TestEmptyExplorerPromptIsCentered(t *testing.T) {
 	a := &app{workspace: &workspace{store: s, treeOpen: true, openDirs: map[string]bool{}}}
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	header, ok := tt.Find("Explorer")
+	header, ok := tt.Find("资源管理器")
 	if !ok {
 		t.Fatalf("no Explorer header: %q", tt.Texts())
 	}
-	prompt, ok := tt.Find("No files here")
+	prompt, ok := tt.Find("这里没有文件")
 	if !ok {
 		t.Fatalf("no empty prompt: %q", tt.Texts())
 	}

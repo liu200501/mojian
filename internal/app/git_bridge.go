@@ -81,7 +81,7 @@ func (r serverGitRunner) Run(dir string, args ...string) (string, error) {
 
 func (r serverGitRunner) RunWithStdin(dir, stdin string, args ...string) (string, error) {
 	if r.client == nil {
-		return "", errors.New("remote server disconnected")
+		return "", errors.New("远程服务器已断开")
 	}
 	cmd := append([]string{"git", "-C", dir}, args...)
 	env := []string{"GIT_PAGER=cat", "GIT_TERMINAL_PROMPT=0", "GIT_OPTIONAL_LOCKS=0", "LC_ALL=C"}
@@ -92,7 +92,7 @@ func (r serverGitRunner) RunWithStdin(dir, stdin string, args ...string) (string
 	if res.Code != 0 {
 		msg := strings.TrimSpace(res.Stderr)
 		if msg == "" {
-			msg = "git failed"
+			msg = "git 执行失败"
 		}
 		return res.Stdout, errors.New(msg)
 	}
@@ -101,7 +101,7 @@ func (r serverGitRunner) RunWithStdin(dir, stdin string, args ...string) (string
 
 func (r serverGitRunner) RealPath(path string) (string, error) {
 	if r.client == nil {
-		return "", errors.New("remote server disconnected")
+		return "", errors.New("远程服务器已断开")
 	}
 	res, err := r.client.Exec("", []string{"sh", "-c", `cd "$1" && pwd -P`, "sh", path}, nil, 5*time.Second)
 	if err != nil {
@@ -110,7 +110,7 @@ func (r serverGitRunner) RealPath(path string) (string, error) {
 	if res.Code != 0 {
 		msg := strings.TrimSpace(res.Stderr)
 		if msg == "" {
-			msg = "pwd failed"
+			msg = "读取工作目录失败"
 		}
 		return "", errors.New(msg)
 	}
@@ -121,7 +121,7 @@ func (r serverGitRunner) RealPath(path string) (string, error) {
 
 func (r serverGitRunner) Readlink(dir, rel string) (string, error) {
 	if r.client == nil {
-		return "", errors.New("remote server disconnected")
+		return "", errors.New("远程服务器已断开")
 	}
 	res, err := r.client.Exec(dir, []string{"readlink", "--", rel}, nil, 5*time.Second)
 	if err != nil {
@@ -135,7 +135,7 @@ func (r serverGitRunner) Readlink(dir, rel string) (string, error) {
 
 func (r serverGitRunner) ReadFile(dir, rel string, limit int) ([]byte, error) {
 	if r.client == nil {
-		return nil, errors.New("remote server disconnected")
+		return nil, errors.New("远程服务器已断开")
 	}
 	data, err := r.client.ReadFile(path.Join(dir, rel))
 	if err != nil {
@@ -188,7 +188,7 @@ func (a *app) SwitchBranch(root, name string) error {
 	if err := a.branchReady(root); err != nil {
 		return err
 	}
-	a.runBranchChange("switching to "+name, func(r gitpage.Runner) error {
+	a.runBranchChange("切换到 "+name, func(r gitpage.Runner) error {
 		return gitpage.SwitchBranch(r, root, name)
 	})
 	return nil
@@ -200,7 +200,7 @@ func (a *app) CreateBranch(root, name string) error {
 	if err := a.branchReady(root); err != nil {
 		return err
 	}
-	a.runBranchChange("creating "+name, func(r gitpage.Runner) error {
+	a.runBranchChange("创建 "+name, func(r gitpage.Runner) error {
 		return gitpage.CreateBranch(r, root, name)
 	})
 	return nil
@@ -210,13 +210,13 @@ func (a *app) CreateBranch(root, name string) error {
 // the branch would overwrite the file those edits belong to.
 func (a *app) branchReady(root string) error {
 	if a.branch.loading {
-		return errors.New("A branch change is already in progress.")
+		return errors.New("已有分支切换正在进行。")
 	}
 	if root == "" {
-		return errors.New("This folder is not a Git repository.")
+		return errors.New("这个文件夹不是 Git 仓库。")
 	}
 	if a.dirtyNotes() > 0 {
-		return errors.New("Save or discard your edits before switching branches.")
+		return errors.New("切换分支前请先保存或放弃修改。")
 	}
 	return nil
 }

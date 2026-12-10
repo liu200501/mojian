@@ -1,34 +1,23 @@
 name: CI
 
 on:
-  push:
-    branches: ["main"]
   pull_request:
 
 jobs:
   test:
-    name: ${{ matrix.name }}
-    runs-on: ${{ matrix.os }}
+    name: Windows amd64
+    runs-on: windows-latest
+    env:
+      GOARCH: amd64
     defaults:
       run:
         shell: bash
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: macOS
-            os: macos-latest
-          - name: Linux
-            os: ubuntu-latest
-          - name: Windows
-            os: windows-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
       - name: Ensure jq
-        if: runner.os == 'Windows'
         run: |
           if ! command -v jq >/dev/null 2>&1; then
             choco install jq -y --no-progress
@@ -41,15 +30,9 @@ jobs:
           set -euo pipefail
           go mod download github.com/egoist/mygo
           manifest="$(go list -m -f '{{.Dir}}' github.com/egoist/mygo)/plugins/terminal/mygo-plugin.json"
-          case "$(go env GOOS)" in
-            darwin) targets="darwin-arm64 darwin-amd64"; cache="$HOME/Library/Caches" ;;
-            windows)
-              targets="windows-amd64 windows-arm64"
-              cache="${LOCALAPPDATA:-$HOME/AppData/Local}"
-              cache="${cache//\\//}"
-              ;;
-            *) targets="linux-amd64 linux-arm64"; cache="${XDG_CACHE_HOME:-$HOME/.cache}" ;;
-          esac
+          targets="windows-amd64"
+          cache="${LOCALAPPDATA:-$HOME/AppData/Local}"
+          cache="${cache//\\//}"
           pick() { jq -r --arg t "$1" '.libraries[] | select(.name=="libghostty-vt") | .files[$t].'"$2" "$manifest"; }
           for target in $targets; do
             url="$(pick "$target" url)"

@@ -93,7 +93,7 @@ func TestPasteWithTextOnlyClipboardDoesNotMoveCut(t *testing.T) {
 	a.copySelectionTo(py.Rel, true)
 	a.pasteInto("Ideas")
 
-	if a.err != "the clipboard has no files" {
+	if a.err != "剪贴板里没有文件" {
 		t.Fatalf("paste error = %q, want the no-files error", a.err)
 	}
 	if _, err := os.Stat(filepath.Join(a.store.Dir, "scripts", "tasks.py")); err != nil {

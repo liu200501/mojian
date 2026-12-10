@@ -139,7 +139,7 @@ func TestLSPServersSettingsRoundTripAndStatusModal(t *testing.T) {
 	a.openLSPStatus()
 	tt.Frame()
 
-	if !tt.HasText("Language Servers") || !tt.HasText("gopls") || !tt.HasText("[stderr] missing go.mod") {
+	if !tt.HasText("语言服务") || !tt.HasText("gopls") || !tt.HasText("[stderr] missing go.mod") {
 		t.Fatalf("expected LSP status and logs in modal, texts=%v", tt.Texts())
 	}
 }

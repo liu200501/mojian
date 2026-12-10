@@ -30,16 +30,16 @@ func TestSettingsSearchFindsRowsAndSwitchesPages(t *testing.T) {
 	if a.settings.Cat != settingsEditor {
 		t.Fatalf("page after searching line numbers: %d", a.settings.Cat)
 	}
-	if !a.settings.Hits["Line numbers"] {
+	if !a.settings.Hits["行号"] {
 		t.Fatalf("the row was not found: %v", a.settings.Hits)
 	}
-	if !tt.HasText("Line numbers") {
+	if !tt.HasText("行号") {
 		t.Fatalf("editor texts: %q", tt.Texts())
 	}
 	a.settings.Query = "no such setting"
 	tt.Frame()
 	tt.Frame()
-	if !tt.HasText("No settings match") {
+	if !tt.HasText("没有匹配的设置") {
 		t.Fatalf("empty search texts: %q", tt.Texts())
 	}
 	a.settings.Query = ""
@@ -55,7 +55,7 @@ func TestSettingsTextFollowsSystemTextScale(t *testing.T) {
 	a := newProjectApp(t)
 	normal := ui.NewTester(a.settingsWindowView, 720, 500)
 	normal.Frame()
-	before, ok := normal.Find("Startup, project and working tree")
+	before, ok := normal.Find("启动、项目和 Git 工作区")
 	if !ok {
 		t.Fatal("settings page detail is missing")
 	}
@@ -63,7 +63,7 @@ func TestSettingsTextFollowsSystemTextScale(t *testing.T) {
 		Preferences: ui.Preferences{TextScale: 2},
 	})
 	scaled.Frame()
-	after, ok := scaled.Find("Startup, project and working tree")
+	after, ok := scaled.Find("启动、项目和 Git 工作区")
 	if !ok {
 		t.Fatal("scaled settings page detail is missing")
 	}
@@ -79,7 +79,7 @@ func TestSettingsTogglesWriteTheSettingBack(t *testing.T) {
 	tt := ui.NewTester(a.settingsWindowView, 900, 640)
 	tt.Frame()
 	before := a.HideLineNumbers
-	if err := tt.Click("Line numbers toggle"); err != nil {
+	if err := tt.Click("行号 开关"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -87,7 +87,7 @@ func TestSettingsTogglesWriteTheSettingBack(t *testing.T) {
 		t.Fatalf("Line numbers did not change: %v", a.HideLineNumbers)
 	}
 	before = a.NoActiveLine
-	if err := tt.Click("Highlight active line toggle"); err != nil {
+	if err := tt.Click("高亮当前行 开关"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -97,7 +97,7 @@ func TestSettingsTogglesWriteTheSettingBack(t *testing.T) {
 	if a.EditorSoftWrap {
 		t.Fatal("soft wrap started on")
 	}
-	if err := tt.Click("Soft wrap code toggle"); err != nil {
+	if err := tt.Click("代码自动折行 开关"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -109,7 +109,7 @@ func TestSettingsTogglesWriteTheSettingBack(t *testing.T) {
 	if a.NoGitAutoRefresh {
 		t.Fatal("git refresh started off")
 	}
-	if err := tt.Click("Refresh when the window returns toggle"); err != nil {
+	if err := tt.Click("窗口回到前台时刷新 开关"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -124,7 +124,7 @@ func TestSettingsShortcutRecording(t *testing.T) {
 	a.settings.Cat = settingsKeyboard
 	tt := ui.NewTester(a.settingsWindowView, 900, 640)
 	tt.Frame()
-	if err := tt.Click("Shortcut for Save All"); err != nil {
+	if err := tt.Click("快捷键：全部保存"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -156,7 +156,7 @@ func TestSettingsCloseRestoresShowTabAccelerators(t *testing.T) {
 	a.settings.Recording = cmdSave.ID
 	for i := 1; i <= 9; i++ {
 		if got := a.menuAccel(showTabAccel(i)); got != "" {
-			t.Fatalf("Show Tab %d accelerator while recording = %q, want empty", i, got)
+			t.Fatalf("显示标签页 %d accelerator while recording = %q, want empty", i, got)
 		}
 	}
 
@@ -167,7 +167,7 @@ func TestSettingsCloseRestoresShowTabAccelerators(t *testing.T) {
 	}
 	for i := 1; i <= 9; i++ {
 		if got, want := a.menuAccel(showTabAccel(i)), showTabAccel(i); got != want {
-			t.Fatalf("Show Tab %d accelerator after close = %q, want %q", i, got, want)
+			t.Fatalf("显示标签页 %d accelerator after close = %q, want %q", i, got, want)
 		}
 	}
 }
@@ -197,7 +197,7 @@ func TestShowTabShortcutPrecedesConflictingCommand(t *testing.T) {
 	tt.Key(mods, key)
 	tt.Frame()
 	if a.active != 0 {
-		t.Fatalf("the conflicting command took precedence over Show Tab 1: active=%d", a.active)
+		t.Fatalf("the conflicting command took precedence over 显示标签页 1: active=%d", a.active)
 	}
 	if !second.Dirty() {
 		t.Fatal("the conflicting Save All command ran")
@@ -211,7 +211,7 @@ func TestShowTabMenuAcceleratorsYieldToShortcutRecording(t *testing.T) {
 	a.settings.Cat = settingsKeyboard
 	tt := ui.NewTester(a.settingsWindowView, 900, 640)
 	tt.Frame()
-	if err := tt.Click("Shortcut for Save All"); err != nil {
+	if err := tt.Click("快捷键：全部保存"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -222,14 +222,14 @@ func TestShowTabMenuAcceleratorsYieldToShortcutRecording(t *testing.T) {
 		t.Helper()
 		menu := a.menu()
 		for i := 1; i <= 9; i++ {
-			label := fmt.Sprintf("Show Tab %d", i)
+			label := fmt.Sprintf("显示标签页 %d", i)
 			want := showTabAccel(i)
 			if recording {
 				want = ""
 			}
 			found := false
 			for _, top := range menu.Items() {
-				if top.Label != "Tabs" {
+				if top.Label != "标签页" {
 					continue
 				}
 				for _, item := range top.Submenu {
@@ -322,7 +322,7 @@ func TestSettingsShortcutPersistenceAndConflict(t *testing.T) {
 	if got := a.commandAccel(cmdPalette); got != "" {
 		t.Fatalf("palette kept the taken keys: %q", got)
 	}
-	if !strings.Contains(a.settings.Notice, "Command Palette") {
+	if !strings.Contains(a.settings.Notice, "命令面板") {
 		t.Fatalf("conflict notice: %q", a.settings.Notice)
 	}
 	a.shortcutKeys = nil
@@ -359,14 +359,14 @@ func TestSettingsHostRemoveButtons(t *testing.T) {
 	a.settings.Cat = settingsHosts
 	tt := ui.NewTester(a.settingsWindowView, 900, 640)
 	tt.Frame()
-	if err := tt.Click("Remove server Dev (me@devbox)"); err != nil {
+	if err := tt.Click("移除服务器 Dev (me@devbox)"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if !tt.HasText("Remove this server?") {
+	if !tt.HasText("移除这个服务器？") {
 		t.Fatalf("confirmation missing: %q", tt.Texts())
 	}
-	if err := tt.Click("Remove"); err != nil {
+	if err := tt.Click("移除"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -405,19 +405,19 @@ func TestSettingsHostActionsDisabledDuringAnySetup(t *testing.T) {
 			continue
 		}
 		switch access.Name {
-		case "Set Up Server", "Start Server", "Stop Server", "Stop":
+		case "配置服务器", "启动服务器", "停止服务器", "停止":
 			found[access.Name] = true
 			if !access.Disabled {
 				t.Errorf("%q stayed enabled during the Fedora operation", access.Name)
 			}
 		}
 	}
-	for _, name := range []string{"Set Up Server", "Start Server", "Stop Server", "Stop"} {
+	for _, name := range []string{"配置服务器", "启动服务器", "停止服务器", "停止"} {
 		if !found[name] {
 			t.Errorf("test did not render %q: %q", name, tt.Texts())
 		}
 	}
-	cancel, ok := tt.AccessByRole(ui.RoleButton, "Cancel")
+	cancel, ok := tt.AccessByRole(ui.RoleButton, "取消")
 	if !ok || cancel.Disabled {
 		t.Fatalf("stop confirmation Cancel should remain enabled: %+v, found %v", cancel, ok)
 	}
@@ -441,14 +441,14 @@ func TestSettingsDuplicateHostNamesHaveUniqueControls(t *testing.T) {
 	tt := ui.NewTester(a.settingsWindowView, 900, 1000)
 	tt.Frame()
 	for _, address := range []string{"me@devbox", longAddress} {
-		for _, action := range []string{"Server", "Edit server", "Remove server"} {
+		for _, action := range []string{"服务器", "编辑服务器", "移除服务器"} {
 			name := action + " Dev (" + address + ")"
 			if _, ok := tt.AccessByRole(ui.RoleButton, name); !ok {
 				t.Errorf("missing unique host control %q", name)
 			}
 		}
 	}
-	address, ok := tt.AccessByRole(ui.RoleButton, "Server Dev ("+longAddress+")")
+	address, ok := tt.AccessByRole(ui.RoleButton, "服务器 Dev ("+longAddress+")")
 	if !ok || address.Description != longAddress {
 		t.Fatalf("long address lost its full-value tooltip: %+v, found %v", address, ok)
 	}
@@ -536,7 +536,7 @@ func TestSettingsOptionAsAltSearchOnDarwin(t *testing.T) {
 	a.settings.Query = "option alt"
 	tt.Frame()
 	tt.Frame()
-	if !a.settings.Hits["Option as Alt"] || !tt.HasText("Option as Alt") {
+	if !a.settings.Hits["Option 键当 Alt 用"] || !tt.HasText("Option 键当 Alt 用") {
 		t.Fatalf("Option as Alt is not rendered and searchable: hits=%v texts=%q", a.settings.Hits, tt.Texts())
 	}
 }
@@ -550,13 +550,13 @@ func TestSettingsInstallSearchAlwaysHasVisibleRow(t *testing.T) {
 	a.settings.Query = "updates install"
 	tt.Frame()
 	tt.Frame()
-	if a.settings.Cat != settingsAbout || !a.settings.Hits["Install"] {
+	if a.settings.Cat != settingsAbout || !a.settings.Hits["安装"] {
 		t.Fatalf("Install search did not select its About row: cat=%d hits=%v", a.settings.Cat, a.settings.Hits)
 	}
-	if !tt.HasText("Install") || !tt.HasText("Check for updates before installing.") {
+	if !tt.HasText("安装") || !tt.HasText("安装前请先检查更新。") {
 		t.Fatalf("Install search has no visible needs-check row: %q", tt.Texts())
 	}
-	install, ok := tt.AccessByRole(ui.RoleButton, "Install Update")
+	install, ok := tt.AccessByRole(ui.RoleButton, "安装更新")
 	if !ok || !install.Disabled {
 		t.Fatalf("Install Update without a pending release: %+v, found %v", install, ok)
 	}
@@ -601,20 +601,20 @@ func TestHostSetUpButtonInstallsAndShowsStatus(t *testing.T) {
 	a.settings.Cat = settingsHosts
 	tt := ui.NewTester(a.settingsWindowView, 900, 1400)
 	tt.Frame()
-	if !tt.HasText("Set Up Server") {
+	if !tt.HasText("配置服务器") {
 		t.Fatalf("the host row has no setup button (cat=%d): %q", a.settings.Cat, tt.Texts())
 	}
-	if err := tt.Click("Set Up Server"); err != nil {
+	if err := tt.Click("配置服务器"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
 	if !a.hostStateFor("fedora").ready {
 		t.Fatal("the host was not marked ready")
 	}
-	if !strings.Contains(a.hostSetupMsg, "uploaded") {
+	if !strings.Contains(a.hostSetupMsg, "已上传") {
 		t.Fatalf("setup message: %q", a.hostSetupMsg)
 	}
-	if !tt.HasText("Server uploaded · /home/me/.local/share/mojian/mojian-server") {
+	if !tt.HasText("服务器已上传 · /home/me/.local/share/mojian/mojian-server") {
 		t.Fatalf("the setup status is not on the page: %q", tt.Texts())
 	}
 }
@@ -639,21 +639,21 @@ func TestHostStopServerButton(t *testing.T) {
 	a.settings.Cat = settingsHosts
 	tt := ui.NewTester(a.settingsWindowView, 900, 1400)
 	tt.Frame()
-	if err := tt.Click("Set Up Server"); err != nil {
+	if err := tt.Click("配置服务器"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if !tt.HasText("Stop Server") {
+	if !tt.HasText("停止服务器") {
 		t.Fatalf("a running server has no stop button: %q", tt.Texts())
 	}
-	if err := tt.Click("Stop Server"); err != nil {
+	if err := tt.Click("停止服务器"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if !tt.HasText("Stop this server? Its terminals and the processes in them end.") {
+	if !tt.HasText("停止这个服务器？它的终端和终端里的进程都会结束。") {
 		t.Fatalf("stopping has no confirmation: %q", tt.Texts())
 	}
-	if err := tt.Click("Stop"); err != nil {
+	if err := tt.Click("停止"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -666,10 +666,10 @@ func TestHostStopServerButton(t *testing.T) {
 	if !a.hostStateFor("fedora").stopped {
 		t.Fatal("the stopped server is not remembered as stopped")
 	}
-	if !tt.HasText("Start Server") {
+	if !tt.HasText("启动服务器") {
 		t.Fatalf("a stopped server has no start button: %q", tt.Texts())
 	}
-	if !tt.HasText("Server stopped") {
+	if !tt.HasText("服务器已停止") {
 		t.Fatalf("the stop status is not on the page: %q", tt.Texts())
 	}
 }
@@ -697,10 +697,10 @@ func TestRunningServerShowsStopAfterRestart(t *testing.T) {
 	if !a.hostStateFor("fedora").running {
 		t.Fatalf("the probe did not find the running server: %+v", a.hostStates)
 	}
-	if _, ok := tt.Find("Stop Server"); !ok {
+	if _, ok := tt.Find("停止服务器"); !ok {
 		t.Fatalf("a server left running has no stop button: %q", tt.Texts())
 	}
-	if _, ok := tt.Find("Set Up Server"); ok {
+	if _, ok := tt.Find("配置服务器"); ok {
 		t.Fatalf("a running server still offers setup: %q", tt.Texts())
 	}
 }
@@ -755,7 +755,7 @@ func TestSettingsAppearanceThemes(t *testing.T) {
 	a.settings.Cat = settingsAppearance
 	tt := ui.NewTester(a.settingsWindowView, 900, 720)
 	tt.Frame()
-	for _, label := range []string{"System", "Light", "Dark"} {
+	for _, label := range []string{"跟随系统", "浅色", "深色"} {
 		if !tt.HasText(label) {
 			t.Fatalf("the appearance page is missing %q: %q", label, tt.Texts())
 		}
@@ -765,28 +765,28 @@ func TestSettingsAppearanceThemes(t *testing.T) {
 			t.Fatalf("the appearance page is missing the %s theme: %q", ch.ID, tt.Texts())
 		}
 	}
-	if err := tt.Click("Dark"); err != nil {
+	if err := tt.Click("深色"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
 	if a.Appearance != 2 {
 		t.Fatalf("appearance after Dark: %d", a.Appearance)
 	}
-	if err := tt.Click("System"); err != nil {
+	if err := tt.Click("跟随系统"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
 	if a.Appearance != 0 {
 		t.Fatalf("appearance after System: %d", a.Appearance)
 	}
-	if err := tt.Click("Mist theme"); err != nil {
+	if err := tt.Click("Mist 主题"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
 	if a.Theme != "mist" {
 		t.Fatalf("theme after the mist tile: %q", a.Theme)
 	}
-	if err := tt.Click("Petal theme"); err != nil {
+	if err := tt.Click("Petal 主题"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -809,7 +809,7 @@ func TestSettingsPagesHaveHeaders(t *testing.T) {
 		tt.Frame()
 		detail := category.Detail
 		if cat == settingsAdvanced && runtime.GOOS == "windows" {
-			detail = "Data, settings file and reset"
+			detail = "数据、设置文件和重置"
 		}
 		if !tt.HasText(detail) {
 			t.Fatalf("%s has no header: %q", category.Title, tt.Texts())
@@ -905,7 +905,7 @@ func TestSettingsShellCommandInstallsAndRemoves(t *testing.T) {
 	a.settings.Cat = settingsAdvanced
 	tt := ui.NewTester(a.settingsWindowView, 900, 1400)
 	tt.Frame()
-	if !tt.HasText("Shell command") {
+	if !tt.HasText("Shell 命令") {
 		t.Fatalf("the command line section is missing: %q", tt.Texts())
 	}
 	if err := tt.Click("Bash"); err != nil {
@@ -929,7 +929,7 @@ func TestSettingsShellCommandInstallsAndRemoves(t *testing.T) {
 	if _, err := os.Stat(rc); err == nil {
 		t.Fatalf("the test home already has %s", rc)
 	}
-	if err := tt.Click("Install"); err != nil {
+	if err := tt.Click("安装"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -940,13 +940,13 @@ func TestSettingsShellCommandInstallsAndRemoves(t *testing.T) {
 	if !strings.Contains(string(data), "alias mojian=") {
 		t.Fatalf("the alias is missing: %q", data)
 	}
-	if !tt.HasText("Remove") {
+	if !tt.HasText("移除") {
 		t.Fatalf("the install button did not become Remove: %q", tt.Texts())
 	}
 	if !strings.Contains(a.settings.Notice, "Added the mojian command") {
 		t.Fatalf("notice after install: %q", a.settings.Notice)
 	}
-	if err := tt.Click("Remove"); err != nil {
+	if err := tt.Click("移除"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()

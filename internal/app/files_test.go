@@ -174,7 +174,7 @@ func TestProjectPickerIsInApp(t *testing.T) {
 	if !a.projectPicker {
 		t.Fatal("the picker did not open")
 	}
-	if !tt.HasText("Open Folder") || !tt.HasText("PLACES") {
+	if !tt.HasText("打开文件夹") || !tt.HasText("位置") {
 		t.Fatalf("picker texts: %q", tt.Texts())
 	}
 	if a.pickerPath == "" || !filepath.IsAbs(a.pickerPath) {
@@ -196,13 +196,13 @@ func TestTerminalPaneAndSharedLimit(t *testing.T) {
 	if got := len(a.tab().panes()); got != 2 {
 		t.Fatalf("panes: %d", got)
 	}
-	if !tt.HasText("Terminal") {
+	if !tt.HasText("终端") {
 		t.Fatalf("terminal title missing: %q", tt.Texts())
 	}
 	if tt.HasText("zsh") || tt.HasText("1/4") {
 		t.Fatalf("the terminal still has a shell tab: %q", tt.Texts())
 	}
-	if err := tt.Click("Split Right Terminal"); err != nil {
+	if err := tt.Click("向右拆分 终端"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()

@@ -22,7 +22,7 @@ func TestSSHPickerListsHosts(t *testing.T) {
 	a.openSSHPicker()
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if !a.sshPick || !tt.HasText("Connect to Server") || !tt.HasText("Build box") || !tt.HasText("buildbox") {
+	if !a.sshPick || !tt.HasText("连接到服务器") || !tt.HasText("Build box") || !tt.HasText("buildbox") {
 		t.Fatalf("ssh picker: open=%v texts=%q", a.sshPick, tt.Texts())
 	}
 }
@@ -93,7 +93,7 @@ func TestJumpToAttentionCyclesTerminals(t *testing.T) {
 	a.tabs = append(a.tabs, t1, t2)
 	a.active = 0
 
-	a.markTerminalAttention(p1.Term, "Bell")
+	a.markTerminalAttention(p1.Term, "响铃")
 	a.markTerminalAttention(p2.Term, "exit 0")
 	if !t1.hasAttention() || !t2.hasAttention() {
 		t.Fatal("expected tabs to report terminal attention")

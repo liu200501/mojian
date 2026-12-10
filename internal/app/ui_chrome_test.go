@@ -80,7 +80,7 @@ func TestActiveTabCloseStaysVisibleAtMinimumWidths(t *testing.T) {
 		tt := ui.NewTester(a.view, width, 460)
 		tt.Frame()
 		tt.Frame()
-		closeTab, ok := tt.Find("Close Tab")
+		closeTab, ok := tt.Find("关闭标签页")
 		if !ok {
 			t.Fatalf("width %d: close tab control is missing", width)
 		}
@@ -102,7 +102,7 @@ func TestTitleBarCompactsBranchBeforeContext(t *testing.T) {
 	tt := ui.NewTester(a.view, 760, 460)
 	tt.Frame()
 	tt.Frame()
-	chip, ok := tt.Find("Switch branch: " + branch)
+	chip, ok := tt.Find("切换分支：" + branch)
 	if !ok || chip.W > 56 {
 		t.Fatalf("long branch did not yield to the project context: %+v", chip)
 	}
@@ -116,7 +116,7 @@ func TestTitleBarCompactsBranchBeforeContext(t *testing.T) {
 	}
 	a.git.Open = true
 	tt.Frame()
-	if tt.HasText("Switch branch: " + branch) {
+	if tt.HasText("切换分支：" + branch) {
 		t.Fatal("title bar duplicated the Git page's branch control")
 	}
 }
@@ -130,16 +130,16 @@ func TestWelcomeOpenFileShowsAPicker(t *testing.T) {
 	a.treeOpen = false
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if err := tt.Click("New Tab"); err != nil {
+	if err := tt.Click("新建标签页"); err != nil {
 		t.Fatal(err)
 	}
-	if err := tt.Click("Open File…"); err != nil {
+	if err := tt.Click("打开文件…"); err != nil {
 		t.Fatal(err)
 	}
 	if !a.quickOpen {
 		t.Fatal("Open File did not show the picker")
 	}
-	if !tt.Focused("Open a file") {
+	if !tt.Focused("打开文件") {
 		t.Fatal("the picker's field did not take focus")
 	}
 	tt.Type("tasks")
@@ -159,7 +159,7 @@ func TestWelcomeOpenFileShowsAPicker(t *testing.T) {
 	}
 	// The other tab still shows Welcome.md, so check the welcome page's
 	// own subtitle rather than its heading.
-	if tt.HasText("A quiet editor for the files in your project.") {
+	if tt.HasText("一个安静的编辑器，专心编辑项目里的文件。") {
 		t.Fatal("the welcome page stayed after opening a file")
 	}
 }

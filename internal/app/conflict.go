@@ -206,7 +206,7 @@ func (a *app) conflictModal(c *ui.Context, k *colors) {
 				ui.Row(c).Height(44).Padding(0, 12, 0, 14).Gap(8).AlignItems(ui.Center).
 					BorderWidth(0, 0, 1, 0).BorderColor(k.PanelBorder).Children(func() {
 					ui.Icon(c, icons.FileIcon(cf.rel)).Size(16, 16).TextColor(k.TextMuted)
-					ui.Text(c, filepath.Base(cf.rel)+" changed on disk").
+					ui.Text(c, filepath.Base(cf.rel)+" 在磁盘上被修改").
 						FontSize(c.Theme().Rem(13.0 / 13)).FontWeight(600).TextColor(k.Text).
 						SingleLine().Ellipsis("…").Shrink(1).MinWidth(0)
 					ui.Text(c, filepath.ToSlash(cf.rel)).
@@ -220,7 +220,7 @@ func (a *app) conflictModal(c *ui.Context, k *colors) {
 					if ui.Button(c, modeLabel).Clicked() {
 						cf.split = !cf.split
 					}
-					if iconButton(c, k, "x", "Close Conflict Dialog", iconBtnMd, iconGlyphMd).
+					if iconButton(c, k, "x", "关闭冲突对话框", iconBtnMd, iconGlyphMd).
 						Disabled(cf.busy).Clicked() {
 						a.later(func() { a.closeSaveConflict() })
 					}
@@ -229,7 +229,7 @@ func (a *app) conflictModal(c *ui.Context, k *colors) {
 				// Explanation bar
 				ui.Row(c).Padding(8, 14).Gap(8).AlignItems(ui.Center).
 					Background(k.Hover).BorderWidth(0, 0, 1, 0).BorderColor(k.PanelBorder).Children(func() {
-					ui.Text(c, "Disk version (left) vs. your unsaved edits (right). Choose how to resolve:").
+					ui.Text(c, "左边是磁盘上的版本，右边是你未保存的修改。请选择处理方式：").
 						FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.TextMuted)
 				})
 
@@ -248,16 +248,16 @@ func (a *app) conflictModal(c *ui.Context, k *colors) {
 				// Footer buttons
 				ui.Row(c).Padding(10, 14).Gap(8).AlignItems(ui.Center).
 					BorderWidth(1, 0, 0, 0).BorderColor(k.PanelBorder).Children(func() {
-					if ui.Button(c, "Keep Editing").Disabled(cf.busy).Clicked() {
+					if ui.Button(c, "继续编辑").Disabled(cf.busy).Clicked() {
 						a.later(func() { a.closeSaveConflict() })
 					}
 					ui.Spacer(c)
-					if ui.Button(c, "Reload from Disk").Disabled(cf.busy).Clicked() {
+					if ui.Button(c, "从磁盘重新载入").Disabled(cf.busy).Clicked() {
 						a.later(func() { a.resolveConflictReload() })
 					}
-					overwriteLabel := "Overwrite Disk"
+					overwriteLabel := "覆盖磁盘文件"
 					if cf.busy {
-						overwriteLabel = "Saving…"
+						overwriteLabel = "正在保存…"
 					}
 					if ui.Button(c, overwriteLabel).Disabled(cf.busy).Clicked() {
 						a.later(func() { a.resolveConflictOverwrite() })

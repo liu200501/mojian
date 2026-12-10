@@ -117,7 +117,7 @@ func (u *UI) settingsInfoValue(id string) string {
 		if path := u.projectPath(); path != "" {
 			return path
 		}
-		return "No project"
+		return "没有项目"
 	case "server":
 		return u.remoteName()
 	}

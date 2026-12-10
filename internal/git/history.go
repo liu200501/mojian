@@ -37,7 +37,7 @@ func ReadHistory(r Runner, project string) HistoryData {
 	}
 	root, prefix, ok := repoRoot(r, project)
 	if !ok {
-		return HistoryData{Err: "This folder is not a Git repository."}
+		return HistoryData{Err: "这个文件夹不是 Git 仓库。"}
 	}
 	d := HistoryData{Root: root, Prefix: prefix}
 	args := []string{"--literal-pathspecs", "-c", "core.quotePath=false", "log", "-z", "--no-color",
@@ -83,7 +83,7 @@ func ReadCommitDiff(r Runner, root, prefix, hash string) (string, error) {
 		r = LocalRunner{}
 	}
 	if hash == "" {
-		return "", errors.New("no commit to read")
+		return "", errors.New("没有可读取的提交")
 	}
 	args := []string{"--literal-pathspecs", "-c", "core.quotePath=false", "show", "--no-color",
 		"--no-ext-diff", "--format=", "--patch", hash}

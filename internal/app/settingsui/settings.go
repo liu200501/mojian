@@ -31,7 +31,7 @@ func settingsCategory(cat int, goos string) settings.Category {
 	case cat == settingsTerminal && goos != "darwin":
 		category.Words = "terminal shell font cursor blink scrollback clipboard notifications bell exit"
 	case cat == settingsAdvanced && !shellCommandAvailable(goos):
-		category.Detail = "Data, settings file and reset"
+		category.Detail = "数据、设置文件和重置"
 		category.Words = "advanced data settings file reset paths server session socket"
 	}
 	return category
@@ -113,9 +113,9 @@ func (u *UI) settingsTitleBar(c *ui.Context, k *colors) {
 	ui.Row(c).Height(44).Padding(0, max(bar.Right, 14), 0, 0).Gap(12).
 		AlignItems(ui.Center).DragWindow().Children(func() {
 		ui.Box(c).Width(dragW).Height(44).DragWindow().
-			Cursor(ui.CursorGrab).Description("Drag Window")
+			Cursor(ui.CursorGrab).Description("拖动窗口")
 		ui.Icon(c, brandMark(c)).Size(20, 20)
-		ui.Text(c, "Settings").FontSize(c.Theme().Rem(1)).FontWeight(600).TextColor(k.Text)
+		ui.Text(c, "设置").FontSize(c.Theme().Rem(1)).FontWeight(600).TextColor(k.Text)
 	})
 }
 
@@ -236,7 +236,7 @@ func (u *UI) settingsRail(c *ui.Context, k *colors) {
 		Shadow(0, 8, 24, 0, k.Shadow).Clip().Children(func() {
 		ui.Box(c).FillWidth().Padding(10, 10, 0, 10).Children(func() {
 			search := u.settingsSearchField(c, k, "rail-search", &u.Query,
-				"Search settings", "Search settings…", &u.Search)
+				"搜索设置", "搜索设置…", &u.Search)
 			search.OnShortcut(0, ui.KeyEscape, func() {
 				u.Query = ""
 				u.Search.Focus(c)
@@ -244,7 +244,7 @@ func (u *UI) settingsRail(c *ui.Context, k *colors) {
 			})
 		})
 		if u.Found != nil && len(u.Found) == 0 {
-			ui.Text(c, "No settings match.").FontSize(c.Theme().Rem(12.0 / 13)).TextColor(k.TextFaint).
+			ui.Text(c, "没有匹配的设置。").FontSize(c.Theme().Rem(12.0 / 13)).TextColor(k.TextFaint).
 				Padding(10)
 			return
 		}
@@ -329,9 +329,9 @@ func (u *UI) settingsNotice(c *ui.Context, k *colors) {
 func (u *UI) settingsNoResults(c *ui.Context, k *colors) {
 	ui.Column(c).Gap(10).Padding(56, 0).AlignItems(ui.Center).Children(func() {
 		ui.Icon(c, icons.Icon("search")).Size(22, 22).TextColor(k.TextFaint)
-		ui.Text(c, "No settings match “"+u.Query+"”.").FontSize(c.Theme().Rem(12.5 / 13)).
+		ui.Text(c, "没有匹配“"+u.Query+"”的设置。").FontSize(c.Theme().Rem(12.5 / 13)).
 			TextColor(k.TextFaint).TextAlign(ui.Center)
-		ui.Text(c, "No other setting uses that word.").FontSize(c.Theme().Rem(11.5 / 13)).
+		ui.Text(c, "没有其他设置用到这个说法。").FontSize(c.Theme().Rem(11.5 / 13)).
 			TextColor(k.TextFaint).TextAlign(ui.Center)
 	})
 }
@@ -343,7 +343,7 @@ func (u *UI) settingsPage(c *ui.Context, k *colors, cat int) {
 	case settingsTerminal:
 		u.settingsGenericPage(c, k, cat)
 		if remoteSupported() {
-			u.settingsNote(c, k, "Remote projects use the shell on the server, not this path.")
+			u.settingsNote(c, k, "远程项目用的是服务器上的 shell，不用这里的路径。")
 		}
 	case settingsAppearance:
 		u.settingsAppearancePage(c, k)
@@ -458,7 +458,7 @@ func (u *UI) settingRowFrame(c *ui.Context, k *colors, title, detail string, mon
 func (u *UI) settingsSwitchRow(c *ui.Context, k *colors, title, detail string, get func() bool, set func(bool)) {
 	u.settingRow(c, k, title, detail, func() {
 		on := get()
-		sw := ui.Switch(c, &on).Label(title + " toggle")
+		sw := ui.Switch(c, &on).Label(title + " 开关")
 		if sw.Changed() {
 			set(on)
 			u.saveSettings()

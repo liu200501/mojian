@@ -21,13 +21,13 @@ func TestRemoteBusyCoversTheWindow(t *testing.T) {
 	a.remoteBusyMsg = "Connecting to Buildbox…"
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if !tt.HasText("Connecting to a server") {
+	if !tt.HasText("正在连接服务器") {
 		t.Fatalf("loading text: %q", tt.Texts())
 	}
 	if !tt.HasText("Connecting to Buildbox…") {
 		t.Fatalf("loading detail: %q", tt.Texts())
 	}
-	if !tt.HasText("Cancel") {
+	if !tt.HasText("取消") {
 		t.Fatalf("no cancel button: %q", tt.Texts())
 	}
 }
@@ -38,7 +38,7 @@ func TestRemoteBusyCancelStopsTask(t *testing.T) {
 	seq, _, ctx := a.beginRemoteTask("buildbox", "Connecting to Buildbox…")
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if err := tt.Click("Cancel"); err != nil {
+	if err := tt.Click("取消"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -111,13 +111,13 @@ func TestRemotePickerScrollsItsFolders(t *testing.T) {
 	}
 	tt := ui.NewTester(a.view, 900, 640)
 	tt.Frame()
-	before, ok := tt.Find("Open /home/me/FolderF0")
+	before, ok := tt.Find("打开 /home/me/FolderF0")
 	if !ok {
 		t.Fatal("no folder row")
 	}
 	tt.Scroll(450, 400, 0, 240)
 	tt.Frame()
-	after, ok := tt.Find("Open /home/me/FolderF0")
+	after, ok := tt.Find("打开 /home/me/FolderF0")
 	if !ok {
 		t.Fatal("the folder row disappeared")
 	}
@@ -630,7 +630,7 @@ func TestSSHConfigImportInSettings(t *testing.T) {
 
 	tt := ui.NewTester(a.settingsWindowView, 900, 640)
 	tt.Frame()
-	if !tt.HasText("Hosts from ~/.ssh/config") || !tt.HasText("beta") {
+	if !tt.HasText("来自 ~/.ssh/config 的主机") || !tt.HasText("beta") {
 		t.Fatalf("expected import panel in Settings > Hosts, texts=%q", tt.Texts())
 	}
 

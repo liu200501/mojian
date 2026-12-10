@@ -15,9 +15,9 @@ func (u *UI) fontRow(c *ui.Context, k *colors, title, detail string, which int, 
 	label := strings.TrimSpace(family)
 	if label == "" {
 		if which == 0 {
-			label = "JetBrains Mono · default"
+			label = "JetBrains Mono · 默认"
 		} else {
-			label = "System monospace · default"
+			label = "系统等宽字体 · 默认"
 		}
 	}
 	u.settingRow(c, k, title, detail, func() {
@@ -68,16 +68,16 @@ func (u *UI) fontPicker(c *ui.Context, k *colors) {
 			Border(1, k.PanelBorder).
 			Shadow(0, 24, 60, -8, k.ShadowDialog).Clip().Transition(motion.Dialog)
 		ui.Column(c).Children(func() {
-			title := "Editor font"
+			title := "编辑器字体"
 			if u.FontPickFor == 1 {
-				title = "Terminal font"
+				title = "终端字体"
 			}
 			ui.Row(c).Padding(12, 14).Gap(9).AlignItems(ui.Center).
 				BorderWidth(0, 0, 1, 0).BorderColor(k.PanelBorder).Children(func() {
 				ui.Text(c, title).FontSize(c.Theme().Rem(1)).FontWeight(600).TextColor(k.Text)
 				ui.Spacer(c)
 				closeBtn := ui.ButtonBase(c).Size(24, 24).Radius(radius).Center().
-					Cursor(ui.CursorPointer).Label("Close")
+					Cursor(ui.CursorPointer).Label("关闭")
 				if closeBtn.Hovered() {
 					closeBtn.Background(k.Hover)
 				}
@@ -90,7 +90,7 @@ func (u *UI) fontPicker(c *ui.Context, k *colors) {
 			})
 			ui.Row(c).Padding(10, 12).Children(func() {
 				u.settingsSearchField(c, k, "font-search", &u.FontSearch,
-					"Search fonts", "Search installed fonts…", nil).AutoFocus()
+					"搜索字体", "搜索已安装的字体…", nil).AutoFocus()
 			})
 			q := strings.ToLower(strings.TrimSpace(u.FontSearch))
 			current := u.EditorFontFamily
@@ -102,9 +102,9 @@ func (u *UI) fontPicker(c *ui.Context, k *colors) {
 				label      string
 				monospaced bool
 			}
-			def := "JetBrains Mono · default"
+			def := "JetBrains Mono · 默认"
 			if u.FontPickFor == 1 {
-				def = "System monospace · default"
+				def = "系统等宽字体 · 默认"
 			}
 			choices := []fontChoice{{label: def}}
 			for _, f := range u.installedFonts() {
@@ -155,7 +155,7 @@ func (u *UI) fontPicker(c *ui.Context, k *colors) {
 				u.invalidate()
 			}
 			if q != "" && len(choices) == 1 {
-				ui.Text(c, "No matching font").FontSize(c.Theme().Rem(12.0 / 13)).TextColor(k.TextFaint).Padding(14)
+				ui.Text(c, "没有匹配的字体").FontSize(c.Theme().Rem(12.0 / 13)).TextColor(k.TextFaint).Padding(14)
 			}
 		})
 	})

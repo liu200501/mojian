@@ -25,7 +25,7 @@ func (a *app) dirtySummary() (int, string) {
 		return 1, lastTitle
 	}
 	if count > 1 {
-		return count, fmt.Sprintf("%d files", count)
+		return count, fmt.Sprintf("%d 个文件", count)
 	}
 	return 0, ""
 }

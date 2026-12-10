@@ -38,7 +38,7 @@ func TestSaveConflictModalReloadAndOverwrite(t *testing.T) {
 	}
 	tt := ui.NewTester(a.view, 1100, 720)
 	tt.Frame()
-	if !tt.HasText("Reload from Disk") || !tt.HasText("Overwrite Disk") {
+	if !tt.HasText("从磁盘重新载入") || !tt.HasText("覆盖磁盘文件") {
 		t.Fatalf("conflict modal buttons missing: %v", tt.Texts())
 	}
 	a.resolveConflictReload()
@@ -203,21 +203,25 @@ end_of_line = lf
 	// Interactive status bar: override indent and toggle EOL.
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if !tt.HasText("Spaces: 2") || !tt.HasText("LF") {
+	if !tt.HasText("空格: 2") || !tt.HasText("LF") {
 		t.Fatalf("expected status bar to display Spaces: 2 and LF, got %v", tt.Texts())
 	}
 	p.indentOverride = editor.IndentTabs
 	p.tabSizeOverride = 8
 	n.Buffer().SetLineEnding("\r\n")
 	tt.Frame()
-	if !tt.HasText("Tabs: 8") || !tt.HasText("CRLF") {
+	if !tt.HasText("制表符: 8") || !tt.HasText("CRLF") {
 		t.Fatalf("expected status bar to reflect overrides Tabs: 8 and CRLF, got %v", tt.Texts())
 	}
 }
 
 func TestMarkdownPreviewSideScrollSyncAndTaskToggle(t *testing.T) {
 	a := newProjectApp(t)
-	n := a.currentNote()
+	n := a.store.ByRelPath("Welcome.md")
+	if n == nil {
+		t.Fatal("the welcome note is missing")
+	}
+	a.openNote(n)
 	n.Buffer().Set("# Tasks\n\n- [ ] First task\n- [x] Done task\n")
 	a.focusPane().Preview = false
 
@@ -226,7 +230,7 @@ func TestMarkdownPreviewSideScrollSyncAndTaskToggle(t *testing.T) {
 	}
 	panes := a.tab().panes()
 	if len(panes) != 2 {
-		t.Fatalf("expected 2 panes after opening preview to side, got %d", len(panes))
+		t.Fatalf("expected 2 panes after opening preview to side, got %d (note=%q root=%v)", len(panes), n.Rel, a.tab().Root != nil)
 	}
 	if panes[0].Preview || !panes[1].Preview || panes[0].Note != panes[1].Note {
 		t.Fatalf("expected source + preview panes sharing same note")
@@ -388,7 +392,7 @@ func TestLiquidGlassRendersFloatingChrome(t *testing.T) {
 	a.openPalette()
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if !tt.HasText("Open Project…") {
+	if !tt.HasText("打开项目…") {
 		t.Fatalf("expected palette rendered with Liquid Glass, got %v", tt.Texts())
 	}
 }

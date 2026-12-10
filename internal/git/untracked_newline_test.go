@@ -37,7 +37,7 @@ func TestUntrackedDiffTrailingNewline(t *testing.T) {
 		},
 		{
 			name: "empty file",
-			want: "Empty file.\n",
+			want: "空文件。\n",
 		},
 	}
 

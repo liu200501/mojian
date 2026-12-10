@@ -12,7 +12,7 @@ func (u *UI) startTreeDraft(kind DraftKind, parent, target, name string) {
 		return
 	}
 	if u.store().IsMemory() && kind != DraftRename {
-		u.fail(errors.New("files need the desktop app"))
+		u.fail(errors.New("文件功能需要桌面应用"))
 		return
 	}
 	u.SetTreeOpen(true)
@@ -101,7 +101,7 @@ func (u *UI) submitTreeDraft(d *Draft) {
 		}
 	case DraftFolder:
 		if name == "" {
-			name = "New Folder"
+			name = "新建文件夹"
 		}
 		rel, err = u.store().NewFolder(d.Parent, name)
 	case DraftRename:

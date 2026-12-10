@@ -167,7 +167,7 @@ func (a *app) reconnectActiveRemoteAsync() {
 	if host == "" {
 		return
 	}
-	a.reconnectAsync(host, "Reconnecting to "+a.hostLabel(host)+"…", nil)
+	a.reconnectAsync(host, "正在重新连接 "+a.hostLabel(host)+"…", nil)
 }
 
 // reconnectWorkspaceAsync reconnects before switching, behind the same
@@ -182,7 +182,7 @@ func (a *app) reconnectWorkspaceAsync(ws *workspace, host string) {
 			a.fail(fmt.Errorf("could not save the open project: %w", err))
 			return
 		}
-		a.reconnectAsync(host, "Reconnecting to "+a.hostLabel(host)+"…", func(*remote.Conn) {
+		a.reconnectAsync(host, "正在重新连接 "+a.hostLabel(host)+"…", func(*remote.Conn) {
 			a.switchWorkspace(ws)
 		})
 	})
@@ -283,11 +283,11 @@ func (a *app) switchToServer(host string) {
 func (a *app) openRemoteProjectAsync(host, remotePath string) {
 	a.remoteOpening = false
 	if !remoteSupported() {
-		a.fail(fmt.Errorf("remote projects are unavailable in this build"))
+		a.fail(fmt.Errorf("此版本不支持远程项目"))
 		return
 	}
 	if host == "" || remotePath == "" {
-		a.fail(fmt.Errorf("choose a server and a project"))
+		a.fail(fmt.Errorf("请选择服务器和项目"))
 		return
 	}
 	if trimmed := strings.TrimRight(remotePath, "/"); trimmed != "" {
@@ -330,7 +330,7 @@ func (a *app) openRemoteProjectAsync(host, remotePath string) {
 		}
 		a.layoutDirty = false
 		existing := a.remoteForHost(host)
-		seq, win, ctx := a.beginRemoteTask(host, "Opening "+filepath.Base(remotePath)+" on "+a.hostLabel(host)+"…")
+		seq, win, ctx := a.beginRemoteTask(host, "正在打开 "+a.hostLabel(host)+" 上的 "+filepath.Base(remotePath)+"…")
 		if seq == 0 {
 			a.dropPickerRemote()
 			return
@@ -345,7 +345,7 @@ func (a *app) openRemoteProjectAsync(host, remotePath string) {
 			var s *store
 			if err == nil {
 				onWindow(win, func() {
-					a.setRemoteBusyMsg(seq, "Opening "+filepath.Base(remotePath)+" on "+a.hostLabel(host)+"…")
+					a.setRemoteBusyMsg(seq, "正在打开 "+a.hostLabel(host)+" 上的 "+filepath.Base(remotePath)+"…")
 				})
 				s, err = openServerStoreContext(ctx, rc.Client, remotePath, cache, false)
 			}
@@ -545,12 +545,12 @@ func (a *app) remoteBusyView(c *ui.Context, k *colors) {
 			panel.Children(func() {
 				ui.Spinner(c).Size(18, 18).Label("Working")
 				ui.Column(c).Grow(1).MinWidth(0).Gap(3).Children(func() {
-					ui.Text(c, "Connecting to a server").FontSize(c.Theme().Rem(1)).
+					ui.Text(c, "正在连接服务器").FontSize(c.Theme().Rem(1)).
 						FontWeight(600).TextColor(k.Text)
 					ui.Text(c, a.remoteBusyMsg).FontSize(c.Theme().Rem(12.0 / 13)).TextColor(k.TextMuted).
 						LineHeight(1.35)
 				})
-				if ui.Button(c, "Cancel").Clicked() {
+				if ui.Button(c, "取消").Clicked() {
 					a.cancelRemoteTask()
 				}
 			})

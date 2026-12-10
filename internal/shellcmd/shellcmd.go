@@ -134,7 +134,7 @@ func Inspect(executable string, s Shell) (State, error) {
 // already there so the alias follows a moved app.
 func Install(executable string, s Shell) (State, error) {
 	if executable == "" {
-		return State{}, errors.New("shellcmd: empty executable")
+		return State{}, errors.New("shellcmd：可执行文件为空")
 	}
 	path, err := RcFile(s)
 	if err != nil {
@@ -225,7 +225,7 @@ func findBlock(text string) (start, end int, found bool, err error) {
 	}
 	rel := strings.Index(text[start:], endMarker)
 	if rel < 0 {
-		return 0, 0, false, errors.New("the Mojian block has no end marker")
+		return 0, 0, false, errors.New("Mojian 那一段没有结束标记")
 	}
 	return start, start + rel + len(endMarker), true, nil
 }

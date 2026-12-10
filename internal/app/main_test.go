@@ -322,27 +322,27 @@ func TestView(t *testing.T) {
 	a := newProjectApp(t)
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if !tt.HasText("Welcome to Mojian") {
+	if !tt.HasText("欢迎使用 Mojian") {
 		t.Fatalf("texts: %q", tt.Texts())
 	}
-	if err := tt.Click("Split Right"); err != nil {
+	if err := tt.Click("向右拆分"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
 	if got := len(a.tab().panes()); got != 2 {
 		t.Fatalf("panes after Split Right: %d", got)
 	}
-	if !tt.HasText("Open a file in this pane") {
+	if !tt.HasText("在此窗格打开文件") {
 		t.Fatalf("Split Right did not open the file search: %q", tt.Texts())
 	}
 	a.openNote(a.store.ByRelPath("Reading notes.md"))
 	tt.Frame()
-	if got := a.tab().Focus.Note; got == nil || got.Title != "Reading notes" {
+	if got := a.tab().Focus.Note; got == nil || got.Title != "阅读笔记" {
 		t.Fatal("the file did not open in the new pane")
 	}
 	a.openPalette()
 	tt.Frame()
-	tt.Type("Split Left")
+	tt.Type("向左拆分")
 	tt.Key(0, ui.KeyEnter)
 	tt.Frame()
 	if got := len(a.tab().panes()); got != 3 {
@@ -350,7 +350,7 @@ func TestView(t *testing.T) {
 	}
 	a.openNote(a.store.ByRelPath(filepath.Join("scripts", "tasks.py")))
 	tt.Frame()
-	if err := tt.Click("New File"); err != nil {
+	if err := tt.Click("新建文件"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -373,7 +373,7 @@ func TestNewTabIsEmpty(t *testing.T) {
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
 	before := len(a.tabs)
-	if err := tt.Click("New Tab"); err != nil {
+	if err := tt.Click("新建标签页"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -387,7 +387,7 @@ func TestNewTabIsEmpty(t *testing.T) {
 	if len(tb.panes()) != 0 || a.currentNote() != nil {
 		t.Fatalf("the new tab copied a scene: %+v", tb)
 	}
-	if !tt.HasText("Welcome to Mojian") {
+	if !tt.HasText("欢迎使用 Mojian") {
 		t.Fatalf("welcome tab texts: %q", tt.Texts())
 	}
 }

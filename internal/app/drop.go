@@ -90,7 +90,7 @@ func (a *app) reopenClosed() {
 		a.invalidate()
 		return
 	}
-	a.notify("No closed files to reopen")
+	a.notify("没有可恢复的已关闭文件")
 }
 
 // moveTab reorders tabs when a tab is dragged onto another tab in the strip.

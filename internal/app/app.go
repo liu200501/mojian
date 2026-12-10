@@ -440,7 +440,7 @@ func (a *app) open() {
 			log.Print(err)
 			mygo.Dialog.Message(mygo.MessageOptions{
 				Type:    mygo.MessageError,
-				Title:   "Mojian could not open the project",
+				Title:   "Mojian 无法打开该项目",
 				Message: err.Error(),
 			})
 			mygo.App.Quit()
@@ -573,10 +573,10 @@ func (a *app) askQuit(err error, proceed func()) {
 	go func() {
 		res, _ := mygo.Dialog.Message(mygo.MessageOptions{
 			Parent: parent, Type: mygo.MessageError,
-			Title:   "Mojian could not save",
+			Title:   "Mojian 无法保存",
 			Message: err.Error(),
-			Detail:  "Your edits are still in memory. Quit without saving?",
-			Buttons: []string{"Keep Editing", "Quit Without Saving"},
+			Detail:  "修改还在内存里，不保存就退出吗？",
+			Buttons: []string{"继续编辑", "不保存并退出"},
 		})
 		if res.Button == 1 {
 			proceed()

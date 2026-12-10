@@ -98,7 +98,7 @@ func (a *app) openBranchPicker() {
 		// nothing instead of leaving the menu invisible.
 		msg := a.branch.data.Err
 		if msg == "" {
-			msg = "This folder is not a Git repository."
+			msg = "这个文件夹不是 Git 仓库。"
 		}
 		a.branch.err = msg
 		a.fail(errors.New(msg))
@@ -133,7 +133,7 @@ func (a *app) branchChip(c *ui.Context, k *colors, compact bool) {
 			a.branch.open = false
 			msg := d.Err
 			if msg == "" {
-				msg = "This folder is not a Git repository."
+				msg = "这个文件夹不是 Git 仓库。"
 			}
 			a.fail(errors.New(msg))
 		}
@@ -141,15 +141,15 @@ func (a *app) branchChip(c *ui.Context, k *colors, compact bool) {
 	}
 	name := d.Current
 	if d.Detached {
-		name = "detached at " + d.Current
+		name = "游离提交 " + d.Current
 	}
 	m := ui.MenuBase(c, &a.branch.open)
 	maxWidth := float32(210)
 	if compact {
 		maxWidth = 56
 	}
-	chip := titleChip(m.Trigger, k, a.branch.open).Label("Switch branch: " + name).
-		Tooltip(a.tip("Branch "+name, cmdBranch)).MaxWidth(maxWidth)
+	chip := titleChip(m.Trigger, k, a.branch.open).Label("切换分支：" + name).
+		Tooltip(a.tip("分支 "+name, cmdBranch)).MaxWidth(maxWidth)
 	if m.Open() && !a.branch.shown {
 		// Opened by the chip or a command: forget a name being typed
 		// and read the branches again.
@@ -221,12 +221,12 @@ func (a *app) branchMenuBody(c *ui.Context, k *colors, m ui.MenuParts) {
 		ui.Row(c).Padding(2, menuInset).Gap(8).AlignItems(ui.Center).Children(func() {
 			ui.Icon(c, icons.Icon("plus")).Size(15, 15).TextColor(k.TextMuted)
 			in := ui.TextInputBase(c, &a.branch.name).Grow(1).FontSize(c.Theme().Rem(12.5 / 13)).
-				Placeholder("New branch name").AutoFocus()
+				Placeholder("新分支名称").AutoFocus()
 			submit = in.Submitted()
 		})
-		hint := "Creates a branch from " + d.Current
+		hint := "基于 " + d.Current + " 创建新分支"
 		if d.Detached {
-			hint = "Creates a branch at " + d.Current
+			hint = "在当前提交 " + d.Current + " 上创建分支"
 		}
 		if a.branch.err != "" {
 			menuNote(c, k, a.branch.err, true)
@@ -242,7 +242,7 @@ func (a *app) branchMenuBody(c *ui.Context, k *colors, m ui.MenuParts) {
 	if keys == "None" {
 		keys = ""
 	}
-	menuHeader(c, k, "Branches", keys)
+	menuHeader(c, k, "分支", keys)
 	filtered := filterBranches(d.Branches, a.branch.query)
 	if a.branch.sel >= len(filtered) {
 		a.branch.sel = len(filtered) - 1
@@ -250,9 +250,9 @@ func (a *app) branchMenuBody(c *ui.Context, k *colors, m ui.MenuParts) {
 	reveal := false
 	switch {
 	case a.branch.loading && len(d.Branches) == 0:
-		menuNote(c, k, "Reading branches…", false)
+		menuNote(c, k, "正在读取分支…", false)
 	case len(d.Branches) == 0:
-		msg := "No branches"
+		msg := "没有分支"
 		if d.Err != "" {
 			msg = d.Err
 		}
@@ -262,7 +262,7 @@ func (a *app) branchMenuBody(c *ui.Context, k *colors, m ui.MenuParts) {
 			in := ui.SearchField(c.Key("branch-filter"), &a.branch.query).FillWidth().
 				Height(30).Padding(0, 8).Gap(6).Radius(radius-2).Background(k.Hover).
 				Border(0, ui.Transparent).FontSize(c.Theme().Rem(12.0 / 13)).
-				Placeholder("Filter branches…").Label("Filter branches").AutoFocus()
+				Placeholder("筛选分支…").Label("筛选分支").AutoFocus()
 			if in.Changed() {
 				if len(filtered) > 0 {
 					a.branch.sel = 0
@@ -296,7 +296,7 @@ func (a *app) branchMenuBody(c *ui.Context, k *colors, m ui.MenuParts) {
 			}
 		})
 		if len(filtered) == 0 {
-			menuNote(c, k, "No matching branches", false)
+			menuNote(c, k, "没有匹配的分支", false)
 		} else {
 			menuList(c, func() {
 				for i, b := range filtered {
@@ -309,7 +309,7 @@ func (a *app) branchMenuBody(c *ui.Context, k *colors, m ui.MenuParts) {
 		menuNote(c, k, a.branch.err, true)
 	}
 	ui.Divider(c).Margin(6, 0)
-	row := menuAction(c, k, m, "menu:new-branch", "plus", "New Branch…").KeepOpen()
+	row := menuAction(c, k, m, "menu:new-branch", "plus", "新建分支…").KeepOpen()
 	if row.Clicked() {
 		a.branch.creating = true
 		a.branch.name = ""
@@ -343,7 +343,7 @@ func (a *app) checkoutBranch(name string) {
 	if root == "" {
 		return
 	}
-	a.runBranchChange("switching to "+name, func(r gitpage.Runner) error {
+	a.runBranchChange("切换到 "+name, func(r gitpage.Runner) error {
 		return gitpage.SwitchBranch(r, root, name)
 	})
 }
@@ -355,14 +355,14 @@ func (a *app) createBranchAt(name string) {
 	}
 	name = strings.TrimSpace(name)
 	if name == "" {
-		a.branch.err = "Type a branch name."
+		a.branch.err = "请输入分支名称。"
 		return
 	}
 	root := a.branchRoot()
 	if root == "" {
 		return
 	}
-	a.runBranchChange("creating "+name, func(r gitpage.Runner) error {
+	a.runBranchChange("创建 "+name, func(r gitpage.Runner) error {
 		return gitpage.CreateBranch(r, root, name)
 	})
 }
@@ -371,13 +371,13 @@ func (a *app) createBranchAt(name string) {
 // checkout would overwrite files those edits belong to.
 func (a *app) branchRoot() string {
 	if root := a.branch.data.Root; root == "" {
-		err := errors.New("This folder is not a Git repository.")
+		err := errors.New("这个文件夹不是 Git 仓库。")
 		a.branch.err = err.Error()
 		a.fail(err)
 		return ""
 	}
 	if n := a.dirtyNotes(); n > 0 {
-		err := errors.New("Save or discard your edits before switching branches.")
+		err := errors.New("切换分支前请先保存或放弃修改。")
 		a.branch.err = err.Error()
 		a.fail(err)
 		return ""
@@ -450,11 +450,11 @@ func (a *app) runBranchChange(what string, fn func(gitpage.Runner) error) {
 }
 
 func toastLabelForBranchChange(what string) string {
-	if name, ok := strings.CutPrefix(what, "switching to "); ok {
-		return "Switched to " + name
+	if name, ok := strings.CutPrefix(what, "切换到 "); ok {
+		return "已切换到 " + name
 	}
-	if name, ok := strings.CutPrefix(what, "creating "); ok {
-		return "Created and switched to " + name
+	if name, ok := strings.CutPrefix(what, "创建 "); ok {
+		return "已创建并切换到 " + name
 	}
 	return what
 }

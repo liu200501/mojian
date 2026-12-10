@@ -36,7 +36,7 @@ func (a *app) tabStrip(c *ui.Context, k *colors) {
 	// when it changes.
 	track := a.trackSurface(ui.ScrollHorizontal(c).Basis(total).Shrink(1).MinWidth(min(total, tabMinW)).Height(tabH+4).
 		Radius(radius), k.Track).Border(0.5, k.TrackBorder).
-		ClipX().DragWindow().Role(ui.RoleTabList).Label("Tabs").Scrollbars(false).
+		ClipX().DragWindow().Role(ui.RoleTabList).Label("标签页").Scrollbars(false).
 		TrackScroll(&a.tabScroll)
 	tabs := append([]*tab(nil), a.tabs...)
 	viewport := track.Bounds().W
@@ -202,12 +202,12 @@ func (a *app) tabItem(c *ui.Context, k *colors, i int, t *tab, width float32, wh
 			actions.Children(func() {
 				if t.dirty() {
 					ui.Box(c).Size(dotSize, dotSize).Radius(dotSize / 2).Background(k.Attention).Shrink(0).
-						Tooltip("Unsaved edits")
+						Tooltip("有未保存的修改")
 				} else if t.hasAttention() {
 					ui.Box(c).Size(dotSize, dotSize).Radius(dotSize / 2).Background(k.Attention).Shrink(0).
-						Tooltip("Terminal needs attention")
+						Tooltip("终端需要注意")
 				}
-				if iconButton(c, k, "x", "Close Tab", iconBtnXs, iconGlyphXs).Tooltip("Close Tab").Clicked() {
+				if iconButton(c, k, "x", "关闭标签页", iconBtnXs, iconGlyphXs).Tooltip("关闭标签页").Clicked() {
 					a.later(func() { a.closeTab(t) })
 				}
 			})
@@ -244,21 +244,21 @@ func (a *app) renameField(c *ui.Context, k *colors, t *tab, name string) {
 }
 
 func (a *app) tabMenu(m *ui.Menu, t *tab) {
-	if m.Item("Rename Tab…").Chosen() {
+	if m.Item("重命名标签页…").Chosen() {
 		a.startRename(t)
 	}
-	if t.Name != "" && m.Item("Reset Name").Chosen() {
+	if t.Name != "" && m.Item("恢复默认名称").Chosen() {
 		t.Name = ""
 		a.changed()
 	}
 	m.Separator()
-	if m.Item("New Tab").Chosen() {
+	if m.Item("新建标签页").Chosen() {
 		a.newTab()
 	}
-	if m.Item("Close Tab").Chosen() {
+	if m.Item("关闭标签页").Chosen() {
 		a.closeTab(t)
 	}
-	if m.Item("Close Other Tabs").Disabled(len(a.tabs) < 2).Chosen() {
+	if m.Item("关闭其他标签页").Disabled(len(a.tabs) < 2).Chosen() {
 		for _, other := range append([]*tab(nil), a.tabs...) {
 			if other != t {
 				a.closeTab(other)

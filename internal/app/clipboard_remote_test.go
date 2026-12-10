@@ -49,7 +49,7 @@ func TestRemotePasteRejectsFolderInsideItself(t *testing.T) {
 	a := newRemoteApp(t, client, root)
 	a.copySelectionTo("foo", false)
 	a.pasteInto("foo")
-	if !strings.Contains(a.err, "a folder cannot be copied into itself") {
+	if !strings.Contains(a.err, "文件夹不能复制到自身内部") {
 		t.Fatalf("recursive paste error = %q", a.err)
 	}
 	if _, err := os.Stat(filepath.Join(root, "foo", "foo copy")); !os.IsNotExist(err) {
@@ -57,7 +57,7 @@ func TestRemotePasteRejectsFolderInsideItself(t *testing.T) {
 	}
 	a.err = ""
 	a.pasteInto(filepath.Join("foo", "inner"))
-	if !strings.Contains(a.err, "a folder cannot be copied into itself") {
+	if !strings.Contains(a.err, "文件夹不能复制到自身内部") {
 		t.Fatalf("descendant paste error = %q", a.err)
 	}
 	if _, err := os.Stat(filepath.Join(root, "foo", "inner", "foo copy")); !os.IsNotExist(err) {

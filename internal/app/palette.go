@@ -235,7 +235,7 @@ func (a *app) paletteItems() []paletteItem {
 		if i < 9 {
 			keys = shortcutDisplay(showTabAccel(i + 1))
 		}
-		tabDetail := "Tab"
+		tabDetail := "标签页"
 		if detail != "" {
 			tabDetail += " " + detail
 		}
@@ -265,8 +265,8 @@ func (a *app) palette(c *ui.Context, k *colors) {
 	chosen := -1
 	splitChosen := -1
 	a.commandDialog(c, k, &a.paletteOpen, func() {
-		in := sheetHeader(c, k, &a.paletteQuery, "Type a command, file, or tab name…",
-			"Search commands, files, and tabs", &a.paletteOpen)
+		in := sheetHeader(c, k, &a.paletteQuery, "输入命令、文件或标签页名称…",
+			"搜索命令、文件和标签页", &a.paletteOpen)
 		submit, split := listNavSplit(in, &a.paletteSel, len(items), &reveal)
 		if split && len(items) > 0 {
 			splitChosen = a.paletteSel
@@ -311,7 +311,7 @@ func (a *app) palette(c *ui.Context, k *colors) {
 			})
 		}).MaxHeight(sheetListHeight(c)).Padding(6)
 		if len(items) == 0 {
-			list.Children(func() { emptyLine(c, k, "No matches") })
+			list.Children(func() { emptyLine(c, k, "没有匹配项") })
 		}
 		if reveal {
 			a.paletteList.ScrollIntoView(a.paletteSel)
@@ -473,7 +473,7 @@ func (a *app) quickOpenModal(c *ui.Context, k *colors) {
 	splitChosen := -1
 	badge := formatLineColBadge(line, col, hasLine)
 	a.commandDialog(c, k, &a.quickOpen, func() {
-		in := sheetHeader(c, k, &a.quickQuery, "Open a file… (file:line, > command, @ symbol)", "Open a file", &a.quickOpen)
+		in := sheetHeader(c, k, &a.quickQuery, "打开文件…（文件:行号，> 命令，@ 符号）", "打开文件", &a.quickOpen)
 		submit, split := listNavSplit(in, &a.quickSel, nRows, &reveal)
 		if split && nRows > 0 {
 			splitChosen = a.quickSel
@@ -503,12 +503,12 @@ func (a *app) quickOpenModal(c *ui.Context, k *colors) {
 				}
 				row.Children(func() {
 					ui.Icon(c, icons.Icon("arrow-right")).Size(15, 15).TextColor(muted)
-					label := fmt.Sprintf("Go to line %d", line)
+					label := fmt.Sprintf("跳到第 %d 行", line)
 					if col > 0 {
-						label = fmt.Sprintf("Go to line %d, column %d", line, col)
+						label = fmt.Sprintf("跳到第 %d 行，第 %d 列", line, col)
 					}
 					ui.Text(c, label).FontSize(rowTitle).FontWeight(500).TextColor(fg)
-					ui.Text(c, "in "+curNote.Title).FontSize(rowDetail).TextColor(muted).
+					ui.Text(c, "在 "+curNote.Title+" 中").FontSize(rowDetail).TextColor(muted).
 						SingleLine().Ellipsis("…").Shrink(1).MinWidth(0)
 				})
 				return
@@ -520,7 +520,7 @@ func (a *app) quickOpenModal(c *ui.Context, k *colors) {
 			}
 		}).MaxHeight(sheetListHeight(c)).Padding(6)
 		if nRows == 0 {
-			list.Children(func() { emptyLine(c, k, "No files match") })
+			list.Children(func() { emptyLine(c, k, "没有匹配的文件") })
 		}
 		if reveal {
 			a.quickList.ScrollIntoView(a.quickSel)

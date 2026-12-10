@@ -99,26 +99,26 @@ func (u *UI) sidebarHeader(c *ui.Context, k *colors) {
 	}
 	hdr.Children(func() {
 		ui.Icon(c, icons.FolderIcon()).Size(16, 16).TextColor(k.TextMuted)
-		ui.Text(c, "Explorer").FontSize(c.Theme().Rem(12.5 / 13)).FontWeight(600).TextColor(k.Text)
+		ui.Text(c, "资源管理器").FontSize(c.Theme().Rem(12.5 / 13)).FontWeight(600).TextColor(k.Text)
 		ui.Spacer(c)
 		ui.Toolbar(c, func() {
-			if iconButton(c, k, "file-plus", "New File", 22, 13).
-				Tooltip(u.tip("New File", "new-file")).Clicked() {
+			if iconButton(c, k, "file-plus", "新建文件", 22, 13).
+				Tooltip(u.tip("新建文件", "new-file")).Clicked() {
 				u.later(func() { u.StartNewFile() })
 			}
-			if iconButton(c, k, "folder-plus", "New Folder", 22, 13).
-				Tooltip(u.tip("New Folder", "new-folder")).Clicked() {
+			if iconButton(c, k, "folder-plus", "新建文件夹", 22, 13).
+				Tooltip(u.tip("新建文件夹", "new-folder")).Clicked() {
 				u.later(func() { u.StartNewFolder() })
 			}
 			if u.refreshing() {
 				ui.Box(c).Size(22, 22).Center().Children(func() {
-					ui.Spinner(c).Size(14, 14).Label("Refreshing project")
+					ui.Spinner(c).Size(14, 14).Label("正在刷新项目")
 				})
-			} else if iconButton(c, k, "refresh-cw", "Refresh Project", 22, 13).
-				Tooltip("Refresh Project").Clicked() {
+			} else if iconButton(c, k, "refresh-cw", "刷新项目", 22, 13).
+				Tooltip("刷新项目").Clicked() {
 				u.later(func() { u.RefreshProject() })
 			}
-		}).Label("Explorer actions").Padding(0).Gap(1)
+		}).Label("资源管理器操作").Padding(0).Gap(1)
 	})
 }
 
@@ -126,7 +126,7 @@ func (u *UI) sidebarSearch(c *ui.Context, k *colors) {
 	field := ui.SearchField(c.Key("tree-search"), u.TreeQueryPtr()).
 		Height(32).Margin(0, 9, 6, 9).Padding(0, 9).Gap(6).Radius(radius).
 		Background(k.Hover).Border(0, ui.Transparent).FontSize(c.Theme().Rem(1)).
-		Placeholder("Search files…").Label("Search files").Bind(u.TreeSearch())
+		Placeholder("搜索文件…").Label("搜索文件").Bind(u.TreeSearch())
 	if field.Submitted() {
 		notes, assets := u.filteredFiles()
 		if len(notes) > 0 {
@@ -187,7 +187,7 @@ func (u *UI) treeFolderRow(c *ui.Context, k *colors, n *fileNode, depth int, row
 		if dirDirty {
 			ui.Spacer(c)
 			ui.Box(c).Size(5, 5).Radius(2.5).Background(k.Attention.Alpha(0.75)).Shrink(0).
-				Tooltip("Contains Git changes")
+				Tooltip("包含 Git 改动")
 		}
 	})
 }
@@ -267,7 +267,7 @@ func (u *UI) treeRenameInput(c *ui.Context, k *colors, dir bool) {
 		ic = icons.FolderIcon()
 	}
 	ui.Icon(c, ic).Size(15, 15).TextColor(k.TextMuted)
-	u.treeDraftInput(c, d, "New name")
+	u.treeDraftInput(c, d, "新名称")
 }
 
 // treeRowKeys gives a focused row the keyboard commands of the Explorer.
@@ -306,12 +306,12 @@ func (u *UI) treeDraftRow(c *ui.Context, k *colors, depth int, dir bool) {
 			ic = icons.FolderIcon()
 		}
 		ui.Icon(c, ic).Size(15, 15).TextColor(k.TextMuted)
-		placeholder := "Folder name"
+		placeholder := "文件夹名称"
 		switch d.Kind {
 		case DraftFile:
-			placeholder = "file name, e.g. app.py"
+			placeholder = "文件名，例如 app.py"
 		case DraftRename:
-			placeholder = "New name"
+			placeholder = "新名称"
 		}
 		u.treeDraftInput(c, d, placeholder)
 	})
@@ -346,8 +346,8 @@ func (u *UI) emptyTree(c *ui.Context, k *colors) {
 				Children(func() {
 					ui.Icon(c, icons.Icon("file-plus")).Size(20, 20).TextColor(k.TextFaint)
 				})
-			ui.Text(c, "No files here").FontSize(c.Theme().Rem(1)).FontWeight(600).TextColor(k.Text)
-			if ui.Button(c, "New File").Clicked() {
+			ui.Text(c, "这里没有文件").FontSize(c.Theme().Rem(1)).FontWeight(600).TextColor(k.Text)
+			if ui.Button(c, "新建文件").Clicked() {
 				u.later(func() { u.StartNewFile() })
 			}
 		})
@@ -357,7 +357,7 @@ func (u *UI) emptyTree(c *ui.Context, k *colors) {
 func (u *UI) searchResults(c *ui.Context, k *colors) {
 	notes, assets := u.filteredFiles()
 	if len(notes) == 0 && len(assets) == 0 {
-		ui.Text(c, "No files match").FontSize(c.Theme().Rem(12.5/13)).TextColor(k.TextFaint).Padding(10, 8)
+		ui.Text(c, "没有匹配的文件").FontSize(c.Theme().Rem(12.5/13)).TextColor(k.TextFaint).Padding(10, 8)
 		return
 	}
 	drawRow := func(rel, title string, dirty bool, n *note) {

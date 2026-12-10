@@ -37,10 +37,10 @@ type termTab struct {
 }
 
 // displayTitle returns the terminal program's live OSC title when set,
-// otherwise the fallback spec title ("Terminal" or "SSH · host").
+// otherwise the fallback spec title ("终端" or "SSH · host").
 func (t *termTab) displayTitle() string {
 	if t == nil {
-		return "Terminal"
+		return "终端"
 	}
 	if t.Term != nil {
 		if title := strings.TrimSpace(t.Term.Title()); title != "" {
@@ -75,7 +75,7 @@ func (s termSpec) title() string {
 	if s.Host != "" {
 		return "SSH · " + s.Host
 	}
-	return "Terminal"
+	return "终端"
 }
 
 // warmSessionServer starts the local session server before the first
@@ -102,7 +102,7 @@ func (a *app) terminalDir() string {
 
 func (a *app) toggleTerminal() {
 	if !terminalsSupported() {
-		a.fail(errors.New("terminals are unavailable in this build"))
+		a.fail(errors.New("此版本不支持终端"))
 		return
 	}
 	if t := a.tab(); t != nil {
@@ -170,11 +170,11 @@ func (a *app) addSplitTerminalSide(from *pane, tt *termTab, side splitSide) *pan
 // of the active tab, as one of the tab's panes.
 func (a *app) newTerminalPane() {
 	if !terminalsSupported() {
-		a.fail(errors.New("terminals are unavailable in this build"))
+		a.fail(errors.New("此版本不支持终端"))
 		return
 	}
 	if a.store == nil || a.store.IsMemory() {
-		a.fail(errors.New("terminals need a project on disk"))
+		a.fail(errors.New("终端需要一个磁盘上的项目"))
 		return
 	}
 	if a.terminalTab() == nil {
@@ -269,7 +269,7 @@ func (a *app) defaultTerminalServer() string {
 // the session server. The process outlives the app.
 func (a *app) startTerminalSpec(spec termSpec) (*termTab, error) {
 	if !terminalsSupported() {
-		return nil, errors.New("terminals are unavailable in this build")
+		return nil, errors.New("此版本不支持终端")
 	}
 	if a.shellStarter != nil {
 		return a.shellStarter()
@@ -300,7 +300,7 @@ func (a *app) terminalClientExisting(spec termSpec) (*session.Client, error) {
 	if rc := a.remoteForHost(spec.Server); rc != nil {
 		return rc.Client, nil
 	}
-	return nil, fmt.Errorf("%s is not connected", spec.Server)
+	return nil, fmt.Errorf("%s 未连接", spec.Server)
 }
 
 // terminalClient chooses the session server that owns a terminal. A
@@ -398,18 +398,18 @@ func (a *app) terminalOptions(conn *session.Stream, tt *termTab) terminal.Option
 		},
 		OnBell: func() {
 			update(func() {
-				a.markTerminalAttention(tt, "Bell")
+				a.markTerminalAttention(tt, "响铃")
 				if a.NotifyBell && !a.harness && !a.quitting && (a.win == nil || !a.win.IsFocused()) {
-					a.notifyTerminal("Terminal", tt, "")
+					a.notifyTerminal("终端", tt, "")
 				}
 				a.invalidate()
 			})
 		},
 		OnExit: func(code int) {
 			update(func() {
-				a.markTerminalAttention(tt, "exit "+strconv.Itoa(code))
+				a.markTerminalAttention(tt, "退出码 "+strconv.Itoa(code))
 				if a.NotifyExit && !a.harness && !a.quitting && (a.win == nil || !a.win.IsFocused()) {
-					a.notifyTerminal("Terminal finished", tt, "exit "+strconv.Itoa(code))
+					a.notifyTerminal("终端已结束", tt, "退出码 "+strconv.Itoa(code))
 				}
 				a.invalidate()
 			})
@@ -486,7 +486,7 @@ func lastScreenLine(screen string) string {
 	lines := strings.Split(screen, "\n")
 	for i := len(lines) - 1; i >= 0; i-- {
 		text := strings.Join(strings.Fields(lines[i]), " ")
-		if text == "" || promptOnly(text) || text == "[Disconnected]" {
+		if text == "" || promptOnly(text) || text == "[已断开]" {
 			continue
 		}
 		if r := []rune(text); len(r) > 160 {
@@ -544,7 +544,7 @@ func (a *app) rethemeTerminals() {
 // is started there again.
 func (a *app) sessions() (*session.Client, error) {
 	if a.localServerStopped {
-		return nil, errors.New("the local server is stopped; start it in Settings › Hosts")
+		return nil, errors.New("本地服务器已停止；请在 设置 › 主机 中启动")
 	}
 	if a.sessionClient != nil {
 		select {

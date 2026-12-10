@@ -10,27 +10,27 @@ import (
 
 // themeLabels name the three appearances, in the value the setting keeps:
 // System, Light, Dark.
-var themeLabels = []string{"System", "Light", "Dark"}
+var themeLabels = []string{"跟随系统", "浅色", "深色"}
 
 // settingsAppearancePage offers the appearance as a compact control, since
 // it is a choice of two worlds rather than a look, and the look itself as a
 // grid of themes, each drawn the way the window would be.
 func (u *UI) settingsAppearancePage(c *ui.Context, k *colors) {
-	modeDetail := "Follow the system's light or dark appearance."
+	modeDetail := "跟随系统的浅色或深色外观。"
 	if runtime.GOOS == "darwin" {
-		modeDetail = "Follow this Mac's light or dark appearance."
+		modeDetail = "跟随这台 Mac 的浅色或深色外观。"
 	}
 	switch u.Appearance {
 	case 1:
-		modeDetail = "Always use the light appearance."
+		modeDetail = "始终使用浅色外观。"
 	case 2:
-		modeDetail = "Always use the dark appearance."
+		modeDetail = "始终使用深色外观。"
 	}
 	u.settingsSection(c, k, "", func() {
 		u.settingsChoiceRow(c, k, "appearance-mode", "Mode", modeDetail,
 			func() int { return u.Appearance }, func(n int) { u.setAppearance(n) }, themeLabels)
 	})
-	u.settingsSection(c, k, "THEME", func() {
+	u.settingsSection(c, k, "主题", func() {
 		dark := u.dark(c)
 		ui.RadioGroup(c, func() {
 			for _, ch := range theme.Choices {
@@ -47,7 +47,7 @@ func (u *UI) themeTile(c *ui.Context, k *colors, ch theme.Choice, dark bool, cho
 	sel := theme.Resolve(*chosen) == ch.ID
 	tk := theme.Window(ch.ID, dark)
 	tile := ui.RadioBase(c.Key("theme-"+ch.ID), chosen, ch.ID).Width(132).Padding(6).
-		Radius(10).Label(ch.Name + " theme")
+		Radius(10).Label(ch.Name + " 主题")
 	tile.OnChange(func() {
 		u.setTheme(*chosen)
 		u.saveSettings()

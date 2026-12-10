@@ -196,9 +196,9 @@ type Page struct {
 // Title names the page for the window.
 func (p *Page) Title() string {
 	if p.Mode == ModeHistory {
-		return "History"
+		return "历史"
 	}
-	return "Changes"
+	return "改动"
 }
 
 type StatusData struct {
@@ -219,7 +219,7 @@ func (p *Page) Toggle(h Host) {
 		return
 	}
 	if !hasProject(h) {
-		h.Fail(errors.New("the diff needs a project on disk"))
+		h.Fail(errors.New("查看差异需要磁盘上的项目"))
 		return
 	}
 	p.Open = true

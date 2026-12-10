@@ -79,7 +79,7 @@ func TestSplitOpensEmptyPaneThenFile(t *testing.T) {
 	if panes[1].Note != nil || panes[1].Asset != nil || panes[1].Term != nil {
 		t.Fatal("the split should start with an empty pane")
 	}
-	if !tt.HasText("Open a file in this pane") {
+	if !tt.HasText("在此窗格打开文件") {
 		t.Fatalf("empty pane texts: %q", tt.Texts())
 	}
 
@@ -239,7 +239,7 @@ func TestFolderThroughUI(t *testing.T) {
 	a := newProjectApp(t)
 	a.treeSel = ""
 	tt := ui.NewTester(a.view, 1100, 700)
-	if err := tt.Click("New Folder"); err != nil {
+	if err := tt.Click("新建文件夹"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -267,7 +267,7 @@ func TestNewFileThroughUI(t *testing.T) {
 	a := newProjectApp(t)
 	a.treeSel = "scripts"
 	tt := ui.NewTester(a.view, 1100, 700)
-	if err := tt.Click("New File"); err != nil {
+	if err := tt.Click("新建文件"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -299,7 +299,14 @@ func TestNewFileDraftBlurCommitsAfterClick(t *testing.T) {
 	a := newProjectApp(t)
 	a.treeSel = "scripts"
 	tt := ui.NewTester(a.view, 1100, 700)
-	if err := tt.Click("New File"); err != nil {
+	tt.Frame()
+	// A fresh tab keeps the welcome page (which lists the same files) out of
+	// the window, so "app.js" can only mean the tree row.
+	if err := tt.Click("新建标签页"); err != nil {
+		t.Fatal(err)
+	}
+	tt.Frame()
+	if err := tt.Click("新建文件"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -320,7 +327,8 @@ func TestNewFileDraftBlurCommitsAfterClick(t *testing.T) {
 		t.Fatalf("clicking away lost the new-file draft (err=%q)", a.err)
 	}
 	if a.currentNote() == created {
-		t.Fatal("the blurred draft stole focus from the clicked file")
+		cur := a.currentNote()
+		t.Fatalf("the blurred draft stole focus from the clicked file (current=%q draft=%+v err=%q)", cur.Rel, a.treeDraft, a.err)
 	}
 }
 
@@ -427,10 +435,10 @@ func TestSettingsPageAndPersistence(t *testing.T) {
 	a.settingsPath = filepath.Join(t.TempDir(), "settings.json")
 	tt := ui.NewTester(a.settingsWindowView, 900, 640)
 	tt.Frame()
-	if !tt.HasText("General") || !tt.HasText("Appearance") {
+	if !tt.HasText("常规") || !tt.HasText("外观") {
 		t.Fatalf("settings window texts: %q", tt.Texts())
 	}
-	if terminalsSupported() && !tt.HasText("Hosts") {
+	if terminalsSupported() && !tt.HasText("主机") {
 		t.Fatalf("settings window texts: %q", tt.Texts())
 	}
 	a.EditorFontSize = 15
@@ -463,7 +471,7 @@ func TestMarkdownPreviewRendersWithoutToggleButton(t *testing.T) {
 	p := a.tab().Focus
 	p.Preview = true
 	tt.Frame()
-	if !tt.HasText("Welcome to Mojian") {
+	if !tt.HasText("欢迎使用 Mojian") {
 		t.Fatalf("rendered Markdown texts: %q", tt.Texts())
 	}
 	for _, txt := range tt.Texts() {
@@ -543,7 +551,7 @@ func TestBinaryFilesAppearOpenAndRestore(t *testing.T) {
 	}
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if !tt.HasText("archive.zip") || !tt.HasText("Binary") || !tt.HasText("This file cannot be edited as text.") {
+	if !tt.HasText("archive.zip") || !tt.HasText("Binary") || !tt.HasText("这个文件不能按文本编辑。") {
 		t.Fatalf("binary pane texts: %q", tt.Texts())
 	}
 	a.layoutPath = filepath.Join(t.TempDir(), "layout.json")
@@ -564,11 +572,11 @@ func TestSettingsAppearanceAndEditor(t *testing.T) {
 	tt := ui.NewTester(a.view, 1100, 700)
 	settings := ui.NewTester(a.settingsWindowView, 900, 640)
 	settings.Frame()
-	if err := settings.Click("Appearance"); err != nil {
+	if err := settings.Click("外观"); err != nil {
 		t.Fatal(err)
 	}
 	settings.Frame()
-	if err := settings.Click("Dark"); err != nil {
+	if err := settings.Click("深色"); err != nil {
 		t.Fatal(err)
 	}
 	settings.Frame()
@@ -596,18 +604,18 @@ func TestSettingsCategoriesAndFontFamily(t *testing.T) {
 	settings := ui.NewTester(a.settingsWindowView, 900, 640)
 	settings.Frame()
 	if terminalsSupported() {
-		if err := settings.Click("Terminal"); err != nil {
+		if err := settings.Click("终端"); err != nil {
 			t.Fatal(err)
 		}
 		settings.Frame()
 		if a.settings.Cat != settingsTerminal {
 			t.Fatalf("category after Terminal: %d", a.settings.Cat)
 		}
-		if got := settings.HasText("Option as Alt"); got != (runtime.GOOS == "darwin") {
+		if got := settings.HasText("Option 键当 Alt 用"); got != (runtime.GOOS == "darwin") {
 			t.Fatalf("Option as Alt visibility = %v, platform %s: %q", got, runtime.GOOS, settings.Texts())
 		}
 	}
-	if err := settings.Click("Editor"); err != nil {
+	if err := settings.Click("编辑器"); err != nil {
 		t.Fatal(err)
 	}
 	settings.Frame()
@@ -636,13 +644,13 @@ func TestFileTreeButtonSitsAtTheFarLeft(t *testing.T) {
 	a := newProjectApp(t)
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	tree, ok := tt.Find("File Tree")
+	tree, ok := tt.Find("文件树")
 	if !ok {
 		t.Fatal("no File Tree button")
 	}
-	chip, ok := tt.Find("Switch server: Local")
+	chip, ok := tt.Find("切换服务器：Local")
 	if !ok {
-		chip, ok = tt.Find("Switch project: " + a.projectName())
+		chip, ok = tt.Find("切换项目：" + a.projectName())
 	}
 	if !ok {
 		t.Fatal("no header chip")
@@ -680,7 +688,7 @@ func TestTabCloseButtonIsAlwaysVisible(t *testing.T) {
 	if len(a.tabs) != 1 {
 		t.Fatalf("tabs: %d", len(a.tabs))
 	}
-	if !tt.HasText("Close Tab") {
+	if !tt.HasText("关闭标签页") {
 		t.Fatalf("the only tab shows no close button: %q", tt.Texts())
 	}
 	name, detail := a.tab().label()
@@ -690,10 +698,10 @@ func TestTabCloseButtonIsAlwaysVisible(t *testing.T) {
 	}
 	tt.Move(r.X+r.W/2, r.Y+r.H/2)
 	tt.Frame()
-	if !tt.HasText("Close Tab") {
+	if !tt.HasText("关闭标签页") {
 		t.Fatalf("the close button disappeared on hover: %q", tt.Texts())
 	}
-	if err := tt.Click("Close Tab"); err != nil {
+	if err := tt.Click("关闭标签页"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()

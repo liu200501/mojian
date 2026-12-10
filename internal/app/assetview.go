@@ -108,7 +108,7 @@ func (a *app) binaryBody(c *ui.Context, k *colors, p *pane) {
 				ui.Icon(c, icons.Icon("file-text")).Size(28, 28).TextColor(k.TextMuted)
 				ui.Text(c, p.Asset.Name).FontSize(c.Theme().Rem(14.0 / 13)).FontWeight(600).TextColor(k.Text).
 					TextAlign(ui.Center).MaxWidth(460)
-				ui.Text(c, "This file cannot be edited as text.").FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.TextFaint).
+				ui.Text(c, "这个文件不能按文本编辑。").FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.TextFaint).
 					TextAlign(ui.Center).MaxWidth(460)
 			})
 		})
@@ -158,9 +158,9 @@ func (a *app) pdfBody(c *ui.Context, k *colors, p *pane) {
 	case v.pdfErr != "":
 		a.assetError(c, k, p, errors.New(v.pdfErr))
 	case v.pdfLoading:
-		pdfStatus(c, k, "Reading PDF…", "The document's pages are being counted.")
+		pdfStatus(c, k, "正在读取 PDF…", "正在统计页数。")
 	case v.pdfCount == 0:
-		a.assetError(c, k, p, errors.New("this PDF has no pages"))
+		a.assetError(c, k, p, errors.New("这个 PDF 没有页面"))
 	default:
 		page := min(max(v.pdfPage, 0), v.pdfCount-1)
 		v.pdfPage = page
@@ -215,12 +215,12 @@ func (a *app) pdfBody(c *ui.Context, k *colors, p *pane) {
 		ui.Column(c).Grow(1).MinHeight(0).Children(func() {
 			switch {
 			case rendering:
-				pdfStatus(c, k, fmt.Sprintf("Drawing page %d…", page+1),
-					"Pages are drawn as you turn to them.")
+				pdfStatus(c, k, fmt.Sprintf("正在绘制第 %d 页…", page+1),
+					"翻到哪页就绘制哪页。")
 			case failed:
 				ui.Box(c).Grow(1).MinHeight(0).Center().Padding(24).Children(func() {
 					ui.Column(c).Center().Gap(6).Children(func() {
-						ui.Text(c, fmt.Sprintf("Page %d of this PDF could not be drawn.", page+1)).FontSize(c.Theme().Rem(12.0 / 13)).FontWeight(550).TextColor(k.TextMuted).
+						ui.Text(c, fmt.Sprintf("这个 PDF 的第 %d 页无法绘制。", page+1)).FontSize(c.Theme().Rem(12.0 / 13)).FontWeight(550).TextColor(k.TextMuted).
 							TextAlign(ui.Center).MaxWidth(460)
 						ui.Text(c, errText).FontSize(c.Theme().Rem(11.0 / 13)).TextColor(k.TextFaint).
 							TextAlign(ui.Center).MaxWidth(460)
@@ -252,21 +252,21 @@ func (a *app) pdfFooter(c *ui.Context, k *colors, p *pane) {
 			ui.Text(c, "PDF").FontSize(c.Theme().Rem(10.5 / 13)).FontWeight(600).TextColor(k.TextFaint)
 			ui.Text(c, "·").FontSize(c.Theme().Rem(10.0 / 13)).TextColor(k.TextFaint)
 			if n > 1 {
-				if iconButton(c, k, "chevron-left", "Previous Page", iconBtnSm, iconGlyphSm).
+				if iconButton(c, k, "chevron-left", "上一页", iconBtnSm, iconGlyphSm).
 					Disabled(v.pdfPage <= 0).Clicked() {
 					v.pdfPage--
 					v.pdfImage = nil
 					a.invalidate()
 				}
-				ui.Text(c, fmt.Sprintf("Page %d of %d", v.pdfPage+1, n)).FontSize(c.Theme().Rem(10.5 / 13)).TextColor(k.TextMuted)
-				if iconButton(c, k, "chevron-right", "Next Page", iconBtnSm, iconGlyphSm).
+				ui.Text(c, fmt.Sprintf("第 %d 页，共 %d 页", v.pdfPage+1, n)).FontSize(c.Theme().Rem(10.5 / 13)).TextColor(k.TextMuted)
+				if iconButton(c, k, "chevron-right", "下一页", iconBtnSm, iconGlyphSm).
 					Disabled(v.pdfPage >= n-1).Clicked() {
 					v.pdfPage++
 					v.pdfImage = nil
 					a.invalidate()
 				}
 			} else {
-				ui.Text(c, "Page 1 of 1").FontSize(c.Theme().Rem(10.5 / 13)).TextColor(k.TextMuted)
+				ui.Text(c, "第 1 页，共 1 页").FontSize(c.Theme().Rem(10.5 / 13)).TextColor(k.TextMuted)
 			}
 			ui.Spacer(c)
 			ui.Text(c, fileSize(p.Asset.Size)).FontSize(c.Theme().Rem(10.5 / 13)).TextColor(k.TextFaint)
@@ -304,7 +304,7 @@ func (a *app) openButton(c *ui.Context, k *colors, p *pane) {
 		return
 	}
 	b := ui.ButtonBase(c).Padding(4, 9).Radius(radius).
-		Cursor(ui.CursorPointer).Label("Open in Default App")
+		Cursor(ui.CursorPointer).Label("用默认程序打开")
 	if b.Hovered() {
 		b.Background(k.Hover)
 	}
@@ -314,7 +314,7 @@ func (a *app) openButton(c *ui.Context, k *colors, p *pane) {
 		}
 	}
 	b.Children(func() {
-		ui.Text(c, "Open").FontSize(c.Theme().Rem(11.5 / 13)).FontWeight(550).TextColor(k.Text)
+		ui.Text(c, "打开").FontSize(c.Theme().Rem(11.5 / 13)).FontWeight(550).TextColor(k.Text)
 	})
 }
 

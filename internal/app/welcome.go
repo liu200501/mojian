@@ -23,31 +23,31 @@ func (a *app) welcomePage(c *ui.Context, k *colors, vw, vh float32) {
 						ui.Icon(c, brandMark(c)).Size(34, 34)
 					})
 					ui.Column(c).Gap(2).Children(func() {
-						ui.Text(c, "Welcome to Mojian").FontSize(c.Theme().Rem(22.0 / 13)).FontWeight(650).
+						ui.Text(c, "欢迎使用 Mojian").FontSize(c.Theme().Rem(22.0 / 13)).FontWeight(650).
 							TextColor(k.Text)
-						ui.Text(c, "A quiet editor for the files in your project.").FontSize(c.Theme().Rem(12.5 / 13)).TextColor(k.TextMuted)
+						ui.Text(c, "一个安静的编辑器，专心编辑项目里的文件。").FontSize(c.Theme().Rem(12.5 / 13)).TextColor(k.TextMuted)
 					})
 				})
 
 				actions := ui.Column(c).FillWidth().Background(k.Card).
 					Border(1, k.CardBorder).Radius(radius).Clip()
 				actions.Children(func() {
-					a.welcomeAction(c, k, "file-plus", "New File…", cmdNewNote, func() { a.startNewFile() })
+					a.welcomeAction(c, k, "file-plus", "新建文件…", cmdNewNote, func() { a.startNewFile() })
 					ui.Divider(c)
-					a.welcomeAction(c, k, "search", "Open File…", cmdNotes, func() { a.openQuickOpen() })
+					a.welcomeAction(c, k, "search", "打开文件…", cmdNotes, func() { a.openQuickOpen() })
 					if runtime.GOOS != "js" {
 						ui.Divider(c)
-						a.welcomeAction(c, k, "folder-open", "Open Project…", cmdOpenProject, func() { a.openProjectPicker() })
+						a.welcomeAction(c, k, "folder-open", "打开项目…", cmdOpenProject, func() { a.openProjectPicker() })
 						if terminalsSupported() {
 							ui.Divider(c)
-							a.welcomeAction(c, k, "square-terminal", "Open Terminal", cmdTerminal, func() { a.toggleTerminal() })
+							a.welcomeAction(c, k, "square-terminal", "打开终端", cmdTerminal, func() { a.toggleTerminal() })
 						}
 					}
 				})
 
 				notes := a.welcomeNotes()
 				if len(notes) > 0 {
-					sectionLabel(c, k, "Recent files").Padding(2, 2)
+					sectionLabel(c, k, "最近打开").Padding(2, 2)
 					recent := ui.Column(c).FillWidth().Background(k.Card).
 						Border(1, k.CardBorder).Radius(radius).Clip()
 					recent.Children(func() {
@@ -82,10 +82,10 @@ func (a *app) welcomePage(c *ui.Context, k *colors, vw, vh float32) {
 						footerHints = append(footerHints, keys+" "+label)
 					}
 				}
-				addHint(cmdSettings, "Settings")
-				addHint(cmdPalette, "Commands")
+				addHint(cmdSettings, "设置")
+				addHint(cmdPalette, "命令")
 				if runtime.GOOS != "js" {
-					addHint(cmdOpenProject, "Open Project")
+					addHint(cmdOpenProject, "打开项目")
 				}
 				if len(footerHints) > 0 {
 					ui.Text(c, strings.Join(footerHints, "     ")).FontSize(c.Theme().Rem(11.0 / 13)).TextColor(k.TextFaint).TextAlign(ui.Center)

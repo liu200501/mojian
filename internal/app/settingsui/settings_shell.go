@@ -32,7 +32,7 @@ func (u *UI) shellCommandRow(c *ui.Context, k *colors) {
 	if exeErr == nil {
 		st, stErr = u.shellStatus(exe, shell)
 	}
-	u.settingRow(c, k, "Shell command", shellDetail(st, exeErr, stErr), func() {
+	u.settingRow(c, k, "Shell 命令", shellDetail(st, exeErr, stErr), func() {
 		u.settingsChoiceControl(c, k, "shell-command", "Shell", int(shell),
 			[]string{"Zsh", "Bash"}, func(i int) {
 				u.ShellCommand = shellcmd.Shell(i).Name()
@@ -40,12 +40,12 @@ func (u *UI) shellCommandRow(c *ui.Context, k *colors) {
 				u.invalidate()
 			})
 		installed := st.Installed && st.Current
-		label, primary := "Install", true
+		label, primary := "安装", true
 		switch {
 		case installed:
-			label, primary = "Remove", false
+			label, primary = "移除", false
 		case st.Installed:
-			label = "Update"
+			label = "更新"
 		}
 		button := settingsButton(c, label, primary).Disabled(exeErr != nil || stErr != nil)
 		if button.Clicked() {
@@ -61,12 +61,12 @@ func (u *UI) changeShellCommand(exe string, shell shellcmd.Shell, path string, r
 		if err := shellcmd.Remove(shell); err != nil {
 			u.Notice = err.Error()
 		} else {
-			u.Notice = "Removed the mojian command from " + shortPath(path) + "."
+			u.Notice = "已从 " + shortPath(path) + " 移除了 mojian 命令。"
 		}
 	} else if _, err := shellcmd.Install(exe, shell); err != nil {
 		u.Notice = err.Error()
 	} else {
-		u.Notice = "Added the mojian command to " + shortPath(path) + ". Open a new terminal to use it."
+		u.Notice = "已把 mojian 命令加到 " + shortPath(path) + "。打开新的终端就能用。"
 	}
 	u.shellCmd.key = ""
 	u.invalidate()
@@ -103,11 +103,11 @@ func shellDetail(st shellcmd.State, exeErr, stErr error) string {
 	case stErr != nil:
 		return stErr.Error()
 	case st.Installed && st.Current:
-		return "Installed in " + shortPath(st.Path) + "."
+		return "已安装在 " + shortPath(st.Path) + "。"
 	case st.Installed:
-		return "The block in " + shortPath(st.Path) + " runs another Mojian; Update points it here."
+		return shortPath(st.Path) + " 里的那段指向另一个 Mojian，点“更新”可指向这里。"
 	default:
-		return "Adds an alias to " + shortPath(st.Path) + "; open a new terminal after installing."
+		return "把别名加到 " + shortPath(st.Path) + "；装好后请打开新终端。"
 	}
 }
 

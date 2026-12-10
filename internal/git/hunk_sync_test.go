@@ -81,27 +81,27 @@ func TestHunkNavigationMapsGitHunksToViewerRuns(t *testing.T) {
 	if len(p.hunkRuns) != 2 || len(p.diffView.Hunks()) != 3 {
 		t.Fatalf("mappings=%+v runs=%d", p.hunkRuns, len(p.diffView.Hunks()))
 	}
-	if err := tt.Click("Next Hunk"); err != nil {
+	if err := tt.Click("下一处改动"); err != nil {
 		t.Fatal(err)
 	}
 	for range 2 {
 		tt.Frame()
 	}
 	current, inside := p.diffView.CurrentHunk()
-	if p.HunkSel != 1 || current != 2 || !inside || p.gitHunkForRun(current) != 1 || !tt.HasText("Hunk 2/2") {
+	if p.HunkSel != 1 || current != 2 || !inside || p.gitHunkForRun(current) != 1 || !tt.HasText("第 2/2 处改动") {
 		t.Fatalf("selected Git hunk=%d viewer run=%d inside=%v", p.HunkSel, current, inside)
 	}
 }
 
 func TestHunkScrollWinsOverPreviousCaret(t *testing.T) {
 	p, tt := newTwoHunkPage(t)
-	if err := tt.Click("Next Hunk"); err != nil {
+	if err := tt.Click("下一处改动"); err != nil {
 		t.Fatal(err)
 	}
 	for range 2 {
 		tt.Frame()
 	}
-	if err := tt.Click("Previous Hunk"); err != nil {
+	if err := tt.Click("上一处改动"); err != nil {
 		t.Fatal(err)
 	}
 	for range 2 {
@@ -126,23 +126,23 @@ func TestNarrowWindowKeepsActionsReachable(t *testing.T) {
 	for range 2 {
 		tt.Frame()
 	}
-	if err := tt.Click("File Actions"); err != nil {
+	if err := tt.Click("文件操作"); err != nil {
 		t.Fatal(err)
 	}
-	if !tt.HasText("Unstage") {
+	if !tt.HasText("取消暂存") {
 		t.Fatalf("file menu: %q", tt.Texts())
 	}
-	if err := tt.Click("File Actions"); err != nil {
+	if err := tt.Click("文件操作"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if err := tt.Click("Hunk Actions"); err != nil {
+	if err := tt.Click("改动操作"); err != nil {
 		t.Fatal(err)
 	}
-	if !tt.HasText("Stage Hunk") || !tt.HasText("Discard Hunk") {
+	if !tt.HasText("暂存这一处") || !tt.HasText("丢弃这一处") {
 		t.Fatalf("hunk menu: %q", tt.Texts())
 	}
-	if err := tt.Click("Stage Hunk"); err != nil {
+	if err := tt.Click("暂存这一处"); err != nil {
 		t.Fatal(err)
 	}
 	if p.ActionErr != "" {

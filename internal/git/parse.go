@@ -49,7 +49,7 @@ func ReadStatus(r Runner, project string) StatusData {
 	d := StatusData{Root: project}
 	root, prefix, ok := repoRoot(r, project)
 	if !ok {
-		d.Err = "This folder is not a Git repository."
+		d.Err = "这个文件夹不是 Git 仓库。"
 		return d
 	}
 	d.Root, d.Prefix = root, prefix
@@ -229,16 +229,16 @@ func untrackedDiff(r Runner, root, path, display string) (string, error) {
 	}
 	data, err := r.ReadFile(root, path, 512*1024)
 	if err != nil {
-		if strings.Contains(strings.ToLower(err.Error()), "is a directory") {
-			return "This is a folder Git does not track.\n", nil
+		if strings.Contains(strings.ToLower(err.Error()), "是一个文件夹") {
+			return "这是 Git 未跟踪的文件夹。\n", nil
 		}
 		return "", err
 	}
 	if len(data) > 512*1024 {
-		return "File is too large to show here.\n", nil
+		return "文件太大，这里显示不了。\n", nil
 	}
 	if bytes.IndexByte(data, 0) >= 0 {
-		return "Binary file not shown.\n", nil
+		return "二进制文件不显示。\n", nil
 	}
 	text := strings.ReplaceAll(string(data), "\r\n", "\n")
 	trailingNewline := strings.HasSuffix(text, "\n")
@@ -247,7 +247,7 @@ func untrackedDiff(r Runner, root, path, display string) (string, error) {
 		lines = lines[:len(lines)-1]
 	}
 	if len(lines) == 0 {
-		return "Empty file.\n", nil
+		return "空文件。\n", nil
 	}
 	var b strings.Builder
 	fmt.Fprintf(&b, "diff --git a/%s b/%s\nnew file mode 100644\n--- /dev/null\n+++ b/%s\n", display, display, display)
@@ -284,10 +284,10 @@ func runGitStdin(dir, stdin string, args ...string) (string, error) {
 	cmd.Stderr = &errb
 	err := cmd.Run()
 	if ctx.Err() != nil {
-		return "", errors.New("git timed out")
+		return "", errors.New("git 超时")
 	}
 	if out.truncated {
-		return out.String(), errors.New("git output exceeded 2 MiB")
+		return out.String(), errors.New("git 输出超过 2 MiB")
 	}
 	if err != nil {
 		msg := strings.TrimSpace(errb.String())

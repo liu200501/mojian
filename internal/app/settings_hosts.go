@@ -18,7 +18,7 @@ var sshConfigPathFn = remotehost.DefaultSSHConfigPath
 
 func (a *app) settingsHostsPage(c *ui.Context, k *colors) {
 	if remoteSupported() {
-		a.settings.Section(c, k, "ADD HOST", func() {
+		a.settings.Section(c, k, "添加主机", func() {
 			ui.Column(c).Padding(14, 16).Gap(8).Children(func() {
 				var addr, name ui.Element
 				ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
@@ -27,24 +27,24 @@ func (a *app) settingsHostsPage(c *ui.Context, k *colors) {
 					addrField.Children(func() {
 						ui.Icon(c, icons.Icon("server")).Size(13, 13).TextColor(k.TextFaint)
 						addr = ui.TextInputBase(c, &a.hostDraftAddr).Grow(1).MinWidth(0).
-							FontSize(12).Placeholder("me@devbox").Label("Host address")
+							FontSize(12).Placeholder("me@devbox").Label("主机地址")
 					})
 					nameField := ui.Row(c).Width(140).Height(30).Padding(0, 9).
 						Radius(radius).Background(k.Hover).AlignItems(ui.Center)
 					nameField.Children(func() {
 						name = ui.TextInputBase(c, &a.hostDraftName).Grow(1).FontSize(c.Theme().Rem(12.0 / 13)).
-							Placeholder("Name").Label("Host name")
+							Placeholder("名称").Label("主机名称")
 					})
 					if addr.Submitted() || name.Submitted() {
 						a.addHostChecked()
 					}
-					if settingsButton(c, "Add", true).Clicked() {
+					if settingsButton(c, "添加", true).Clicked() {
 						a.addHostChecked()
 					}
 				})
 				ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
-					ui.Text(c, "Anything ssh accepts: buildbox, me@devbox, or ssh://me@devbox:2222.").FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.TextFaint).Grow(1).MinWidth(0)
-					if settingsButton(c, "Import from ~/.ssh/config", false).Clicked() {
+					ui.Text(c, "ssh 能接受的写法都行：buildbox、me@devbox，或 ssh://me@devbox:2222。").FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.TextFaint).Grow(1).MinWidth(0)
+					if settingsButton(c, "从 ~/.ssh/config 导入", false).Clicked() {
 						a.openSSHConfigImport()
 					}
 				})
@@ -54,7 +54,7 @@ func (a *app) settingsHostsPage(c *ui.Context, k *colors) {
 			})
 		})
 	}
-	a.settings.Section(c, k, "SERVERS", func() {
+	a.settings.Section(c, k, "服务器", func() {
 		ui.Column(c).Padding(6).Children(func() {
 			a.hostSettingsRow(c, k, "", "", "Local", thisComputerName(), a.serverAlias == "")
 			if remoteSupported() {
@@ -67,15 +67,15 @@ func (a *app) settingsHostsPage(c *ui.Context, k *colors) {
 					a.hostSettingsRow(c, k, h.Address, h.Name, label, h.Address, a.serverAlias == h.Address)
 				}
 				if len(a.hosts()) == 0 {
-					ui.Text(c, "No SSH servers yet. Add one above.").FontSize(c.Theme().Rem(12.0/13)).TextColor(k.TextFaint).Padding(12, 10)
+					ui.Text(c, "还没有 SSH 服务器，在上面添加一个。").FontSize(c.Theme().Rem(12.0/13)).TextColor(k.TextFaint).Padding(12, 10)
 				}
 			}
 		})
 	})
 	if remoteSupported() {
-		a.settings.Note(c, k, "Set Up Server uploads mojian-server and libghostty-vt to ~/.local/share/mojian on the host, using your SSH key. No root, no service and no open port: the app reaches it over the stdio of a plain SSH command. A server keeps running when Mojian or the SSH connection disconnects and never stops on its own: Stop Server ends it and its terminals, and Start Server brings it back. The Local row controls this machine's server the same way.")
+		a.settings.Note(c, k, "“配置服务器”会用你的 SSH 密钥把 mojian-server 和 libghostty-vt 传到主机的 ~/.local/share/mojian。不需要 root、不装服务、不开端口：应用通过普通 SSH 命令的标准输入输出与它通信。Mojian 或 SSH 连接断开后服务器仍在运行，也不会自己停：点“停止服务器”会结束它和它的终端，点“启动服务器”可以再拉起来。“本机”这一行用同样的方式管理这台机器的服务器。")
 	} else {
-		a.settings.Note(c, k, "The Local row controls this machine's session server.")
+		a.settings.Note(c, k, "“本机”这一行管理这台机器的会话服务器。")
 	}
 }
 
@@ -86,13 +86,13 @@ func (a *app) addHostChecked() {
 	addr := strings.TrimSpace(a.hostDraftAddr)
 	name := strings.TrimSpace(a.hostDraftName)
 	if addr == "" {
-		a.settings.Notice = "An address is required."
+		a.settings.Notice = "地址不能为空。"
 		a.invalidate()
 		return
 	}
 	for _, h := range a.hosts() {
 		if h.Address == addr {
-			a.settings.Notice = "That server is already in the list."
+			a.settings.Notice = "这个服务器已经在列表里了。"
 			a.invalidate()
 			return
 		}
@@ -111,7 +111,7 @@ func (a *app) openSSHConfigImport() {
 	if err != nil {
 		a.sshImportOpen = false
 		a.sshImportCandidates = nil
-		a.settings.Notice = "Could not read ~/.ssh/config."
+		a.settings.Notice = "读不了 ~/.ssh/config。"
 		a.invalidate()
 		return
 	}
@@ -129,7 +129,7 @@ func (a *app) openSSHConfigImport() {
 	if len(candidates) == 0 {
 		a.sshImportOpen = false
 		a.sshImportCandidates = nil
-		a.settings.Notice = "No new hosts found in ~/.ssh/config."
+		a.settings.Notice = "~/.ssh/config 里没有新的主机。"
 		a.invalidate()
 		return
 	}
@@ -167,12 +167,12 @@ func (a *app) sshImportPanel(c *ui.Context, k *colors) {
 	ui.Column(c).Padding(10, 12).Gap(6).Radius(radius).Background(k.Hover).
 		Border(1, k.PanelBorder).Children(func() {
 		ui.Row(c).AlignItems(ui.Center).Gap(8).Children(func() {
-			ui.Text(c, "Hosts from ~/.ssh/config").FontSize(c.Theme().Rem(12.0 / 13)).FontWeight(600).
+			ui.Text(c, "来自 ~/.ssh/config 的主机").FontSize(c.Theme().Rem(12.0 / 13)).FontWeight(600).
 				TextColor(k.Text).Grow(1).MinWidth(0)
-			if settingsButton(c, "Import All", true).Clicked() {
+			if settingsButton(c, "全部导入", true).Clicked() {
 				a.importAllSSHHosts()
 			}
-			if settingsButton(c, "Cancel", false).Clicked() {
+			if settingsButton(c, "取消", false).Clicked() {
 				a.sshImportOpen = false
 				a.sshImportCandidates = nil
 				a.invalidate()
@@ -184,7 +184,7 @@ func (a *app) sshImportPanel(c *ui.Context, k *colors) {
 				ui.Icon(c, icons.Icon("server")).Size(13, 13).TextColor(k.TextMuted)
 				ui.Text(c, cand.Address).FontSize(c.Theme().Rem(12.0 / 13)).TextColor(k.Text).
 					SingleLine().Ellipsis("…").Grow(1).MinWidth(0)
-				if settingsButton(c, "Import", false).Label("Import " + cand.Address).Clicked() {
+				if settingsButton(c, "导入", false).Label("导入 " + cand.Address).Clicked() {
 					a.importSSHHost(cand)
 				}
 			})
@@ -205,7 +205,7 @@ func (a *app) hostSettingsRow(c *ui.Context, k *colors, host, rawName, label, de
 		row := ui.Row(c).MinHeight(48).Padding(0, 6).Gap(10).AlignItems(ui.Center)
 		row.Children(func() {
 			info := ui.ButtonBase(c).Grow(1).MinWidth(0).Gap(10).Justify(ui.Start).
-				Cursor(ui.CursorPointer).Label(hostControlLabel("Server", label, detail)).Tooltip(detail)
+				Cursor(ui.CursorPointer).Label(hostControlLabel("服务器", label, detail)).Tooltip(detail)
 			info.Children(func() {
 				ui.Icon(c, icons.Icon("server")).Size(16, 16).TextColor(k.TextMuted)
 				ui.Column(c).Grow(1).MinWidth(0).Children(func() {
@@ -221,13 +221,13 @@ func (a *app) hostSettingsRow(c *ui.Context, k *colors, host, rawName, label, de
 				a.selectServer(host)
 			}
 			if host != "" {
-				edit := iconButton(c, k, "pencil", hostControlLabel("Edit server", label, detail), iconBtnSm, iconGlyphSm)
+				edit := iconButton(c, k, "pencil", hostControlLabel("编辑服务器", label, detail), iconBtnSm, iconGlyphSm)
 				if edit.Clicked() {
 					a.hostEditAddr, a.hostEditName, a.hostEditAddress = host, rawName, host
 					a.hostRemoveAddr, a.settings.Notice = "", ""
 					a.invalidate()
 				}
-				remove := iconButton(c, k, "x", hostControlLabel("Remove server", label, detail), iconBtnSm, iconGlyphSm)
+				remove := iconButton(c, k, "x", hostControlLabel("移除服务器", label, detail), iconBtnSm, iconGlyphSm)
 				if remove.Clicked() {
 					a.hostRemoveAddr = host
 					a.settings.Notice = ""
@@ -242,12 +242,12 @@ func (a *app) hostSettingsRow(c *ui.Context, k *colors, host, rawName, label, de
 		}
 		if host != "" && a.hostRemoveAddr == host {
 			ui.Row(c).Padding(0, 6, 10, 6).Gap(8).AlignItems(ui.Center).Children(func() {
-				ui.Text(c, "Remove this server?").FontSize(c.Theme().Rem(12.0 / 13)).TextColor(k.TextMuted).Grow(1)
-				if settingsButton(c, "Cancel", false).Clicked() {
+				ui.Text(c, "移除这个服务器？").FontSize(c.Theme().Rem(12.0 / 13)).TextColor(k.TextMuted).Grow(1)
+				if settingsButton(c, "取消", false).Clicked() {
 					a.hostRemoveAddr = ""
 					a.invalidate()
 				}
-				if settingsButton(c, "Remove", false).TextColor(k.Danger).Clicked() {
+				if settingsButton(c, "移除", false).TextColor(k.Danger).Clicked() {
 					a.removeHost(host)
 				}
 			})
@@ -308,16 +308,16 @@ func (a *app) serverControlRow(c *ui.Context, k *colors, s serverRowSpec) {
 	ui.Column(c).Gap(4).Children(func() {
 		row := ui.Row(c).Padding(0, 6, 6, 6).Gap(8).AlignItems(ui.Center)
 		if s.search {
-			if a.settings.Hits["Set Up Server"] {
+			if a.settings.Hits["配置服务器"] {
 				row.Background(k.PanelSel)
 			}
-			if a.settings.Reveal == "Set Up Server" {
+			if a.settings.Reveal == "配置服务器" {
 				row.ScrollIntoView()
 			}
 		}
 		row.Children(func() {
 			if s.busy {
-				ui.Spinner(c).Size(12, 12).Label("Server state")
+				ui.Spinner(c).Size(12, 12).Label("服务器状态")
 			}
 			ui.Text(c, s.status).FontSize(c.Theme().Rem(11.0 / 13)).TextColor(s.color).Grow(1).MinWidth(0).LineHeight(1.35)
 			if s.action != "" {
@@ -328,11 +328,11 @@ func (a *app) serverControlRow(c *ui.Context, k *colors, s serverRowSpec) {
 		})
 		if s.stopAsk {
 			ui.Row(c).Padding(0, 6, 10, 6).Gap(8).AlignItems(ui.Center).Children(func() {
-				ui.Text(c, "Stop this server? Its terminals and the processes in them end.").FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.TextMuted).Grow(1).LineHeight(1.35)
-				if settingsButton(c, "Cancel", false).Clicked() {
+				ui.Text(c, "停止这个服务器？它的终端和终端里的进程都会结束。").FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.TextMuted).Grow(1).LineHeight(1.35)
+				if settingsButton(c, "取消", false).Clicked() {
 					s.cancel()
 				}
-				if settingsButton(c, "Stop", false).TextColor(k.Danger).Disabled(s.disabled).Clicked() {
+				if settingsButton(c, "停止", false).TextColor(k.Danger).Disabled(s.disabled).Clicked() {
 					s.stop()
 				}
 			})
@@ -347,7 +347,7 @@ func (a *app) hostSetupRow(c *ui.Context, k *colors, host string) {
 	if !busy && !running && !st.checked {
 		a.later(func() { a.checkHostServer(host) })
 	}
-	msg := "Server not set up yet"
+	msg := "服务器还没配置"
 	col := k.TextFaint
 	switch {
 	case busy:
@@ -360,20 +360,20 @@ func (a *app) hostSetupRow(c *ui.Context, k *colors, host string) {
 		msg = a.hostSetupMsg
 		col = k.TextMuted
 	case st.checking:
-		msg = "Checking server…"
+		msg = "正在检查服务器…"
 		col = k.TextMuted
 	case running:
-		msg = "Server running"
+		msg = "服务器运行中"
 		col = k.TextMuted
 	}
 	action := ""
 	switch {
 	case running:
-		action = "Stop Server"
+		action = "停止服务器"
 	case st.stopped:
-		action = "Start Server"
+		action = "启动服务器"
 	default:
-		action = "Set Up Server"
+		action = "配置服务器"
 	}
 	a.serverControlRow(c, k, serverRowSpec{
 		busy:     busy,
@@ -384,7 +384,7 @@ func (a *app) hostSetupRow(c *ui.Context, k *colors, host string) {
 		stopAsk:  a.hostStopAddr == host,
 		search:   true,
 		act: func() {
-			if action == "Stop Server" {
+			if action == "停止服务器" {
 				a.hostStopAddr = host
 				a.invalidate()
 				return
@@ -405,22 +405,22 @@ func (a *app) hostSetupRow(c *ui.Context, k *colors, host string) {
 // localServerRow shows this machine's session server and controls it.
 func (a *app) localServerRow(c *ui.Context, k *colors) {
 	running := a.localServerRunning()
-	msg := "Server not started"
+	msg := "服务器未启动"
 	col := k.TextFaint
 	switch {
 	case a.localServerErr != "":
 		msg = a.localServerErr
 		col = k.Danger
 	case running:
-		msg = "Server running"
+		msg = "服务器运行中"
 		col = k.TextMuted
 	case a.localServerStopped:
-		msg = "Server stopped"
+		msg = "服务器已停止"
 		col = k.TextMuted
 	}
-	action := "Start Server"
+	action := "启动服务器"
 	if running {
-		action = "Stop Server"
+		action = "停止服务器"
 	}
 	a.serverControlRow(c, k, serverRowSpec{
 		disabled: a.hostSetupBusy,
@@ -527,7 +527,7 @@ func (a *app) hostEditRow(c *ui.Context, k *colors, host, label string) {
 			addrField.Children(func() {
 				ui.Icon(c, icons.Icon("server")).Size(13, 13).TextColor(k.TextFaint)
 				addr := ui.TextInputBase(c, &a.hostEditAddress).Grow(1).MinWidth(0).
-					FontSize(12).Placeholder("me@devbox").Label("Host address")
+					FontSize(12).Placeholder("me@devbox").Label("主机地址")
 				if addr.Submitted() {
 					a.saveHostEdit(host)
 				}
@@ -536,20 +536,20 @@ func (a *app) hostEditRow(c *ui.Context, k *colors, host, label string) {
 				Radius(radius).Background(k.Hover).AlignItems(ui.Center)
 			nameField.Children(func() {
 				name := ui.TextInputBase(c, &a.hostEditName).Grow(1).FontSize(c.Theme().Rem(12.0 / 13)).
-					Placeholder("Name").Label("Host name")
+					Placeholder("名称").Label("主机名称")
 				if name.Submitted() {
 					a.saveHostEdit(host)
 				}
 			})
-			if settingsButton(c, "Cancel", false).Clicked() {
+			if settingsButton(c, "取消", false).Clicked() {
 				a.hostEditAddr, a.settings.Notice = "", ""
 				a.invalidate()
 			}
-			if settingsButton(c, "Save", true).Clicked() {
+			if settingsButton(c, "保存", true).Clicked() {
 				a.saveHostEdit(host)
 			}
 		})
-		ui.Text(c, "Editing "+label+". A new address takes effect the next time it connects.").FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.TextFaint)
+		ui.Text(c, "正在编辑 "+label+"。新地址在下次连接时生效。").FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.TextFaint)
 	})
 }
 
@@ -557,13 +557,13 @@ func (a *app) saveHostEdit(host string) {
 	addr := strings.TrimSpace(a.hostEditAddress)
 	name := strings.TrimSpace(a.hostEditName)
 	if addr == "" {
-		a.settings.Notice = "An address is required."
+		a.settings.Notice = "地址不能为空。"
 		a.invalidate()
 		return
 	}
 	for _, h := range a.hosts() {
 		if h.Address == addr && h.Address != host {
-			a.settings.Notice = "That address is already in the list."
+			a.settings.Notice = "这个地址已经在列表里了。"
 			a.invalidate()
 			return
 		}

@@ -18,13 +18,13 @@ func TestSettingsUpdateActions(t *testing.T) {
 	a.settings.Cat = settingsAbout
 	tt := ui.NewTester(a.settingsWindowView, 900, 640)
 	tt.Frame()
-	if !tt.HasText("Check for Updates") {
+	if !tt.HasText("检查更新") {
 		t.Fatalf("update settings: %q", tt.Texts())
 	}
-	if !tt.HasText("Restart to Update") {
+	if !tt.HasText("重启以完成更新") {
 		t.Fatalf("update settings: %q", tt.Texts())
 	}
-	if !tt.HasText("Notify me about updates") {
+	if !tt.HasText("有更新时通知我") {
 		t.Fatalf("update notification setting: %q", tt.Texts())
 	}
 	if !tt.HasText("github.com/ox0pine/mojian") {
@@ -33,14 +33,14 @@ func TestSettingsUpdateActions(t *testing.T) {
 
 	a.pendingUpdate = &update.Release{Version: "0.1.2"}
 	tt.Frame()
-	if !tt.HasText("Install Update") {
+	if !tt.HasText("安装更新") {
 		t.Fatalf("available update settings: %q", tt.Texts())
 	}
-	if !tt.HasText("Mojian 0.1.2 is available.") {
+	if !tt.HasText("Mojian 0.1.2 可以更新。") {
 		t.Fatalf("available update status: %q", tt.Texts())
 	}
 
-	if err := tt.Click("Notify me about updates toggle"); err != nil {
+	if err := tt.Click("有更新时通知我 开关"); err != nil {
 		t.Fatal(err)
 	}
 	if !a.NoUpdateNotifications {
@@ -49,17 +49,17 @@ func TestSettingsUpdateActions(t *testing.T) {
 
 	a.updateReady = true
 	tt.Frame()
-	if !tt.HasText("Mojian 0.1.2 is ready. Restart to apply it.") {
+	if !tt.HasText("Mojian 0.1.2 已就绪，重启后生效。") {
 		t.Fatalf("ready update status: %q", tt.Texts())
 	}
-	install, ok := tt.AccessByRole(ui.RoleButton, "Install Update")
+	install, ok := tt.AccessByRole(ui.RoleButton, "安装更新")
 	if !ok || !install.Disabled {
 		t.Fatalf("staged update should keep Install visible and disabled: %+v, found %v", install, ok)
 	}
 
 	relaunched := false
 	a.updateRelaunchFn = func() { relaunched = true }
-	if err := tt.Click("Restart to Update"); err != nil {
+	if err := tt.Click("重启以完成更新"); err != nil {
 		t.Fatal(err)
 	}
 	if !relaunched {
@@ -123,7 +123,7 @@ func TestHeadlessSettingsDrainsUpdateCallbacks(t *testing.T) {
 	if len(h.pending) != 0 {
 		t.Fatal("the Settings fixture left a background callback queued")
 	}
-	if !tt.HasText("Mojian 0.3.0 is available.") {
+	if !tt.HasText("Mojian 0.3.0 可以更新。") {
 		t.Fatalf("the completed check is not visible: %q", tt.Texts())
 	}
 }

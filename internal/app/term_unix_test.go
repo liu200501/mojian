@@ -715,23 +715,23 @@ func TestTerminalPaneFliesWhenZoomed(t *testing.T) {
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
 	tt.Frame()
-	before, ok := tt.Find("Move Pane Terminal")
+	before, ok := tt.Find("移动窗格 终端")
 	if !ok {
 		t.Fatalf("no terminal grip: %q", tt.Texts())
 	}
 	a.toggleZoom()
 	tt.Frame()
-	start, _ := tt.Find("Move Pane Terminal")
+	start, _ := tt.Find("移动窗格 终端")
 	if start.X < before.X-20 {
 		t.Fatalf("the terminal jumped to the tab at once: %.1f, from %.1f", start.X, before.X)
 	}
 	tt.Advance(60 * time.Millisecond)
-	mid, _ := tt.Find("Move Pane Terminal")
+	mid, _ := tt.Find("移动窗格 终端")
 	if mid.X > start.X-20 {
 		t.Fatalf("the terminal did not move toward the tab: %.1f, from %.1f", mid.X, start.X)
 	}
 	tt.Advance(400 * time.Millisecond)
-	end, _ := tt.Find("Move Pane Terminal")
+	end, _ := tt.Find("移动窗格 终端")
 	if end.X > start.X-100 {
 		t.Fatalf("the terminal did not reach the tab: %.1f, from %.1f", end.X, start.X)
 	}

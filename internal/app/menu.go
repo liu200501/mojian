@@ -61,7 +61,7 @@ func (a *app) menu() *mygo.Menu {
 	for i := 1; i <= 9; i++ {
 		i := i
 		tabItems = append(tabItems, &mygo.MenuItem{
-			Label:       "Show Tab " + string(rune('0'+i)),
+			Label:       "显示标签页 " + string(rune('0'+i)),
 			Accelerator: a.menuAccel(showTabAccel(i)),
 			Click: func(*mygo.MenuItem, *mygo.Window) {
 				a.showTab(i)
@@ -86,7 +86,7 @@ func (a *app) menu() *mygo.Menu {
 	if remoteSupported() {
 		fileItems = append(fileItems, mygo.Separator(), item(cmdSSH))
 	}
-	fileItems = append(fileItems, mygo.Separator(), &mygo.MenuItem{Label: "Reveal Project", Click: func(*mygo.MenuItem, *mygo.Window) {
+	fileItems = append(fileItems, mygo.Separator(), &mygo.MenuItem{Label: "在文件管理器中显示项目", Click: func(*mygo.MenuItem, *mygo.Window) {
 		a.revealVault()
 	}})
 	viewItems := []*mygo.MenuItem{item(cmdTree)}
@@ -94,18 +94,18 @@ func (a *app) menu() *mygo.Menu {
 		viewItems = append(viewItems, item(cmdTerminal), item(cmdSendToTerminal), item(cmdFindInTerminal), item(cmdAttachSession))
 	}
 	viewItems = append(viewItems, item(cmdShowProblems), item(cmdLSPStatus), item(cmdJumpAttention), item(cmdGit), item(cmdBranch), item(cmdPalette), mygo.Separator(), item(cmdSettings),
-		&mygo.MenuItem{Label: "Appearance", Submenu: []*mygo.MenuItem{
-			appearance("System", 0),
-			appearance("Light", 1),
-			appearance("Dark", 2),
+		&mygo.MenuItem{Label: "外观", Submenu: []*mygo.MenuItem{
+			appearance("跟随系统", 0),
+			appearance("浅色", 1),
+			appearance("深色", 2),
 		}},
 		mygo.Separator(),
 		&mygo.MenuItem{Role: mygo.RoleToggleFullScreen},
 	)
 	return mygo.NewMenu([]*mygo.MenuItem{
 		{Role: mygo.RoleAppMenu},
-		{Label: "File", Submenu: fileItems},
-		{Label: "Edit", Submenu: []*mygo.MenuItem{
+		{Label: "文件", Submenu: fileItems},
+		{Label: "编辑", Submenu: []*mygo.MenuItem{
 			{Role: mygo.RoleUndo},
 			{Role: mygo.RoleRedo},
 			mygo.Separator(),
@@ -125,7 +125,7 @@ func (a *app) menu() *mygo.Menu {
 			item(cmdSignatureHelp),
 			item(cmdToggleInlayHints),
 			item(cmdFormatDocument),
-			{Label: "Selection", Submenu: []*mygo.MenuItem{
+			{Label: "选区", Submenu: []*mygo.MenuItem{
 				item(cmdSelectNextMatch),
 				item(cmdSelectAllMatches),
 				mygo.Separator(),
@@ -136,7 +136,7 @@ func (a *app) menu() *mygo.Menu {
 				item(cmdExpandSelection),
 				item(cmdShrinkSelection),
 			}},
-			{Label: "Folding", Submenu: []*mygo.MenuItem{
+			{Label: "折叠", Submenu: []*mygo.MenuItem{
 				item(cmdFold),
 				item(cmdUnfold),
 				item(cmdToggleFold),
@@ -156,12 +156,12 @@ func (a *app) menu() *mygo.Menu {
 			item(cmdPrevHunk),
 			item(cmdRevertHunk),
 		}},
-		{Label: "View", Submenu: viewItems},
-		{Label: "Tabs", Submenu: append(tabItems,
+		{Label: "视图", Submenu: viewItems},
+		{Label: "标签页", Submenu: append(tabItems,
 			mygo.Separator(),
 			item(cmdRenameTab),
 		)},
-		{Label: "Pane", Submenu: []*mygo.MenuItem{
+		{Label: "窗格", Submenu: []*mygo.MenuItem{
 			item(cmdFocusLeft),
 			item(cmdFocusRight),
 			item(cmdFocusUp),
@@ -172,7 +172,7 @@ func (a *app) menu() *mygo.Menu {
 			item(cmdSplitUp),
 			item(cmdSplitDown),
 			mygo.Separator(),
-			{Label: "Move Pane", Submenu: []*mygo.MenuItem{
+			{Label: "移动窗格", Submenu: []*mygo.MenuItem{
 				item(cmdMoveLeft),
 				item(cmdMoveRight),
 				item(cmdMoveUp),

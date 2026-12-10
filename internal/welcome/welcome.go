@@ -10,24 +10,23 @@ import (
 	"mojian/internal/platform"
 )
 
-const text = `# Welcome to Mojian
+const text = `# 欢迎使用 Mojian
 
-Mojian is a quiet text editor for plain files, built with [MyGo](https://mygo.egoist.dev)'s native UI.
+Mojian 是一个安静的纯文本编辑器，界面由 [MyGo](https://mygo.egoist.dev) 的原生 UI 绘制。
 
-## Start here
+## 从这里开始
 
-- **⌘O** opens a project folder, and the name at the top left switches between them.
-- **⌘B** shows the file tree.
-- **⌘N** names a new file; **⇧⌘N** makes a folder.
-- **Pane › Split Right** splits the editor to the right, so you can work in two places at once.
-- **⌘P** opens any file of the project.
-- **⌃ + backtick** toggles a terminal on the right, in the folder you are in.
-- **⇧⌘P** opens the command palette.
+- **⌘O** 打开一个项目文件夹，左上角的名称可以在项目之间切换。
+- **⌘B** 显示文件树。
+- **⌘N** 新建文件；**⇧⌘N** 新建文件夹。
+- **窗格 › 向右拆分** 把编辑器向右拆分，可以同时在两处工作。
+- **⌘P** 打开项目里的任意文件。
+- **⌃ + 反引号** 在右侧打开终端，目录就是你当前所在的文件夹。
+- **⇧⌘P** 打开命令面板。
 
-Mojian edits text and code, with syntax highlighting for Python, JavaScript,
-TypeScript, Go, Rust, Swift, Markdown and more. The Explorer copies, cuts,
-pastes and renames files like a code editor; files stay ordinary files in
-` + "`~/Documents/Mojian`" + `, or wherever the project lives.
+Mojian 编辑文本和代码，支持 Python、JavaScript、TypeScript、Go、Rust、Swift、
+Markdown 等语言的语法高亮。资源管理器能像代码编辑器那样复制、剪切、粘贴和重命名，
+文件仍是普通文件，躺在 ` + "`~/Documents/Mojian`" + ` 或项目所在的任何地方。
 `
 
 // Note is the welcome note for a new project.
@@ -36,26 +35,25 @@ var Note = platformNote()
 func platformNote() string {
 	note := text
 	if !platform.TerminalsSupported() {
-		note = strings.Replace(note, "- **⌃ + backtick** toggles a terminal on the right, in the folder you are in.\n", "", 1)
+		note = strings.Replace(note, "- **⌃ + 反引号** 在右侧打开终端，目录就是你当前所在的文件夹。\n", "", 1)
 	}
 	return platform.NativeKeys(note)
 }
 
 // Sample is the reading note the browser's sample project opens with.
-const Sample = `# Reading notes
+const Sample = `# 阅读笔记
 
-## Today
+## 今天
 
-- [x] Sketch the shell
-- [ ] Wire the editor
-- [ ] Drag a divider
+- [x] 画出外壳
+- [ ] 接上编辑器
+- [ ] 拖动分隔条
 
-The pane keeps the note's caret and scroll while the tab is out of
-sight.
+标签页不在眼前时，窗格仍会记住这条笔记的光标和滚动位置。
 
-## A quiet place
+## 安静的一角
 
-> Ink on paper, not noise.
+> 纸上的墨，不要噪音。
 `
 
 // Fixture is one file of the sample project the harness and the app's
@@ -70,7 +68,7 @@ type Fixture struct {
 func Files() []Fixture {
 	return []Fixture{
 		{"Reading notes.md", Sample},
-		{"Ideas/Quiet mornings.md", "# Quiet mornings\n\nCoffee, a blank page, and no notifications.\n"},
+		{"Ideas/Quiet mornings.md", "# 安静的早晨\n\n咖啡、空白页，没有通知。\n"},
 		{"scripts/tasks.py", "#!/usr/bin/env python3\n\nTASKS = [\"write\", \"read\"]\n\n\ndef open_tasks():\n    return TASKS\n"},
 		{"scripts/app.js", "const tasks = [];\n\nfunction openTasks() {\n  return tasks;\n}\n"},
 		{"Welcome.md", Note},

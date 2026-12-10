@@ -60,7 +60,7 @@ func TestRunGitRejectsOutputOverLimit(t *testing.T) {
 		t.Fatal(err)
 	}
 	out, err := runGit(dir, "cat-file", "blob", strings.TrimSpace(hash))
-	if err == nil || !strings.Contains(err.Error(), "exceeded 2 MiB") {
+	if err == nil || !strings.Contains(err.Error(), "超过 2 MiB") {
 		t.Fatalf("oversized output error = %v", err)
 	}
 	if len(out) != 2<<20 {
@@ -349,24 +349,24 @@ func newTwoHunkPage(t *testing.T) (*Page, *ui.Tester) {
 
 func TestHunkButtonsJumpToTheirSelection(t *testing.T) {
 	p, tt := newTwoHunkPage(t)
-	if err := tt.Click("Next Hunk"); err != nil {
+	if err := tt.Click("下一处改动"); err != nil {
 		t.Fatal(err)
 	}
 	for range 2 {
 		tt.Frame()
 	}
 	current, inside := p.diffView.CurrentHunk()
-	if p.HunkSel != 1 || current != 1 || !inside || !tt.HasText("Hunk 2/2") {
+	if p.HunkSel != 1 || current != 1 || !inside || !tt.HasText("第 2/2 处改动") {
 		t.Fatalf("after Next: selected=%d current=%d inside=%v texts=%q", p.HunkSel, current, inside, tt.Texts())
 	}
-	if err := tt.Click("Previous Hunk"); err != nil {
+	if err := tt.Click("上一处改动"); err != nil {
 		t.Fatal(err)
 	}
 	for range 2 {
 		tt.Frame()
 	}
 	current, inside = p.diffView.CurrentHunk()
-	if p.HunkSel != 0 || current != 0 || !inside || !tt.HasText("Hunk 1/2") {
+	if p.HunkSel != 0 || current != 0 || !inside || !tt.HasText("第 1/2 处改动") {
 		t.Fatalf("after Previous: selected=%d current=%d inside=%v texts=%q", p.HunkSel, current, inside, tt.Texts())
 	}
 }
@@ -380,7 +380,7 @@ func TestHunkSelectionFollowsScrolling(t *testing.T) {
 	if p.diffView.ScrollY() <= 0 {
 		t.Fatal("the diff did not scroll")
 	}
-	if p.HunkSel != 1 || !tt.HasText("Hunk 2/2") {
+	if p.HunkSel != 1 || !tt.HasText("第 2/2 处改动") {
 		hunks := p.diffView.Hunks()
 		current, inside := p.diffView.CurrentHunk()
 		t.Fatalf("after scrolling: selected=%d current=%d/%v y=%v viewH=%v tops=%v/%v",
@@ -407,7 +407,7 @@ func TestNonTextDiffUsesExplanationInsteadOfBlankViewer(t *testing.T) {
 		if p.diffView != nil {
 			t.Fatalf("non-text diff created an empty viewer: %+v", p.diffView)
 		}
-		if !tt.HasText("No text changes") || !tt.HasText(strings.TrimSpace(diff)) {
+		if !tt.HasText("没有文本改动") || !tt.HasText(strings.TrimSpace(diff)) {
 			t.Fatalf("non-text explanation missing %q: %q", strings.TrimSpace(diff), tt.Texts())
 		}
 	}

@@ -510,7 +510,7 @@ func TestServerRowResumesLoadedProject(t *testing.T) {
 
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if err := tt.Click("Switch server: buildbox"); err != nil {
+	if err := tt.Click("切换服务器：buildbox"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -526,7 +526,7 @@ func TestServerRowResumesLoadedProject(t *testing.T) {
 		t.Fatal("switching to Local dropped the loaded server workspace")
 	}
 
-	if err := tt.Click("Switch server: Local"); err != nil {
+	if err := tt.Click("切换服务器：Local"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()

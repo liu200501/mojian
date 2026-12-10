@@ -53,7 +53,7 @@ func TestExplorerSearchFindsAndOpensAssets(t *testing.T) {
 	a.treeQuery = "diagram.png"
 	tt := ui.NewTester(a.view, 800, 500)
 	tt.Frame()
-	if !tt.HasText("diagram.png") || tt.HasText("No files match") {
+	if !tt.HasText("diagram.png") || tt.HasText("没有匹配的文件") {
 		t.Fatalf("asset search results: %q", tt.Texts())
 	}
 	if err := tt.Click("diagram.png"); err != nil {
@@ -69,10 +69,10 @@ func TestExplorerSearchFindsAndOpensAssets(t *testing.T) {
 func TestRevealRelClearsExplorerSearch(t *testing.T) {
 	registerFonts()
 	a := newProjectApp(t)
-	a.treeQuery = "Reading notes"
+	a.treeQuery = "安静"
 	tt := ui.NewTester(a.view, 900, 500)
 	tt.Frame()
-	if _, ok := tt.Find("app.js"); ok {
+	if filteredIncludes(a, filepath.Join("scripts", "app.js")) {
 		t.Fatal("the search fixture did not filter app.js out")
 	}
 
@@ -97,11 +97,11 @@ func TestRevealRelClearsExplorerSearch(t *testing.T) {
 func TestSelectRelRevealsFilteredFile(t *testing.T) {
 	registerFonts()
 	a := newProjectApp(t)
-	a.treeQuery = "Reading notes"
+	a.treeQuery = "安静"
 	delete(a.openDirs, "scripts")
 	tt := ui.NewTester(a.view, 900, 500)
 	tt.Frame()
-	if _, ok := tt.Find("app.js"); ok {
+	if filteredIncludes(a, filepath.Join("scripts", "app.js")) {
 		t.Fatal("the search fixture did not filter app.js out")
 	}
 
@@ -160,4 +160,20 @@ func TestSelectFolderScrollsIntoView(t *testing.T) {
 	if got := a.explorer.TreeScroll.Y; got >= before {
 		t.Fatalf("revealing the top folder did not scroll up: before=%v after=%v", before, got)
 	}
+}
+
+// filteredIncludes reports whether the Explorer search results list rel.
+func filteredIncludes(a *app, rel string) bool {
+	notes, assets := a.filteredFiles()
+	for _, n := range notes {
+		if n.Rel == rel {
+			return true
+		}
+	}
+	for _, f := range assets {
+		if f.Rel == rel {
+			return true
+		}
+	}
+	return false
 }
