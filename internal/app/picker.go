@@ -23,7 +23,7 @@ type pickerEntry struct {
 // app's own colors and controls.
 func (a *app) openProjectPicker() {
 	if runtime.GOOS == "js" {
-		a.fail(fmt.Errorf("projects need the desktop app"))
+		a.fail(fmt.Errorf("项目功能需要桌面应用"))
 		return
 	}
 	a.closeModals()
@@ -66,7 +66,7 @@ func (a *app) setPickerPath(p string) {
 		return
 	}
 	if !info.IsDir() {
-		a.pickerErr = abs + " is not a folder"
+		a.pickerErr = abs + " 不是文件夹"
 		return
 	}
 	entries, err := os.ReadDir(abs)
@@ -163,8 +163,8 @@ func (a *app) pickerHeader(c *ui.Context, k *colors) {
 			ui.Icon(c, icons.FolderIcon()).Size(18, 18).TextColor(k.TextMuted)
 		})
 		ui.Column(c).Gap(1).Children(func() {
-			ui.Text(c, "Open Folder").FontSize(c.Theme().Rem(15.0 / 13)).FontWeight(650).TextColor(k.Text)
-			ui.Text(c, "Choose a folder to open as the project").FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.TextFaint)
+			ui.Text(c, "打开文件夹").FontSize(c.Theme().Rem(15.0 / 13)).FontWeight(650).TextColor(k.Text)
+			ui.Text(c, "选择要作为项目打开的文件夹").FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.TextFaint)
 		})
 		ui.Spacer(c)
 		if iconButton(c, k, "x", "Close", iconBtnMd, iconGlyphMd).Clicked() {
@@ -244,8 +244,8 @@ func (a *app) pickerRecent(c *ui.Context, k *colors, path string) {
 func (a *app) pickerMain(c *ui.Context, k *colors) {
 	ui.Column(c).Grow(1).MinWidth(0).FillHeight().Padding(14, 12).Gap(8).Children(func() {
 		ui.Row(c).Height(32).Gap(6).AlignItems(ui.Center).Children(func() {
-			if b := iconButton(c, k, "arrow-up", "Parent Folder", iconBtnMd, iconGlyphMd).
-				Tooltip("Parent Folder"); b.Clicked() {
+			if b := iconButton(c, k, "arrow-up", "上级文件夹", iconBtnMd, iconGlyphMd).
+				Tooltip("上级文件夹"); b.Clicked() {
 				a.later(func() { a.pickerUp() })
 			}
 			field := ui.Row(c).Grow(1).Height(32).Padding(0, 9).Gap(7).Radius(radius).
@@ -253,7 +253,7 @@ func (a *app) pickerMain(c *ui.Context, k *colors) {
 			field.Children(func() {
 				ui.Icon(c, icons.FolderIcon()).Size(14, 14).TextColor(k.TextFaint)
 				in := ui.TextInputBase(c, &a.pickerInput).Grow(1).FontSize(c.Theme().Rem(1)).
-					Placeholder("Folder path").AutoFocus()
+					Placeholder("文件夹路径").AutoFocus()
 				if in.Submitted() {
 					a.later(func() { a.setPickerPath(a.pickerInput) })
 				}
@@ -291,7 +291,7 @@ func (a *app) pickerMain(c *ui.Context, k *colors) {
 		}).Grow(1).MinHeight(0).Padding(0, 2)
 		if len(a.pickerEntries) == 0 {
 			list.Children(func() {
-				emptyLine(c, k, "No subfolders")
+				emptyLine(c, k, "没有子文件夹")
 			})
 		}
 		if list.Submitted() && a.pickerSel >= 0 && a.pickerSel < len(a.pickerEntries) {
@@ -306,10 +306,10 @@ func (a *app) pickerMain(c *ui.Context, k *colors) {
 // pickerHiddenSwitch draws the hidden-folder switch beside Cancel.
 func (a *app) pickerHiddenSwitch(c *ui.Context, k *colors) {
 	ui.Row(c).Height(28).Gap(8).AlignItems(ui.Center).Children(func() {
-		ui.Text(c, "Hidden folders").FontSize(rowDetail).TextColor(k.TextFaint)
+		ui.Text(c, "隐藏文件夹").FontSize(rowDetail).TextColor(k.TextFaint)
 		on := a.pickerHidden
-		sw := ui.Switch(c, &on).Label("Show hidden folders").
-			Tooltip("Show folders whose name starts with a dot")
+		sw := ui.Switch(c, &on).Label("显示隐藏文件夹").
+			Tooltip("显示名称以点开头的文件夹")
 		if sw.Changed() {
 			a.pickerHidden = on
 			a.later(func() { a.setPickerPath(a.pickerPath) })

@@ -99,7 +99,7 @@ func TestInstallUpdateActionStates(t *testing.T) {
 	}{
 		{
 			name:     "needs check",
-			detail:   "Check for updates before installing.",
+			detail:   "安装前请先检查更新。",
 			disabled: true,
 		},
 		{
@@ -117,7 +117,7 @@ func TestInstallUpdateActionStates(t *testing.T) {
 		{
 			name:     "checking",
 			state:    UpdateState{Checking: true},
-			detail:   "Checking for a newer release…",
+			detail:   "正在检查新版本…",
 			disabled: true,
 		},
 		{

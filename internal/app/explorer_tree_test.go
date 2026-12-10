@@ -53,7 +53,7 @@ func TestExplorerSearchFindsAndOpensAssets(t *testing.T) {
 	a.treeQuery = "diagram.png"
 	tt := ui.NewTester(a.view, 800, 500)
 	tt.Frame()
-	if !tt.HasText("diagram.png") || tt.HasText("No files match") {
+	if !tt.HasText("diagram.png") || tt.HasText("没有匹配的文件") {
 		t.Fatalf("asset search results: %q", tt.Texts())
 	}
 	if err := tt.Click("diagram.png"); err != nil {

@@ -128,9 +128,9 @@ func (a *app) titleBar(c *ui.Context, k *colors) {
 		// The title bar band right of the traffic lights moves the
 		// window, and leaves the corner itself to the resize edge.
 		ui.Box(c).Width(dragW).Height(titleH).DragWindow().
-			Cursor(ui.CursorGrab).Description("Drag Window")
-		if iconButton(c, k, "panel-left", "File Tree", iconBtnLg, iconGlyphLg).
-			Tooltip(a.tip("File Tree", cmdTree)).Clicked() {
+			Cursor(ui.CursorGrab).Description("拖动窗口")
+		if iconButton(c, k, "panel-left", "文件树", iconBtnLg, iconGlyphLg).
+			Tooltip(a.tip("文件树", cmdTree)).Clicked() {
 			a.later(func() { a.toggleTree() })
 		}
 		// The machine, project and branch of the frame sit in a track
@@ -149,25 +149,25 @@ func (a *app) titleBar(c *ui.Context, k *colors) {
 				}
 			})
 		a.tabStrip(c, k)
-		if iconButton(c, k, "plus", "New Tab", iconBtnMd, iconGlyphMd).
-			Tooltip(a.tip("New Tab", cmdNewTab)).Clicked() {
+		if iconButton(c, k, "plus", "新建标签页", iconBtnMd, iconGlyphMd).
+			Tooltip(a.tip("新建标签页", cmdNewTab)).Clicked() {
 			a.later(func() { a.newTab() })
 		}
 		// The title bar between the tabs and the buttons drags the
 		// window, and a double click on it zooms the window.
 		ui.Box(c).Grow(1).MinWidth(24)
 		tools := ui.Toolbar(c, func() {
-			if iconButton(c, k, "command", "Command Palette", iconBtnLg, iconGlyphLg).
-				Tooltip(a.tip("Command Palette", cmdPalette)).Clicked() {
+			if iconButton(c, k, "command", "命令面板", iconBtnLg, iconGlyphLg).
+				Tooltip(a.tip("命令面板", cmdPalette)).Clicked() {
 				a.openPalette()
 			}
-			if iconButton(c, k, "git-branch", "Git Diff", iconBtnLg, iconGlyphLg).
-				Tooltip(a.tip("Git Diff", cmdGit)).Clicked() {
+			if iconButton(c, k, "git-branch", "Git 差异", iconBtnLg, iconGlyphLg).
+				Tooltip(a.tip("Git 差异", cmdGit)).Clicked() {
 				a.later(func() { a.toggleGit() })
 			}
 			if terminalsSupported() {
-				if iconButton(c, k, "square-terminal", "Toggle Terminal", iconBtnLg, iconGlyphLg).
-					Tooltip(a.tip("Toggle Terminal", cmdTerminal)).Clicked() {
+				if iconButton(c, k, "square-terminal", "切换终端", iconBtnLg, iconGlyphLg).
+					Tooltip(a.tip("切换终端", cmdTerminal)).Clicked() {
 					a.later(func() { a.toggleTerminal() })
 				}
 			}

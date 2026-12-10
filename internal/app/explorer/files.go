@@ -92,7 +92,7 @@ func (u *UI) reveal(rel string) {
 		return
 	}
 	if u.store().IsRemote() {
-		u.fail(errors.New("remote projects have no local file manager"))
+		u.fail(errors.New("远程项目没有本地文件管理器"))
 		return
 	}
 	abs, err := u.store().AbsRel(rel)
@@ -112,7 +112,7 @@ func (u *UI) Trash(rel string) {
 		return
 	}
 	if runtime.GOOS == "js" || u.store().IsMemory() {
-		u.fail(errors.New("Trash needs the desktop app"))
+		u.fail(errors.New("移到回收站需要桌面应用"))
 		return
 	}
 	if err := u.store().Trash(rel); err != nil {
@@ -154,10 +154,10 @@ func (u *UI) SelectRel(rel string) {
 func (u *UI) NodeMenu(m *ui.Menu, rel string, dir bool) {
 	u.SetTreeSel(rel)
 	if dir {
-		if m.Item("New File…").Chosen() {
+		if m.Item("新建文件…").Chosen() {
 			u.later(func() { u.StartNewFileIn(rel) })
 		}
-		if m.Item("New Folder…").Chosen() {
+		if m.Item("新建文件夹…").Chosen() {
 			u.later(func() { u.startTreeDraft(DraftFolder, rel, "", "") })
 		}
 		m.Separator()
@@ -165,10 +165,10 @@ func (u *UI) NodeMenu(m *ui.Menu, rel string, dir bool) {
 			u.later(func() { u.PasteInto(rel) })
 		}
 	} else {
-		if m.Item("Open in Current Window").Chosen() {
+		if m.Item("在当前窗口打开").Chosen() {
 			u.later(func() { u.openRel(rel) })
 		}
-		if m.Item("Open in New Tab").Chosen() {
+		if m.Item("在新标签页打开").Chosen() {
 			u.later(func() {
 				if n := u.store().ByRelPath(rel); n != nil {
 					u.openNoteInTab(n)
@@ -180,13 +180,13 @@ func (u *UI) NodeMenu(m *ui.Menu, rel string, dir bool) {
 	}
 	if rel == "" {
 		m.Separator()
-		if m.Item("Reveal Project").Chosen() {
+		if m.Item("在文件管理器中显示项目").Chosen() {
 			u.later(func() { u.reveal(rel) })
 		}
 		return
 	}
 	m.Separator()
-	if m.Item("Rename…").Shortcut(0, ui.KeyF2).Chosen() {
+	if m.Item("重命名…").Shortcut(0, ui.KeyF2).Chosen() {
 		u.later(func() { u.StartRenameNode(rel) })
 	}
 	if m.Item("Duplicate").Chosen() {
@@ -200,17 +200,17 @@ func (u *UI) NodeMenu(m *ui.Menu, rel string, dir bool) {
 		u.later(func() { u.CopySelectionTo(rel, true) })
 	}
 	m.Separator()
-	if m.Item("Copy Relative Path").Chosen() {
+	if m.Item("复制相对路径").Chosen() {
 		u.later(func() { u.CopyPath(rel, false) })
 	}
-	if m.Item("Copy Path").Chosen() {
+	if m.Item("复制路径").Chosen() {
 		u.later(func() { u.CopyPath(rel, true) })
 	}
 	if runtime.GOOS != "js" && m.Item(platform.RevealLabel()).Chosen() {
 		u.later(func() { u.reveal(rel) })
 	}
 	m.Separator()
-	if m.Item("Move to Trash").Shortcut(ui.Cmd, ui.KeyBackspace).Chosen() {
+	if m.Item("移到回收站").Shortcut(ui.Cmd, ui.KeyBackspace).Chosen() {
 		u.later(func() { u.Trash(rel) })
 	}
 }

@@ -120,4 +120,4 @@ func (s *Store) NewFolder(parent, name string) (string, error) {
 }
 
 // folderName keeps a typed name a single folder name.
-func folderName(name string) string { return fileName(name, "New Folder") }
+func folderName(name string) string { return fileName(name, "新建文件夹") }

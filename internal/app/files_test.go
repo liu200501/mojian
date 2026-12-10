@@ -174,7 +174,7 @@ func TestProjectPickerIsInApp(t *testing.T) {
 	if !a.projectPicker {
 		t.Fatal("the picker did not open")
 	}
-	if !tt.HasText("Open Folder") || !tt.HasText("PLACES") {
+	if !tt.HasText("打开文件夹") || !tt.HasText("PLACES") {
 		t.Fatalf("picker texts: %q", tt.Texts())
 	}
 	if a.pickerPath == "" || !filepath.IsAbs(a.pickerPath) {

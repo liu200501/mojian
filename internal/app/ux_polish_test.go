@@ -379,7 +379,7 @@ func TestToastNotifyAndBranchFilter(t *testing.T) {
 	tt.Frame()
 
 	// Open branch menu, type filter query, and press Enter to check out.
-	if err := tt.Click("Switch branch: " + base); err != nil {
+	if err := tt.Click("切换分支：" + base); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()

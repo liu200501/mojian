@@ -419,7 +419,7 @@ func TestLocalUnloadedNoteReadFailureDoesNotLoop(t *testing.T) {
 	if p.loadErr == "" {
 		t.Fatalf("expected p.loadErr to be populated after local read failure")
 	}
-	if !tt.HasText("Could not load file") {
+	if !tt.HasText("无法载入文件") {
 		t.Fatalf("expected load error state in pane, texts=%v", tt.Texts())
 	}
 }

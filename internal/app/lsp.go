@@ -234,13 +234,13 @@ func (a *app) lspClientForNote(ws *workspace, n *note) *lsp.Client {
 				st.notFound = true
 				st.failed = false
 				st.errMsg = ""
-				a.appendLSPLog(ws, st, "[info] "+spec.Name+" not found in PATH or standard tool directories")
+				a.appendLSPLog(ws, st, "[info] "+spec.Name+" 不在 PATH 或标准工具目录中")
 				a.invalidate()
 			})
 			return
 		}
 		if err != nil || rwc == nil {
-			msg := "failed to start"
+			msg := "启动失败"
 			if err != nil {
 				msg = err.Error()
 			}
@@ -1229,7 +1229,7 @@ func (a *app) signatureHelpOverlay(c *ui.Context, k *colors, p *pane) {
 				ui.Text(c, fmt.Sprintf("%d/%d", idx+1, len(p.sigHelp.Signatures))).
 					FontSize(c.Theme().Rem(10.5 / 13)).TextColor(k.TextFaint).Shrink(0)
 			}
-			if iconButton(c, k, "x", "Dismiss Signature Help", iconBtnXs, iconGlyphXs).Clicked() {
+			if iconButton(c, k, "x", "关闭参数提示", iconBtnXs, iconGlyphXs).Clicked() {
 				a.later(func() { a.dismissSignatureHelp(p) })
 			}
 		})

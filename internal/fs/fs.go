@@ -49,7 +49,7 @@ type Backend interface {
 }
 
 // errReadOnly is what a project without a filesystem reports.
-func errReadOnly() error { return errors.New("files need the desktop app") }
+func errReadOnly() error { return errors.New("文件功能需要桌面应用") }
 
 // pathOf is the one thing the path helpers need: a backend that resolves
 // project paths to absolute ones.

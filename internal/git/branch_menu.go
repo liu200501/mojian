@@ -110,7 +110,7 @@ func (p *Page) chooseBranch(name string) {
 func (p *Page) makeBranch() {
 	name := strings.TrimSpace(p.branchName)
 	if name == "" {
-		p.branchErr = "Type a branch name."
+		p.branchErr = "请输入分支名称。"
 		p.h.Invalidate()
 		return
 	}
@@ -171,9 +171,9 @@ func (p *Page) branchMenuBody(c *ui.Context, k *theme.Colors, m ui.MenuParts) {
 	reveal := false
 	switch {
 	case p.branchLoad && len(d.Branches) == 0:
-		p.branchNote(c, k, "Reading branches…", false)
+		p.branchNote(c, k, "正在读取分支…", false)
 	case len(d.Branches) == 0:
-		msg := "No branches"
+		msg := "没有分支"
 		if d.Err != "" {
 			msg = d.Err
 		}
@@ -183,7 +183,7 @@ func (p *Page) branchMenuBody(c *ui.Context, k *theme.Colors, m ui.MenuParts) {
 			in := ui.SearchField(c.Key("git-branch-filter"), &p.branchQuery).FillWidth().
 				Height(30).Padding(0, 8).Gap(6).Radius(theme.Radius-2).Background(k.Hover).
 				Border(0, ui.Transparent).FontSize(c.Theme().Rem(12.0 / 13)).
-				Placeholder("Filter branches…").Label("Filter branches").AutoFocus()
+				Placeholder("筛选分支…").Label("筛选分支").AutoFocus()
 			if in.Changed() {
 				if len(filtered) > 0 {
 					p.branchSel = 0
@@ -217,7 +217,7 @@ func (p *Page) branchMenuBody(c *ui.Context, k *theme.Colors, m ui.MenuParts) {
 			}
 		})
 		if len(filtered) == 0 {
-			p.branchNote(c, k, "No matching branches", false)
+			p.branchNote(c, k, "没有匹配的分支", false)
 		} else {
 			ui.Scroll(c).MaxHeight(branchMaxH).Gap(4).Children(func() {
 				for i, b := range filtered {
@@ -232,7 +232,7 @@ func (p *Page) branchMenuBody(c *ui.Context, k *theme.Colors, m ui.MenuParts) {
 	ui.Divider(c).Margin(6, 0)
 	row := menuItem(m, "menu:new-branch").Height(branchRowH).Padding(0, branchMenuInset).Gap(8).
 		Radius(theme.Radius).Justify(ui.Start).Cursor(ui.CursorPointer).
-		Label("New Branch…").KeepOpen()
+		Label("新建分支…").KeepOpen()
 	if row.Highlighted() {
 		row.Background(k.Hover)
 	}
@@ -245,7 +245,7 @@ func (p *Page) branchMenuBody(c *ui.Context, k *theme.Colors, m ui.MenuParts) {
 		ui.Box(c).Size(16, 16).Center().Shrink(0).Children(func() {
 			ui.Icon(c, icons.Icon("plus")).Size(15, 15).TextColor(k.TextMuted)
 		})
-		ui.Text(c, "New Branch…").FontSize(c.Theme().Rem(1)).TextColor(k.Text)
+		ui.Text(c, "新建分支…").FontSize(c.Theme().Rem(1)).TextColor(k.Text)
 	})
 }
 
@@ -286,7 +286,7 @@ func (p *Page) newBranchBody(c *ui.Context, k *theme.Colors) {
 	ui.Row(c).Padding(2, branchMenuInset).Gap(8).AlignItems(ui.Center).Children(func() {
 		ui.Icon(c, icons.Icon("plus")).Size(15, 15).TextColor(k.TextMuted)
 		in := ui.TextInputBase(c, &p.branchName).Grow(1).FontSize(c.Theme().Rem(12.5 / 13)).
-			Placeholder("New branch name").AutoFocus()
+			Placeholder("新分支名称").AutoFocus()
 		if in.Submitted() {
 			p.makeBranch()
 		}

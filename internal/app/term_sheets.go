@@ -18,7 +18,7 @@ import (
 // system ssh still reads its own config for aliases, ProxyJump and keys.
 func (a *app) openSSHPicker() {
 	if !remoteSupported() {
-		a.fail(errors.New("SSH terminals are unavailable in this build"))
+		a.fail(errors.New("此版本不支持 SSH 终端"))
 		return
 	}
 	a.sshQuery = ""
@@ -63,15 +63,15 @@ func (a *app) sshPicker(c *ui.Context, k *colors) {
 	connected := ""
 	a.commandDialog(c, k, &a.sshPick, func() {
 		reveal := false
-		in := sheetHeader(c, k, &a.sshQuery, "Search hosts…", "Connect to Server", &a.sshPick)
+		in := sheetHeader(c, k, &a.sshQuery, "搜索主机…", "连接到服务器", &a.sshPick)
 		if listNav(in, &a.sshSel, len(filtered), &reveal) {
 			connected = filtered[a.sshSel].Address
 		}
 		if len(a.hosts()) == 0 {
 			ui.Column(c).Height(sheetListHeight(c)).Children(func() {
-				emptyState(c, k, "server", k.TextMuted, "No servers configured",
-					"Add a server in Settings › Hosts, then come back here.", func() {
-						if ui.Button(c, "Open Settings › Hosts").Clicked() {
+				emptyState(c, k, "server", k.TextMuted, "还没有配置服务器",
+					"先在 设置 › 主机 里添加服务器，再回到这里。", func() {
+						if ui.Button(c, "打开 设置 › 主机").Clicked() {
 							a.sshPick = false
 							a.later(func() {
 								a.settings.Cat = settingsHosts
@@ -112,7 +112,7 @@ func (a *app) sshPicker(c *ui.Context, k *colors) {
 			})
 		}).MaxHeight(sheetListHeight(c)).Padding(6)
 		if len(filtered) == 0 {
-			list.Children(func() { emptyLine(c, k, "No hosts match") })
+			list.Children(func() { emptyLine(c, k, "没有匹配的主机") })
 		}
 		if reveal {
 			a.sshList.ScrollIntoView(a.sshSel)
@@ -226,7 +226,7 @@ func (a *app) jumpToAttention() {
 // be attached into a pane or terminated.
 func (a *app) openSessionPicker() {
 	if !terminalsSupported() {
-		a.fail(errors.New("terminals are unavailable in this build"))
+		a.fail(errors.New("此版本不支持终端"))
 		return
 	}
 	a.closeModals()
@@ -391,31 +391,31 @@ func (a *app) sessionPickerModal(c *ui.Context, k *colors) {
 	}
 	a.commandDialog(c, k, &a.sessionPick, func() {
 		reveal := false
-		placeholder := "Filter terminal sessions…"
+		placeholder := "筛选终端会话…"
 		if server != localServerID {
-			placeholder = "Filter sessions on " + server + "…"
+			placeholder = "筛选会话：" + server + "…"
 		}
-		in := sheetHeader(c, k, &a.sessionQuery, placeholder, "Attach Terminal Session", &a.sessionPick)
+		in := sheetHeader(c, k, &a.sessionQuery, placeholder, "附加终端会话", &a.sessionPick)
 		if listNav(in, &a.sessionSel, len(filtered), &reveal) && len(filtered) > 0 {
 			attachSID = filtered[a.sessionSel].ID
 		}
 		if a.sessionBusy {
 			ui.Row(c).Height(sheetListHeight(c)).Center().Gap(8).Children(func() {
-				ui.Spinner(c).Size(12, 12).Label("Loading sessions")
-				ui.Text(c, "Reading sessions…").FontSize(rowDetail).TextColor(k.TextFaint)
+				ui.Spinner(c).Size(12, 12).Label("正在载入会话")
+				ui.Text(c, "正在读取会话…").FontSize(rowDetail).TextColor(k.TextFaint)
 			})
 			return
 		}
 		if a.sessionErr != "" {
 			ui.Column(c).Height(sheetListHeight(c)).Children(func() {
-				emptyState(c, k, "square-terminal", k.Danger, "Sessions unavailable", a.sessionErr, nil)
+				emptyState(c, k, "square-terminal", k.Danger, "会话不可用", a.sessionErr, nil)
 			})
 			return
 		}
 		if len(a.sessionItems) == 0 {
 			ui.Column(c).Height(sheetListHeight(c)).Children(func() {
-				emptyState(c, k, "square-terminal", k.TextMuted, "No running sessions",
-					"Open a terminal to start one on this server.", nil)
+				emptyState(c, k, "square-terminal", k.TextMuted, "没有运行中的会话",
+					"在这个服务器上打开一个终端就会创建会话。", nil)
 			})
 			return
 		}
@@ -476,15 +476,15 @@ func (a *app) sessionPickerModal(c *ui.Context, k *colors) {
 							TextColor(muted).Padding(2, 6).Radius(radius).Background(badgeBg).Shrink(0)
 					}
 				})
-				killBtn := iconButton(c, k, "trash-2", fmt.Sprintf("Kill session %s", info.ID), iconBtnSm, iconGlyphSm).
-					Tooltip("Kill Session")
+				killBtn := iconButton(c, k, "trash-2", fmt.Sprintf("结束会话 %s", info.ID), iconBtnSm, iconGlyphSm).
+					Tooltip("结束会话")
 				if killBtn.Clicked() {
 					killSID = info.ID
 				}
 			})
 		}).MaxHeight(sheetListHeight(c)).Padding(6)
 		if len(filtered) == 0 {
-			list.Children(func() { emptyLine(c, k, "No sessions match") })
+			list.Children(func() { emptyLine(c, k, "没有匹配的会话") })
 		}
 		if reveal {
 			a.sessionList.ScrollIntoView(a.sessionSel)
@@ -516,5 +516,5 @@ func shortDuration(d time.Duration) string {
 	case d < time.Hour:
 		return fmt.Sprintf("%dm", int(d.Minutes()))
 	}
-	return fmt.Sprintf("%dh %dm", int(d.Hours()), int(d.Minutes())%60)
+	return fmt.Sprintf("%d 小时 %d 分", int(d.Hours()), int(d.Minutes())%60)
 }

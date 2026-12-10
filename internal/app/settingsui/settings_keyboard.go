@@ -13,11 +13,11 @@ import (
 func (u *UI) settingsKeyboardPage(c *ui.Context, k *colors) {
 	q := strings.ToLower(strings.TrimSpace(u.KeyFilter))
 	shown := 0
-	u.settingsSectionAction(c, k, "SHORTCUTS", func() {
+	u.settingsSectionAction(c, k, "快捷键", func() {
 		if len(u.shortcutKeys()) == 0 {
 			return
 		}
-		if settingsButton(c, "Restore Defaults", false).Clicked() {
+		if settingsButton(c, "恢复默认", false).Clicked() {
 			u.stopRecording()
 			u.resetShortcuts()
 			u.Notice = ""
@@ -28,7 +28,7 @@ func (u *UI) settingsKeyboardPage(c *ui.Context, k *colors) {
 	}, func() {
 		ui.Row(c).Padding(10, 12).Children(func() {
 			in := u.settingsSearchField(c, k, "keys-filter", &u.KeyFilter,
-				"Filter shortcuts", "Filter shortcuts…", &u.KeyFilterRef)
+				"筛选快捷键", "筛选快捷键…", &u.KeyFilterRef)
 			if in.Changed() {
 				u.invalidate()
 			}
@@ -60,14 +60,14 @@ func (u *UI) settingsKeyboardPage(c *ui.Context, k *colors) {
 			shown++
 		}
 		if shown == 0 {
-			ui.Text(c, "No shortcuts match.").FontSize(c.Theme().Rem(12.0/13)).TextColor(k.TextFaint).
+			ui.Text(c, "没有匹配的快捷键。").FontSize(c.Theme().Rem(12.0/13)).TextColor(k.TextFaint).
 				Padding(14, 16)
 		}
 	})
-	u.settingsSection(c, k, "TAB SWITCHING", func() {
-		u.settingsFixedKeys(c, k, "Show tab", u.ShowTabKeys(), "Go to a tab by its position.")
+	u.settingsSection(c, k, "标签页切换", func() {
+		u.settingsFixedKeys(c, k, "显示标签页", u.ShowTabKeys(), "按位置跳到某个标签页。")
 	})
-	u.settingsNote(c, k, "A key used twice is taken from the command that had it. Commands without keys show None; click one to assign it. Escape cancels; Backspace unbinds.")
+	u.settingsNote(c, k, "同一个按键被用两次时，会从原来的命令上移走。没有按键的命令显示“无”，点一下就能指定。Esc 取消，Backspace 解除绑定。")
 }
 
 func (u *UI) settingsFixedKeys(c *ui.Context, k *colors, title, keys, detail string) {
@@ -110,9 +110,9 @@ func (u *UI) recordShortcut(cmd Command, mods ui.Modifiers, key ui.Key) bool {
 	isFuncKey := len(name) >= 2 && name[0] == 'F' && name[1] >= '1' && name[1] <= '9'
 	if mods&(ui.Super|ui.Ctrl|ui.Alt) == 0 && !isFuncKey {
 		if runtime.GOOS == "darwin" {
-			u.Notice = "Add ⌘, ⌥ or ⌃ to a letter; function keys work alone."
+			u.Notice = "字母键要加 ⌘、⌥ 或 ⌃；功能键可以单按。"
 		} else {
-			u.Notice = "Add Ctrl or Alt to a letter; function keys work alone."
+			u.Notice = "字母键要加 Ctrl 或 Alt；功能键可以单按。"
 		}
 		return true
 	}
@@ -149,12 +149,12 @@ func (u *UI) shortcutRow(c *ui.Context, k *colors, cmd Command) {
 	recording := u.Recording == cmd.ID
 	u.settingRow(c, k, label, "", func() {
 		if custom {
-			defTip := "Restore default"
+			defTip := "恢复默认"
 			if cmd.DefaultKeys != "" {
-				defTip = "Use " + cmd.DefaultKeys
+				defTip = "使用 " + cmd.DefaultKeys
 			}
 			back := ui.ButtonBase(c.Key("default-"+cmd.ID)).Size(24, 24).Radius(6).
-				Center().TextColor(k.TextFaint).Label("Use the default shortcut").
+				Center().TextColor(k.TextFaint).Label("使用默认快捷键").
 				Tooltip(defTip)
 			if back.Hovered() {
 				back.Background(k.Pressed).TextColor(k.Text)
@@ -170,7 +170,7 @@ func (u *UI) shortcutRow(c *ui.Context, k *colors, cmd Command) {
 		}
 		chip := ui.ButtonBase(c.Key("keys-"+cmd.ID)).Height(26).MinWidth(100).
 			Padding(0, 10).Radius(7).Center().Background(k.Hover).
-			Border(1, k.PanelBorder).Label("Shortcut for " + label)
+			Border(1, k.PanelBorder).Label("快捷键：" + label)
 		switch {
 		case recording:
 			chip.Background(k.PanelSel)
@@ -208,9 +208,9 @@ func (u *UI) shortcutRow(c *ui.Context, k *colors, cmd Command) {
 		chip.Children(func() {
 			switch {
 			case recording:
-				ui.Text(c, "Type shortcut…").FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.Text)
+				ui.Text(c, "请按快捷键…").FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.Text)
 			case keys == "None":
-				ui.Text(c, "None").FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.TextFaint)
+				ui.Text(c, "无").FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.TextFaint)
 			default:
 				ui.Text(c, keys).FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.Text).Font(noteFont.Family).
 					SingleLine()

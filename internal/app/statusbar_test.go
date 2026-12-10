@@ -174,7 +174,7 @@ func TestLSPNotFoundHidesStatusBarError(t *testing.T) {
 
 	a.openLSPStatus()
 	tt.Frame()
-	if !tt.HasText("Not installed") || tt.HasText("Failed") {
+	if !tt.HasText("未安装") || tt.HasText("Failed") {
 		t.Fatalf("expected Not installed status without Failed: %q", tt.Texts())
 	}
 }

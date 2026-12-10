@@ -34,13 +34,13 @@ func ParseStartup(args []string, base string) (Startup, error) {
 		case strings.HasPrefix(arg, "-psn_"):
 			// macOS LaunchServices passes this when it opens the app.
 		case strings.HasPrefix(arg, "-") && arg != "-":
-			return Startup{}, fmt.Errorf("unknown option %q", arg)
+			return Startup{}, fmt.Errorf("未知选项 %q", arg)
 		default:
 			paths = append(paths, arg)
 		}
 	}
 	if len(paths) > 1 {
-		return Startup{}, fmt.Errorf("expected one path, got %d", len(paths))
+		return Startup{}, fmt.Errorf("只接受一个路径，收到 %d 个", len(paths))
 	}
 	if len(paths) == 0 {
 		return Startup{}, nil
@@ -57,7 +57,7 @@ func ParseStartup(args []string, base string) (Startup, error) {
 		return Startup{Dir: abs}, nil
 	}
 	if !info.Mode().IsRegular() {
-		return Startup{}, fmt.Errorf("%s: not a file or folder", paths[0])
+		return Startup{}, fmt.Errorf("%s：不是文件或文件夹", paths[0])
 	}
 	return Startup{Dir: filepath.Dir(abs), File: abs}, nil
 }

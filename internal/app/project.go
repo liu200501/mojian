@@ -34,7 +34,7 @@ func (a *app) projectPath() string {
 		return ""
 	}
 	if a.store.IsMemory() {
-		return "in memory"
+		return "内存中"
 	}
 	return shortPath(a.store.Dir)
 }
@@ -189,7 +189,7 @@ func (a *app) projectChip(c *ui.Context, k *colors) {
 		return
 	}
 	m := ui.MenuBase(c, &a.projectOpen)
-	chip := titleChip(m.Trigger, k, a.projectOpen).Label("Switch project: " + a.projectName()).
+	chip := titleChip(m.Trigger, k, a.projectOpen).Label("切换项目：" + a.projectName()).
 		Tooltip(a.projectPath()).MaxWidth(210)
 	if a.store.IsMemory() {
 		// A memory store has no folder to switch to.
@@ -215,7 +215,7 @@ func (a *app) projectChip(c *ui.Context, k *colors) {
 		if a.remotePath != "" {
 			a.remoteProjectRows(c, k, m)
 			ui.Divider(c).Margin(6, 0)
-			row := menuAction(c, k, m, "menu:open-remote-folder", "folder-plus", "Open Remote Folder…")
+			row := menuAction(c, k, m, "menu:open-remote-folder", "folder-plus", "打开远程文件夹…")
 			if row.Clicked() {
 				a.projectOpen = false
 				a.later(func() { a.openRemotePicker(a.serverAlias) })
@@ -234,12 +234,12 @@ func (a *app) projectChip(c *ui.Context, k *colors) {
 			}
 		})
 		if len(recent) == 0 {
-			menuNote(c, k, "No recent projects.", false)
+			menuNote(c, k, "没有最近打开的项目。", false)
 		}
 		if runtime.GOOS != "js" {
 			ui.Divider(c).Margin(6, 0)
-			row := menuAction(c, k, m, "menu:open-folder", "folder-plus", "Open Folder…")
-			row.Tooltip(a.tip("Open Folder", cmdOpenProject))
+			row := menuAction(c, k, m, "menu:open-folder", "folder-plus", "打开文件夹…")
+			row.Tooltip(a.tip("打开文件夹", cmdOpenProject))
 			if row.Clicked() {
 				a.projectOpen = false
 				a.openProjectPicker()
@@ -314,8 +314,8 @@ func (a *app) projectRowBase(c *ui.Context, k *colors, m ui.MenuParts, s project
 					SingleLine().TruncateStart()
 			})
 		})
-		remove := iconButton(c, k, "trash-2", "Remove project "+s.closeLabel, iconBtnSm, iconGlyphSm).
-			Tooltip("Remove Project")
+		remove := iconButton(c, k, "trash-2", "移除项目 "+s.closeLabel, iconBtnSm, iconGlyphSm).
+			Tooltip("移除项目")
 		if remove.Clicked() && s.close != nil {
 			s.close()
 		}

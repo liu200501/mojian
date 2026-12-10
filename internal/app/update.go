@@ -62,8 +62,8 @@ func (a *app) autoCheckUpdates() {
 				a.saveSettings()
 				_ = mygo.NewNotification(mygo.NotificationOptions{
 					ID:    updateNotificationID,
-					Title: "Mojian " + up.Version + " is available",
-					Body:  "Open Settings › About to install it.",
+					Title: "Mojian " + up.Version + " 可以更新",
+					Body:  "打开 设置 › 关于 即可安装。",
 				}).Show()
 			}
 			a.invalidate()
@@ -169,26 +169,26 @@ func (a *app) restartForUpdate() {
 func (a *app) updateSummary() string {
 	switch {
 	case a.updateChecking:
-		return "Checking GitHub for a signed release…"
+		return "正在向 GitHub 检查签名版本…"
 	case a.updateInstalling:
 		if a.pendingUpdate != nil && a.pendingUpdate.Version != "" {
-			return fmt.Sprintf("Downloading and installing Mojian %s…", a.pendingUpdate.Version)
+			return fmt.Sprintf("正在下载并安装 Mojian %s…", a.pendingUpdate.Version)
 		}
-		return "Downloading and installing the update…"
+		return "正在下载并安装更新…"
 	case a.updateReady:
 		if a.pendingUpdate != nil && a.pendingUpdate.Version != "" {
-			return fmt.Sprintf("Mojian %s is ready. Restart to apply it.", a.pendingUpdate.Version)
+			return fmt.Sprintf("Mojian %s 已就绪，重启后生效。", a.pendingUpdate.Version)
 		}
-		return "The update is ready. Restart to apply it."
+		return "更新已就绪，重启后生效。"
 	case a.pendingUpdate != nil:
 		if a.pendingUpdate.Version != "" {
-			return fmt.Sprintf("Mojian %s is available.", a.pendingUpdate.Version)
+			return fmt.Sprintf("Mojian %s 可以更新。", a.pendingUpdate.Version)
 		}
-		return "A new version is available."
+		return "有新版本可用。"
 	case a.updateErr != "":
 		return ""
 	case a.updateChecked:
-		return "You are running the latest version."
+		return "你已经在用最新版本。"
 	}
 	return ""
 }

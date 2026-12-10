@@ -173,7 +173,7 @@ func TestProjectChip(t *testing.T) {
 	if !tt.HasText("PROJECTS") {
 		t.Fatalf("no project popover: %q", tt.Texts())
 	}
-	if !tt.HasText("Open Folder…") {
+	if !tt.HasText("打开文件夹…") {
 		t.Fatal("the project popover has no Open Folder")
 	}
 }
@@ -272,10 +272,10 @@ func TestCloseLocalProjectSwitchesToRecent(t *testing.T) {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if _, ok := tt.Find("Remove project " + active); !ok {
+	if _, ok := tt.Find("移除项目 " + active); !ok {
 		t.Fatalf("the local project row has no remove button: %q", tt.Texts())
 	}
-	if err := tt.Click("Remove project " + active); err != nil {
+	if err := tt.Click("移除项目 " + active); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -327,7 +327,7 @@ func TestRemoveUnloadedRecentProject(t *testing.T) {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if err := tt.Click("Remove project " + old); err != nil {
+	if err := tt.Click("移除项目 " + old); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -406,7 +406,7 @@ func TestEmptyExplorerPromptIsCentered(t *testing.T) {
 	if !ok {
 		t.Fatalf("no Explorer header: %q", tt.Texts())
 	}
-	prompt, ok := tt.Find("No files here")
+	prompt, ok := tt.Find("这里没有文件")
 	if !ok {
 		t.Fatalf("no empty prompt: %q", tt.Texts())
 	}

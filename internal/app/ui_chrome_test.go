@@ -80,7 +80,7 @@ func TestActiveTabCloseStaysVisibleAtMinimumWidths(t *testing.T) {
 		tt := ui.NewTester(a.view, width, 460)
 		tt.Frame()
 		tt.Frame()
-		closeTab, ok := tt.Find("Close Tab")
+		closeTab, ok := tt.Find("关闭标签页")
 		if !ok {
 			t.Fatalf("width %d: close tab control is missing", width)
 		}
@@ -102,7 +102,7 @@ func TestTitleBarCompactsBranchBeforeContext(t *testing.T) {
 	tt := ui.NewTester(a.view, 760, 460)
 	tt.Frame()
 	tt.Frame()
-	chip, ok := tt.Find("Switch branch: " + branch)
+	chip, ok := tt.Find("切换分支：" + branch)
 	if !ok || chip.W > 56 {
 		t.Fatalf("long branch did not yield to the project context: %+v", chip)
 	}
@@ -116,7 +116,7 @@ func TestTitleBarCompactsBranchBeforeContext(t *testing.T) {
 	}
 	a.git.Open = true
 	tt.Frame()
-	if tt.HasText("Switch branch: " + branch) {
+	if tt.HasText("切换分支：" + branch) {
 		t.Fatal("title bar duplicated the Git page's branch control")
 	}
 }
@@ -130,7 +130,7 @@ func TestWelcomeOpenFileShowsAPicker(t *testing.T) {
 	a.treeOpen = false
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if err := tt.Click("New Tab"); err != nil {
+	if err := tt.Click("新建标签页"); err != nil {
 		t.Fatal(err)
 	}
 	if err := tt.Click("Open File…"); err != nil {

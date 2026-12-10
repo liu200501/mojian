@@ -42,27 +42,27 @@ func (p *Page) pageState(c *ui.Context, k *theme.Colors) bool {
 	if p.Mode == ModeHistory {
 		switch {
 		case p.HistoryErr != "":
-			p.state(c, k, "git-branch", k.Danger, "History unavailable", p.HistoryErr)
+			p.state(c, k, "git-branch", k.Danger, "历史不可用", p.HistoryErr)
 		case len(p.Commits) > 0:
 			return false
 		case p.HistoryLoad:
-			p.state(c, k, "git-branch", k.TextFaint, "Reading history…", "")
+			p.state(c, k, "git-branch", k.TextFaint, "正在读取历史…", "")
 		default:
-			p.state(c, k, "git-branch", k.TextFaint, "No commits",
-				"This project has no history yet.")
+			p.state(c, k, "git-branch", k.TextFaint, "没有提交",
+				"这个项目还没有历史。")
 		}
 		return true
 	}
 	switch {
 	case p.Err != "" && len(p.Changes) == 0:
-		p.state(c, k, "git-branch", k.Danger, "Changes unavailable", p.Err)
+		p.state(c, k, "git-branch", k.Danger, "改动不可用", p.Err)
 	case len(p.Changes) > 0:
 		return false
 	case p.Loading:
-		p.state(c, k, "git-branch", k.TextFaint, "Reading changes…", "")
+		p.state(c, k, "git-branch", k.TextFaint, "正在读取改动…", "")
 	default:
-		p.state(c, k, "check", k.DiffAdd, "Working tree clean",
-			"There are no changes to review.")
+		p.state(c, k, "check", k.DiffAdd, "工作区干净",
+			"没有要查看的改动。")
 	}
 	return true
 }
@@ -83,7 +83,7 @@ func (p *Page) header(c *ui.Context, k *theme.Colors) {
 		ui.Spacer(c)
 		switch {
 		case p.Loading || p.DiffLoad || p.HistoryLoad || p.ActionBusy:
-			ui.Text(c, "Reading…").FontSize(c.Theme().Rem(11.0 / 13)).TextColor(k.TextFaint)
+			ui.Text(c, "正在读取…").FontSize(c.Theme().Rem(11.0 / 13)).TextColor(k.TextFaint)
 		case p.ActionErr != "":
 			ui.Text(c, p.ActionErr).FontSize(c.Theme().Rem(11.0 / 13)).TextColor(k.Danger).
 				SingleLine().Ellipsis("…").MaxWidth(260)
@@ -94,9 +94,9 @@ func (p *Page) header(c *ui.Context, k *theme.Colors) {
 		if p.Root != "" {
 			p.syncMenuButton(c, k)
 		}
-		splitLabel, splitGlyph := "Split Diff", "columns-2"
+		splitLabel, splitGlyph := "分栏对比", "columns-2"
 		if p.SplitDiff {
-			splitLabel, splitGlyph = "Unified Diff", "rows-2"
+			splitLabel, splitGlyph = "统一对比", "rows-2"
 		}
 		if iconButton(c, k, splitGlyph, splitLabel, 26, 16).
 			Tooltip(splitLabel).Clicked() {
@@ -107,7 +107,7 @@ func (p *Page) header(c *ui.Context, k *theme.Colors) {
 			Tooltip("Refresh").Clicked() {
 			p.Refresh()
 		}
-		if iconButton(c, k, "x", "Close "+p.Title(), 26, 16).
+		if iconButton(c, k, "x", "关闭 "+p.Title(), 26, 16).
 			Tooltip("Close").Clicked() {
 			p.h.CloseGit()
 			p.h.Invalidate()
@@ -151,8 +151,8 @@ func (p *Page) modeTab(c *ui.Context, k *theme.Colors, label string, mode PageMo
 func (p *Page) branchChip(c *ui.Context, k *theme.Colors) {
 	m := ui.MenuBase(c, &p.BranchMenu)
 	b := m.Trigger.Height(24).Padding(0, 8, 0, 6).Radius(theme.Radius - 2).
-		Gap(6).Cursor(ui.CursorPointer).Label("Switch branch: " + p.Branch).
-		Tooltip("Switch branch: " + p.Branch).MaxWidth(210).ClipX().
+		Gap(6).Cursor(ui.CursorPointer).Label("切换分支：" + p.Branch).
+		Tooltip("切换分支：" + p.Branch).MaxWidth(210).ClipX().
 		Transition(motion.Colors)
 	switch {
 	case p.BranchMenu:
@@ -196,7 +196,7 @@ func (p *Page) branchChip(c *ui.Context, k *theme.Colors) {
 func (p *Page) syncMenuButton(c *ui.Context, k *theme.Colors) {
 	m := ui.MenuBase(c, &p.SyncMenu)
 	b := m.Trigger.Height(26).Padding(0, 8).Radius(theme.Radius).Gap(4).
-		Cursor(ui.CursorPointer).Label("Git Actions").Tooltip("Fetch, Pull, Push & Stash").
+		Cursor(ui.CursorPointer).Label("Git 操作").Tooltip("抓取、拉取、推送和贮藏").
 		Disabled(p.ActionBusy).Transition(motion.Colors)
 	if p.SyncMenu || b.Hovered() {
 		b.Background(k.Hover)
@@ -237,8 +237,8 @@ func (p *Page) syncMenuButton(c *ui.Context, k *theme.Colors) {
 		item("git-pull", "Pull", p.PullRemote)
 		item("git-push", "Push", p.PushRemote)
 		ui.Divider(c).Margin(2, 4)
-		item("git-stash", "Stash Changes", p.StashChanges)
-		item("git-stash-pop", "Pop Latest Stash", p.StashPopChanges)
+		item("git-stash", "贮藏改动", p.StashChanges)
+		item("git-stash-pop", "取出最近的贮藏", p.StashPopChanges)
 	})
 }
 
@@ -249,22 +249,22 @@ func (p *Page) files(c *ui.Context, k *theme.Colors) {
 	}
 	ui.Column(c).Width(width).Shrink(0).FillHeight().Children(func() {
 		ui.Row(c).Height(headerH).Padding(0, 10, 0, 12).Gap(6).AlignItems(ui.Center).Children(func() {
-			label, n := "WORKING TREE", len(p.Changes)
+			label, n := "工作区", len(p.Changes)
 			if p.Mode == ModeHistory {
-				label, n = "RECENT COMMITS", len(p.Commits)
+				label, n = "最近提交", len(p.Commits)
 			}
 			ui.Text(c, label).FontSize(c.Theme().Rem(10.0 / 13)).FontWeight(650).TextColor(k.TextFaint)
 			ui.Spacer(c)
 			if p.Mode == ModeChanges && len(p.Changes) > 0 {
 				if p.StagedCount() < len(p.Changes) {
-					if iconButton(c, k, "plus", "Stage All", 22, 13).
-						Tooltip("Stage All").Disabled(p.ActionBusy).Clicked() {
+					if iconButton(c, k, "plus", "全部暂存", 22, 13).
+						Tooltip("全部暂存").Disabled(p.ActionBusy).Clicked() {
 						p.StageAll()
 					}
 				}
 				if p.StagedCount() > 0 {
-					if iconButton(c, k, "x", "Unstage All", 22, 13).
-						Tooltip("Unstage All").Disabled(p.ActionBusy).Clicked() {
+					if iconButton(c, k, "x", "全部取消暂存", 22, 13).
+						Tooltip("全部取消暂存").Disabled(p.ActionBusy).Clicked() {
 						p.UnstageAll()
 					}
 				}
@@ -345,16 +345,16 @@ func (p *Page) commitBox(c *ui.Context, k *theme.Colors) {
 			Height(30).Padding(0, 8).Radius(theme.Radius).
 			Background(k.Hover).Border(1, k.PanelBorder).
 			FontSize(c.Theme().Rem(12.0 / 13)).
-			Placeholder("Commit message…").Label("Commit message")
+			Placeholder("提交信息…").Label("提交信息")
 		if in.Submitted() && canCommit {
 			p.CommitStaged()
 		}
 		ui.Row(c).AlignItems(ui.Center).Gap(6).Children(func() {
-			note := "Stage changes"
+			note := "暂存改动"
 			if staged == 1 {
-				note = "1 staged"
+				note = "1 个已暂存"
 			} else if staged > 1 {
-				note = fmt.Sprintf("%d staged", staged)
+				note = fmt.Sprintf("%d 个已暂存", staged)
 			}
 			ui.Text(c, note).FontSize(c.Theme().Rem(11.0 / 13)).TextColor(k.TextFaint).
 				SingleLine().Ellipsis("…").Grow(1).MinWidth(0)
@@ -501,13 +501,13 @@ func (p *Page) hunkBar(c *ui.Context, k *theme.Colors) {
 	navDisabled := p.diffView == nil || p.diffView.Comparing() || len(p.hunkRuns) != len(hunks)
 	ui.Divider(c)
 	ui.Row(c).Height(28).Padding(0, 10, 0, 12).Gap(6).AlignItems(ui.Center).Children(func() {
-		if iconButton(c, k, "chevron-left", "Previous Hunk", 22, 13).Shrink(0).
+		if iconButton(c, k, "chevron-left", "上一处改动", 22, 13).Shrink(0).
 			Disabled(navDisabled || idx <= 0).Clicked() {
 			p.goToHunk(idx - 1)
 		}
-		ui.Text(c, fmt.Sprintf("Hunk %d/%d", idx+1, len(hunks))).
+		ui.Text(c, fmt.Sprintf("第 %d/%d 处改动", idx+1, len(hunks))).
 			FontSize(c.Theme().Rem(11.0 / 13)).FontWeight(500).TextColor(k.TextMuted).Shrink(0)
-		if iconButton(c, k, "chevron-right", "Next Hunk", 22, 13).Shrink(0).
+		if iconButton(c, k, "chevron-right", "下一处改动", 22, 13).Shrink(0).
 			Disabled(navDisabled || idx >= len(hunks)-1).Clicked() {
 			p.goToHunk(idx + 1)
 		}
@@ -601,7 +601,7 @@ func (p *Page) diffHeader(c *ui.Context, k *theme.Colors) {
 		}
 		path := p.DiffPath
 		if path == "" {
-			ui.Text(c, "No file selected").FontSize(c.Theme().Rem(12.0 / 13)).TextColor(k.TextMuted)
+			ui.Text(c, "没有选中文件").FontSize(c.Theme().Rem(12.0 / 13)).TextColor(k.TextMuted)
 			ui.Spacer(c)
 			return
 		}
@@ -632,9 +632,9 @@ func (p *Page) diffHeader(c *ui.Context, k *theme.Colors) {
 }
 
 func (p *Page) diffSourceButton(c *ui.Context, k *theme.Colors) {
-	current, next := "Unstaged", "Show Staged"
+	current, next := "Unstaged", "显示已暂存"
 	if p.DiffStaged {
-		current, next = "Staged", "Show Unstaged"
+		current, next = "Staged", "显示未暂存"
 	}
 	b := ui.ButtonBase(c.Key("git-diff-source")).Height(22).Padding(0, 7).Radius(theme.Radius - 2).
 		Cursor(ui.CursorPointer).Label(next).Tooltip(next).Shrink(0).Transition(motion.Colors)
@@ -682,7 +682,7 @@ func actionMenuItem(c *ui.Context, k *theme.Colors, m ui.MenuParts, key, label s
 }
 
 func (p *Page) fileActionsMenu(c *ui.Context, k *theme.Colors, path string, ch Change) {
-	m := compactActionMenu(c, k, "File Actions", &p.FileActionsMenu, p.ActionBusy)
+	m := compactActionMenu(c, k, "文件操作", &p.FileActionsMenu, p.ActionBusy)
 	m.Popup(func(panel ui.Element) {
 		theme.Surface(panel.Width(200).Padding(6).Radius(theme.Radius), k.Panel).
 			Border(1, k.PanelBorder).
@@ -701,7 +701,7 @@ func (p *Page) fileActionsMenu(c *ui.Context, k *theme.Colors, path string, ch C
 			})
 		}
 		if p.discardPrompt == ch.Path {
-			actionMenuItem(c, k, m, "confirm-discard", "Confirm Discard", true, func() {
+			actionMenuItem(c, k, m, "confirm-discard", "确认丢弃", true, func() {
 				p.FileActionsMenu = false
 				p.DiscardSelected()
 			})
@@ -719,7 +719,7 @@ func (p *Page) fileActionsMenu(c *ui.Context, k *theme.Colors, path string, ch C
 		}
 		if p.h.HasPath(path) {
 			ui.Divider(c).Margin(2, 4)
-			actionMenuItem(c, k, m, "open", "Open File", false, func() {
+			actionMenuItem(c, k, m, "open", "打开文件", false, func() {
 				p.FileActionsMenu = false
 				p.h.OpenPath(path)
 			})
@@ -728,19 +728,19 @@ func (p *Page) fileActionsMenu(c *ui.Context, k *theme.Colors, path string, ch C
 }
 
 func (p *Page) hunkActionsMenu(c *ui.Context, k *theme.Colors, ch Change, idx int) {
-	m := compactActionMenu(c, k, "Hunk Actions", &p.HunkMenu, p.ActionBusy)
+	m := compactActionMenu(c, k, "改动操作", &p.HunkMenu, p.ActionBusy)
 	m.Popup(func(panel ui.Element) {
 		theme.Surface(panel.Width(190).Padding(6).Radius(theme.Radius), k.Panel).
 			Border(1, k.PanelBorder).
 			Shadow(0, 12, 32, 0, k.ShadowFocused).Gap(2)
 		panel.Margin(4, 0, 0, 0)
 		if ch.Unstaged && !p.DiffStaged {
-			actionMenuItem(c, k, m, "stage-hunk", "Stage Hunk", false, func() {
+			actionMenuItem(c, k, m, "stage-hunk", "暂存这一处", false, func() {
 				p.HunkMenu = false
 				p.StageHunkSelected(idx)
 			})
 			if p.hunkDiscard == idx {
-				actionMenuItem(c, k, m, "confirm-discard-hunk", "Confirm Discard", true, func() {
+				actionMenuItem(c, k, m, "confirm-discard-hunk", "确认丢弃", true, func() {
 					p.HunkMenu = false
 					p.DiscardHunkSelected(idx)
 				})
@@ -750,7 +750,7 @@ func (p *Page) hunkActionsMenu(c *ui.Context, k *theme.Colors, ch Change, idx in
 					p.h.Invalidate()
 				})
 			} else {
-				actionMenuItem(c, k, m, "discard-hunk", "Discard Hunk", false, func() {
+				actionMenuItem(c, k, m, "discard-hunk", "丢弃这一处", false, func() {
 					p.hunkDiscard = idx
 					p.HunkMenu = true
 					p.h.Invalidate()
@@ -758,7 +758,7 @@ func (p *Page) hunkActionsMenu(c *ui.Context, k *theme.Colors, ch Change, idx in
 			}
 		}
 		if ch.Staged && p.DiffStaged {
-			actionMenuItem(c, k, m, "unstage-hunk", "Unstage Hunk", false, func() {
+			actionMenuItem(c, k, m, "unstage-hunk", "取消暂存这一处", false, func() {
 				p.HunkMenu = false
 				p.UnstageHunkSelected(idx)
 			})
@@ -770,7 +770,7 @@ func (p *Page) hunkActionsMenu(c *ui.Context, k *theme.Colors, ch Change, idx in
 func (p *Page) commitHeader(c *ui.Context, k *theme.Colors) {
 	commit, ok := p.selectedCommit()
 	if !ok {
-		ui.Text(c, "No commit selected").FontSize(c.Theme().Rem(12.0 / 13)).TextColor(k.TextMuted)
+		ui.Text(c, "没有选中提交").FontSize(c.Theme().Rem(12.0 / 13)).TextColor(k.TextMuted)
 		ui.Spacer(c)
 		return
 	}
@@ -806,28 +806,28 @@ func (p *Page) diffState(c *ui.Context, k *theme.Colors) {
 	}
 	switch {
 	case p.Err != "":
-		p.state(c, k, "git-branch", k.Danger, "Changes unavailable", p.Err)
+		p.state(c, k, "git-branch", k.Danger, "改动不可用", p.Err)
 	case len(p.Changes) == 0 && !p.Loading:
-		p.state(c, k, "check", k.DiffAdd, "Working tree clean",
-			"There are no changes to review.")
+		p.state(c, k, "check", k.DiffAdd, "工作区干净",
+			"没有要查看的改动。")
 	case p.DiffLoad:
-		p.state(c, k, "git-branch", k.TextFaint, "Reading diff…", "")
+		p.state(c, k, "git-branch", k.TextFaint, "正在读取差异…", "")
 	case p.DiffPath == "":
-		p.state(c, k, "git-branch", k.TextFaint, "Select a change",
-			"Pick a changed file on the left to see its diff.")
+		p.state(c, k, "git-branch", k.TextFaint, "选一个改动",
+			"在左侧选一个改动的文件，右边显示它的差异。")
 	case p.DiffErr != "":
-		p.state(c, k, "git-branch", k.Danger, "Could not read this diff", p.DiffErr)
+		p.state(c, k, "git-branch", k.Danger, "无法读取这处差异", p.DiffErr)
 	case strings.TrimSpace(p.Diff) == "":
-		p.state(c, k, "file-text", k.TextFaint, "No text changes",
-			"This file has no textual diff.")
+		p.state(c, k, "file-text", k.TextFaint, "没有文本改动",
+			"这个文件没有文本上的差异。")
 	default:
 		p.buildDiffViews(c)
 		if p.diffView == nil {
 			detail := strings.TrimSpace(p.Diff)
 			if detail == "" {
-				detail = "This file has no textual diff."
+				detail = "这个文件没有文本上的差异。"
 			}
-			p.state(c, k, "file-text", k.TextFaint, "No text changes", detail)
+			p.state(c, k, "file-text", k.TextFaint, "没有文本改动", detail)
 			return
 		}
 		p.styleDiffView(c, p.diffView)
@@ -838,19 +838,19 @@ func (p *Page) diffState(c *ui.Context, k *theme.Colors) {
 func (p *Page) commitState(c *ui.Context, k *theme.Colors) {
 	switch {
 	case p.HistoryErr != "":
-		p.state(c, k, "git-branch", k.Danger, "History unavailable", p.HistoryErr)
+		p.state(c, k, "git-branch", k.Danger, "历史不可用", p.HistoryErr)
 	case p.HistoryLoad && len(p.Commits) == 0:
-		p.state(c, k, "git-branch", k.TextFaint, "Reading history…", "")
+		p.state(c, k, "git-branch", k.TextFaint, "正在读取历史…", "")
 	case p.CommitSel < 0 || p.CommitSel >= len(p.Commits):
-		p.state(c, k, "git-branch", k.TextFaint, "Select a commit",
-			"Pick a commit on the left to see what it changed.")
+		p.state(c, k, "git-branch", k.TextFaint, "选一个提交",
+			"在左侧选一个提交，看它改了什么。")
 	case p.DiffLoad:
-		p.state(c, k, "git-branch", k.TextFaint, "Reading diff…", "")
+		p.state(c, k, "git-branch", k.TextFaint, "正在读取差异…", "")
 	case p.DiffErr != "":
-		p.state(c, k, "git-branch", k.Danger, "Could not read this commit", p.DiffErr)
+		p.state(c, k, "git-branch", k.Danger, "无法读取这个提交", p.DiffErr)
 	case len(p.patch) == 0:
-		p.state(c, k, "file-text", k.TextFaint, "Nothing to show",
-			"A merge commit, or one that changed no files, leaves no patch.")
+		p.state(c, k, "file-text", k.TextFaint, "没有可显示的内容",
+			"合并提交、或者没有改动任何文件的提交，不会留下补丁。")
 	default:
 		p.diffPatch(c, k)
 	}
@@ -1013,7 +1013,7 @@ func (p *Page) diffPatch(c *ui.Context, k *theme.Colors) {
 			if p.patchViews[i] == nil {
 				note := file.Note
 				if note == "" {
-					note = "This file has no textual diff."
+					note = "这个文件没有文本上的差异。"
 				}
 				ui.Text(c, note).FontSize(c.Theme().Rem(12.0/13)).TextColor(k.TextFaint).Padding(6, 10)
 				continue
@@ -1022,7 +1022,7 @@ func (p *Page) diffPatch(c *ui.Context, k *theme.Colors) {
 			editor.DiffView(c, p.patchViews[i]).FillWidth()
 		}
 		if p.patchCut {
-			ui.Text(c, "… diff truncated").FontSize(c.Theme().Rem(11.0/13)).TextColor(k.TextFaint).Padding(6, 10)
+			ui.Text(c, "… 差异已截断").FontSize(c.Theme().Rem(11.0/13)).TextColor(k.TextFaint).Padding(6, 10)
 		}
 	})
 }

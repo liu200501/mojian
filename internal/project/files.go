@@ -173,7 +173,7 @@ func (s *Store) CopyInto(srcAbs, destDirRel string) (string, error) {
 		return "", err
 	}
 	if inside(srcAbs, destDir) {
-		return "", errors.New("a folder cannot be copied into itself")
+		return "", errors.New("文件夹不能复制到自身内部")
 	}
 	destRel := s.UniqueRel(destDirRel, filepath.Base(srcAbs), true)
 	if err := s.mutatePath(func() error { return s.FS.CopyFrom(srcAbs, destRel) }); err != nil {

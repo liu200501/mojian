@@ -59,9 +59,9 @@ func lspStateLabel(st *lspServerState) (label string, status int) {
 	case st.disabled:
 		return "Disabled", 3
 	case st.notFound:
-		return "Not installed", 3
+		return "未安装", 3
 	case st.starting:
-		return "Starting…", 1
+		return "正在启动…", 1
 	case st.failed:
 		return "Failed", 2
 	case st.client != nil && st.client.Ready():
@@ -93,11 +93,11 @@ func (a *app) lspStatusModal(c *ui.Context, k *colors) {
 		ui.Row(c).Height(46).Padding(0, 16).Gap(8).AlignItems(ui.Center).
 			BorderWidth(0, 0, 1, 0).BorderColor(k.PanelBorder).Children(func() {
 			ui.Icon(c, icons.Icon("info")).Size(16, 16).TextColor(k.TextMuted)
-			ui.Text(c, "Language Servers").FontSize(c.Theme().Rem(14.0 / 13)).
+			ui.Text(c, "语言服务").FontSize(c.Theme().Rem(14.0 / 13)).
 				FontWeight(600).TextColor(k.Text).Grow(1).MinWidth(0)
 			if a.settingsPath != "" {
 				cfg := ui.ButtonBase(c.Key("lsp-config-btn")).Height(24).Padding(0, 10).Radius(radius - 2).
-					Cursor(ui.CursorPointer).Label("Configure").Tooltip("Open settings.json to customize lspServers").
+					Cursor(ui.CursorPointer).Label("Configure").Tooltip("打开 settings.json 可自定义 lspServers").
 					Transition(motion.Colors)
 				if cfg.Hovered() {
 					cfg.Background(k.Pressed)
@@ -117,7 +117,7 @@ func (a *app) lspStatusModal(c *ui.Context, k *colors) {
 				}
 			}
 			restartAll := ui.ButtonBase(c.Key("lsp-restart-all")).Height(24).Padding(0, 10).Radius(radius - 2).
-				Cursor(ui.CursorPointer).Label("Restart All").Disabled(len(servers) == 0).
+				Cursor(ui.CursorPointer).Label("全部重启").Disabled(len(servers) == 0).
 				Transition(motion.Colors)
 			if restartAll.Hovered() {
 				restartAll.Background(k.Pressed)
@@ -125,7 +125,7 @@ func (a *app) lspStatusModal(c *ui.Context, k *colors) {
 				restartAll.Background(k.Hover)
 			}
 			restartAll.Children(func() {
-				ui.Text(c, "Restart All").FontSize(c.Theme().Rem(11.5 / 13)).FontWeight(550).TextColor(k.Text)
+				ui.Text(c, "全部重启").FontSize(c.Theme().Rem(11.5 / 13)).FontWeight(550).TextColor(k.Text)
 			})
 			if restartAll.Clicked() {
 				a.later(func() { a.restartLSP() })
@@ -137,8 +137,8 @@ func (a *app) lspStatusModal(c *ui.Context, k *colors) {
 
 		if len(servers) == 0 {
 			ui.Column(c).Padding(24, 16).Gap(6).AlignItems(ui.Center).Children(func() {
-				ui.Text(c, "No language servers active in this workspace").FontSize(rowTitle).TextColor(k.TextMuted)
-				ui.Text(c, "Open a source file or configure lspServers in settings.json.").
+				ui.Text(c, "这个工作区没有运行中的语言服务").FontSize(rowTitle).TextColor(k.TextMuted)
+				ui.Text(c, "打开一个源文件，或在 settings.json 里配置 lspServers。").
 					FontSize(rowDetail).TextColor(k.TextFaint)
 			})
 			return
@@ -181,7 +181,7 @@ func (a *app) lspStatusModal(c *ui.Context, k *colors) {
 						if st.errMsg != "" {
 							sub = st.errMsg
 						} else if st.notFound && sub == "" {
-							sub = "Not installed — install or configure lspServers in settings.json"
+							sub = "未安装：请安装，或在 settings.json 里配置 lspServers"
 						}
 						if sub != "" {
 							col := muted
@@ -196,7 +196,7 @@ func (a *app) lspStatusModal(c *ui.Context, k *colors) {
 						TextColor(dotColor).Shrink(0)
 					if !st.disabled {
 						rbtn := ui.ButtonBase(c.Key("lsp-restart:"+st.group)).Height(22).Padding(0, 8).
-							Radius(radius - 2).Cursor(ui.CursorPointer).Label("Restart " + st.name).
+							Radius(radius - 2).Cursor(ui.CursorPointer).Label("重启 " + st.name).
 							Transition(motion.Colors)
 						if rbtn.Hovered() {
 							rbtn.Background(k.Pressed)
@@ -219,11 +219,11 @@ func (a *app) lspStatusModal(c *ui.Context, k *colors) {
 			ui.Box(c).Height(1).Background(k.PanelBorder)
 			ui.Row(c).Height(30).Padding(0, 14).Gap(8).AlignItems(ui.Center).
 				BorderWidth(0, 0, 1, 0).BorderColor(k.PanelBorder).Children(func() {
-				ui.Text(c, fmt.Sprintf("Logs · %s (%d lines)", selected.name, len(selected.logs))).
+				ui.Text(c, fmt.Sprintf("日志 · %s（%d 行）", selected.name, len(selected.logs))).
 					FontSize(c.Theme().Rem(11.5 / 13)).FontWeight(550).TextColor(k.TextMuted).Grow(1).MinWidth(0)
 				if len(selected.logs) > 0 {
 					copyBtn := ui.ButtonBase(c.Key("lsp-copy-logs")).Height(20).Padding(0, 8).
-						Radius(radius - 2).Cursor(ui.CursorPointer).Label("Copy Logs").
+						Radius(radius - 2).Cursor(ui.CursorPointer).Label("复制日志").
 						Transition(motion.Colors)
 					if copyBtn.Hovered() {
 						copyBtn.Background(k.Pressed)
@@ -241,7 +241,7 @@ func (a *app) lspStatusModal(c *ui.Context, k *colors) {
 			})
 			ui.Scroll(c).Key("lsp-logs-scroll").MaxHeight(200).Padding(8, 14).Children(func() {
 				if len(selected.logs) == 0 {
-					ui.Text(c, "No stderr or log messages recorded.").FontSize(rowDetail).TextColor(k.TextFaint)
+					ui.Text(c, "没有记录到 stderr 或日志。").FontSize(rowDetail).TextColor(k.TextFaint)
 					return
 				}
 				ui.Column(c).Gap(2).Children(func() {

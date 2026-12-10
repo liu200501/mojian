@@ -28,7 +28,7 @@ var hostServerRunningFn = remote.ServerRunning
 // directories to choose a project from.
 func (a *app) openRemotePicker(host string) {
 	if !remoteSupported() {
-		a.fail(fmt.Errorf("remote projects are unavailable in this build"))
+		a.fail(fmt.Errorf("此版本不支持远程项目"))
 		return
 	}
 	if a.remoteBusy {
@@ -49,9 +49,9 @@ func (a *app) openRemotePicker(host string) {
 			a.showRemotePicker(host, cachedHome, existing)
 			return
 		}
-		msg := "Connecting to " + a.hostLabel(host) + "…"
+		msg := "正在连接 " + a.hostLabel(host) + "…"
 		if existing != nil {
-			msg = "Reading folders on " + a.hostLabel(host) + "…"
+			msg = "正在读取文件夹：" + a.hostLabel(host) + "…"
 		}
 		seq, win, ctx := a.beginRemoteTask(host, msg)
 		if seq == 0 {
@@ -69,7 +69,7 @@ func (a *app) openRemotePicker(host string) {
 				home, err = remote.SSHOutputContext(ctx, host, `printf %s "$HOME"`)
 			}
 			if err == nil {
-				onWindow(win, func() { a.setRemoteBusyMsg(seq, "Reading folders on "+a.hostLabel(host)+"…") })
+				onWindow(win, func() { a.setRemoteBusyMsg(seq, "正在读取文件夹："+a.hostLabel(host)+"…") })
 				dirs, err = rc.Client.ListDirsContext(ctx, home)
 			}
 			onWindow(win, func() {
@@ -189,9 +189,9 @@ func (a *app) remotePickerModal(c *ui.Context, k *colors) {
 					ui.Icon(c, icons.Icon("server")).Size(18, 18).TextColor(k.TextMuted)
 				})
 				ui.Column(c).Gap(1).Children(func() {
-					ui.Text(c, "Open Project on "+a.hostLabel(a.remoteHost)).FontSize(c.Theme().Rem(15.0 / 13)).
+					ui.Text(c, "打开项目："+a.hostLabel(a.remoteHost)).FontSize(c.Theme().Rem(15.0 / 13)).
 						FontWeight(650).TextColor(k.Text)
-					ui.Text(c, "Choose a folder on the server").FontSize(c.Theme().Rem(11.5 / 13)).
+					ui.Text(c, "在服务器上选择文件夹").FontSize(c.Theme().Rem(11.5 / 13)).
 						TextColor(k.TextFaint)
 				})
 				ui.Spacer(c)
@@ -200,8 +200,8 @@ func (a *app) remotePickerModal(c *ui.Context, k *colors) {
 				}
 			})
 			ui.Row(c).Padding(12, 18).Gap(8).AlignItems(ui.Center).Children(func() {
-				if iconButton(c, k, "arrow-up", "Parent Folder", iconBtnMd, iconGlyphMd).
-					Tooltip("Parent Folder").Clicked() {
+				if iconButton(c, k, "arrow-up", "上级文件夹", iconBtnMd, iconGlyphMd).
+					Tooltip("上级文件夹").Clicked() {
 					cur := strings.TrimSpace(a.remoteQuery)
 					if cur != "" {
 						parent := path.Dir(cur)
@@ -215,7 +215,7 @@ func (a *app) remotePickerModal(c *ui.Context, k *colors) {
 					Background(k.Hover).AlignItems(ui.Center).Children(func() {
 					ui.Icon(c, icons.FolderIcon()).Size(15, 15).TextColor(k.TextFaint)
 					in := ui.TextInputBase(c, &a.remoteQuery).Grow(1).FontSize(c.Theme().Rem(1)).
-						Placeholder("Server project path…").AutoFocus()
+						Placeholder("服务器上的项目路径…").AutoFocus()
 					if in.Submitted() {
 						target := strings.TrimSpace(a.remoteQuery)
 						if target != "" {
@@ -236,8 +236,8 @@ func (a *app) remotePickerModal(c *ui.Context, k *colors) {
 			})
 			if a.remoteDirsBusy {
 				ui.Row(c).Padding(10, 18).Gap(8).AlignItems(ui.Center).Children(func() {
-					ui.Spinner(c).Size(14, 14).Label("Reading folders")
-					ui.Text(c, "Reading folders…").FontSize(rowDetail).TextColor(k.TextFaint)
+					ui.Spinner(c).Size(14, 14).Label("正在读取文件夹")
+					ui.Text(c, "正在读取文件夹…").FontSize(rowDetail).TextColor(k.TextFaint)
 				})
 			} else {
 				var shown []session.FileEntry
@@ -256,7 +256,7 @@ func (a *app) remotePickerModal(c *ui.Context, k *colors) {
 					d := shown[i]
 					row := ui.Row(c.Key(d.Rel)).Height(rowH).Padding(0, rowPadX).MarginY(2).
 						Gap(rowGap).Radius(radius).AlignItems(ui.Center).Cursor(ui.CursorPointer).
-						Label("Open " + d.Rel)
+						Label("打开 " + d.Rel)
 					if row.Hovered() {
 						row.Background(k.Hover)
 					}
@@ -274,7 +274,7 @@ func (a *app) remotePickerModal(c *ui.Context, k *colors) {
 						if a.remoteErr != "" {
 							ui.Text(c, a.remoteErr).FontSize(rowDetail).TextColor(k.Danger).Padding(10, 8)
 						} else {
-							emptyLine(c, k, "No subfolders")
+							emptyLine(c, k, "没有子文件夹")
 						}
 					})
 				}
@@ -295,7 +295,7 @@ func (a *app) remotePickerModal(c *ui.Context, k *colors) {
 func (a *app) loadRemoteDirs(path string) {
 	rc := a.pickerRemote()
 	if rc == nil || rc.Client == nil {
-		a.remoteErr = "The server is not connected."
+		a.remoteErr = "服务器未连接。"
 		a.remoteDirs = nil
 		a.invalidate()
 		return
@@ -328,8 +328,8 @@ func (a *app) loadRemoteDirs(path string) {
 func (a *app) serverChip(c *ui.Context, k *colors) {
 	label := a.remoteName()
 	m := ui.MenuBase(c, &a.serverOpen)
-	chip := titleChip(m.Trigger, k, a.serverOpen).Label("Switch server: " + label).
-		Tooltip("Switch server: " + label).MaxWidth(210)
+	chip := titleChip(m.Trigger, k, a.serverOpen).Label("切换服务器：" + label).
+		Tooltip("切换服务器：" + label).MaxWidth(210)
 	drop := float32(0)
 	if a.serverOpen {
 		drop = 1
@@ -356,7 +356,7 @@ func (a *app) serverChip(c *ui.Context, k *colors) {
 			}
 		})
 		if len(a.hosts()) == 0 {
-			menuNote(c, k, "Add a server in Settings › Hosts.", false)
+			menuNote(c, k, "先在 设置 › 主机 里添加一个服务器。", false)
 		}
 	})
 }
@@ -381,7 +381,7 @@ func (a *app) serverRow(c *ui.Context, k *colors, m ui.MenuParts, host, label st
 
 func (a *app) remoteProjectRows(c *ui.Context, k *colors, m ui.MenuParts) {
 	recent := a.remoteProjects()
-	menuHeader(c, k, "Projects on "+a.remoteName(), "")
+	menuHeader(c, k, "项目："+a.remoteName(), "")
 	onHost := 0
 	for _, p := range recent {
 		if p.Host == a.serverAlias {
@@ -389,7 +389,7 @@ func (a *app) remoteProjectRows(c *ui.Context, k *colors, m ui.MenuParts) {
 		}
 	}
 	if onHost == 0 {
-		menuNote(c, k, "No recent remote projects.", false)
+		menuNote(c, k, "没有最近打开的远程项目。", false)
 		return
 	}
 	menuList(c, func() {
@@ -464,7 +464,7 @@ func (a *app) setUpHost(host string) {
 	seq, windowSeq := a.hostSetupSeq, a.windowSeq
 	a.hostSetupAddr = host
 	a.hostSetupBusy = true
-	a.hostSetupMsg = "Connecting to " + a.hostLabel(host) + "…"
+	a.hostSetupMsg = "正在连接 " + a.hostLabel(host) + "…"
 	a.hostSetupErr = ""
 	a.invalidate()
 	if a.win == nil && a.settingsWin == nil {
@@ -515,14 +515,14 @@ func (a *app) finishHostSetup(host string, seq, windowSeq int, setup *remote.Set
 	st.stopped = false
 	a.hostStopAddr = ""
 	a.setHostRunning(host, true)
-	state := "already running"
+	state := "已在运行"
 	if setup.Uploaded {
 		state = "uploaded"
 	}
 	if setup.Path == "" {
-		a.hostSetupMsg = "Server ready"
+		a.hostSetupMsg = "服务器已就绪"
 	} else {
-		a.hostSetupMsg = "Server " + state + " · " + setup.Path
+		a.hostSetupMsg = "服务器 " + state + " · " + setup.Path
 	}
 	a.invalidate()
 }
@@ -538,7 +538,7 @@ func (a *app) stopHostServer(host string) {
 	a.cancelRemoteTaskForHost(host)
 	a.hostSetupAddr = host
 	a.hostSetupBusy = true
-	a.hostSetupMsg = "Stopping the server on " + a.hostLabel(host) + "…"
+	a.hostSetupMsg = "正在停止服务器：" + a.hostLabel(host) + "…"
 	a.hostSetupErr = ""
 	a.invalidate()
 	if a.win == nil && a.settingsWin == nil {
@@ -568,7 +568,7 @@ func (a *app) finishHostStop(host string, seq, windowSeq int, err error) {
 	st.ready = false
 	st.stopped = true
 	a.hostSetupErr = ""
-	a.hostSetupMsg = "Server stopped"
+	a.hostSetupMsg = "服务器已停止"
 	a.setHostRunning(host, false)
 	delete(a.remoteKeep, host)
 	if rc := a.remoteConn(host); rc != nil {

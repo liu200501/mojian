@@ -125,10 +125,10 @@ func TestGitOutsideRepo(t *testing.T) {
 	for range 3 {
 		tt.Frame()
 	}
-	if !strings.Contains(a.git.Err, "not a Git repository") {
+	if !strings.Contains(a.git.Err, "不是 Git 仓库") {
 		t.Fatalf("error: %q", a.git.Err)
 	}
-	if !tt.HasText("This folder is not a Git repository.") {
+	if !tt.HasText("这个文件夹不是 Git 仓库。") {
 		t.Fatalf("texts: %q", tt.Texts())
 	}
 }
@@ -219,7 +219,7 @@ func TestGitHistoryPage(t *testing.T) {
 	if !strings.Contains(a.git.Diff, "+new") || !strings.Contains(a.git.Diff, "diff --git a/a.md b/a.md") {
 		t.Fatalf("patch: %q", a.git.Diff)
 	}
-	if !tt.HasText("RECENT COMMITS") || !tt.HasText("rewrite a") || !tt.HasText("a.md") {
+	if !tt.HasText("最近提交") || !tt.HasText("rewrite a") || !tt.HasText("a.md") {
 		t.Fatalf("texts: %q", tt.Texts())
 	}
 	if got := a.git.Title(); got != "History" {
@@ -325,13 +325,13 @@ func TestGitPageStageCommitAndSplitDiff(t *testing.T) {
 	if !tt.HasText("Commit") {
 		t.Fatalf("expected commit action in view: %q", tt.Texts())
 	}
-	if err := tt.Click("File Actions"); err != nil {
+	if err := tt.Click("文件操作"); err != nil {
 		t.Fatal(err)
 	}
 	if !tt.HasText("Stage") || !tt.HasText("Discard") {
 		t.Fatalf("expected file actions in menu: %q", tt.Texts())
 	}
-	if err := tt.Click("File Actions"); err != nil {
+	if err := tt.Click("文件操作"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()

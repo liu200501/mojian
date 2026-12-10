@@ -349,7 +349,7 @@ func newTwoHunkPage(t *testing.T) (*Page, *ui.Tester) {
 
 func TestHunkButtonsJumpToTheirSelection(t *testing.T) {
 	p, tt := newTwoHunkPage(t)
-	if err := tt.Click("Next Hunk"); err != nil {
+	if err := tt.Click("下一处改动"); err != nil {
 		t.Fatal(err)
 	}
 	for range 2 {
@@ -359,7 +359,7 @@ func TestHunkButtonsJumpToTheirSelection(t *testing.T) {
 	if p.HunkSel != 1 || current != 1 || !inside || !tt.HasText("Hunk 2/2") {
 		t.Fatalf("after Next: selected=%d current=%d inside=%v texts=%q", p.HunkSel, current, inside, tt.Texts())
 	}
-	if err := tt.Click("Previous Hunk"); err != nil {
+	if err := tt.Click("上一处改动"); err != nil {
 		t.Fatal(err)
 	}
 	for range 2 {
@@ -407,7 +407,7 @@ func TestNonTextDiffUsesExplanationInsteadOfBlankViewer(t *testing.T) {
 		if p.diffView != nil {
 			t.Fatalf("non-text diff created an empty viewer: %+v", p.diffView)
 		}
-		if !tt.HasText("No text changes") || !tt.HasText(strings.TrimSpace(diff)) {
+		if !tt.HasText("没有文本改动") || !tt.HasText(strings.TrimSpace(diff)) {
 			t.Fatalf("non-text explanation missing %q: %q", strings.TrimSpace(diff), tt.Texts())
 		}
 	}

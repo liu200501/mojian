@@ -77,12 +77,12 @@ func TestBranchChipSwitchesAndReloads(t *testing.T) {
 	if !a.branch.loaded || a.branch.data.Current != base {
 		t.Fatalf("branch: %+v", a.branch)
 	}
-	if _, ok := tt.Find("Switch branch: " + base); !ok {
+	if _, ok := tt.Find("切换分支：" + base); !ok {
 		t.Fatalf("branch chip missing: %q", tt.Texts())
 	}
 
 	// The chip opens the menu, and the menu lists the branches.
-	if err := tt.Click("Switch branch: " + base); err != nil {
+	if err := tt.Click("切换分支：" + base); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -118,7 +118,7 @@ func TestBranchChipSwitchesAndReloads(t *testing.T) {
 	// The menu's New Branch row takes a name and creates it.
 	a.openBranchPicker()
 	tt.Frame()
-	if err := tt.Click("New Branch…"); err != nil {
+	if err := tt.Click("新建分支…"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -149,7 +149,7 @@ func TestBranchMenuKeyboard(t *testing.T) {
 	registerFonts()
 	dir, base := branchRepo(t)
 	a, tt := branchTestApp(t, dir)
-	if err := tt.Click("Switch branch: " + base); err != nil {
+	if err := tt.Click("切换分支：" + base); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -193,7 +193,7 @@ func TestBranchSwitchKeepsUnsavedEdits(t *testing.T) {
 		t.Fatalf("the edits were dropped: %q", n.Text())
 	}
 	tt.Frame()
-	if !tt.HasText("Save or discard your edits before switching branches.") {
+	if !tt.HasText("切换分支前请先保存或放弃修改。") {
 		t.Fatalf("no banner: %q", tt.Texts())
 	}
 }
@@ -206,12 +206,12 @@ func TestBranchChipNeedsRepository(t *testing.T) {
 	if !a.branch.loaded || a.branch.data.Root != "" {
 		t.Fatalf("branch: %+v", a.branch)
 	}
-	if _, ok := tt.Find("Switch branch: " + a.branch.data.Current); ok {
+	if _, ok := tt.Find("切换分支：" + a.branch.data.Current); ok {
 		t.Fatalf("a folder without Git shows a branch chip: %q", tt.Texts())
 	}
 	a.openBranchPicker()
 	tt.Frame()
-	if !tt.HasText("This folder is not a Git repository.") {
+	if !tt.HasText("这个文件夹不是 Git 仓库。") {
 		t.Fatalf("branch sheet: %q", tt.Texts())
 	}
 }

@@ -20,7 +20,7 @@ var killTerminalSessionFn = func(client *session.Client, sid string) error {
 	return client.Kill(sid)
 }
 
-const remoteServerStoppedError = "server stopped; start it in Settings › Hosts"
+const remoteServerStoppedError = "服务器已停止；请在 设置 › 主机 中启动"
 
 func (a *app) remoteTerminalStopped(host string) bool {
 	st := a.hostStates[host]
@@ -108,7 +108,7 @@ func (a *app) startRemoteTerminal(p *pane) {
 		}
 		if result.err == nil {
 			if result.conn == nil {
-				result.err = errors.New("remote server returned no connection")
+				result.err = errors.New("远程服务器没有返回连接")
 			} else {
 				result.sid, result.created, result.err = prepareTerminalSession(result.conn.Client, "", opts)
 				if result.err != nil {
@@ -167,7 +167,7 @@ func (a *app) finishRemoteTerminal(p *pane, t *termTab, result remoteTerminalRes
 		return
 	}
 	if result.err == nil && (chosen == nil || chosen.Client == nil) {
-		result.err = errors.New("remote server returned no client")
+		result.err = errors.New("远程服务器没有返回客户端")
 	}
 	if result.err != nil {
 		t.connecting = false

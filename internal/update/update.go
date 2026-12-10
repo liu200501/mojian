@@ -39,12 +39,12 @@ func Install(ctx context.Context, up *Release) error {
 
 // ErrNoUpdate is reported when Install is asked for a release the checker
 // did not keep.
-var ErrNoUpdate = errors.New("no update was found")
+var ErrNoUpdate = errors.New("没有找到更新")
 
 // ErrorMessage is the user-facing text for a failed check or install.
 func ErrorMessage(err error) string {
 	if errors.Is(err, mygo.ErrUpdatesDisabled) {
-		return "This build cannot update itself. Install the app in a folder you can write, or update it with its package manager."
+		return "这个版本无法自我更新。请把应用装到有写权限的文件夹，或用包管理器更新。"
 	}
 	return err.Error()
 }

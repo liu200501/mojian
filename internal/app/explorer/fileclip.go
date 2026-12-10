@@ -74,7 +74,7 @@ func sameFiles(a, b []string) bool {
 // paths.
 func (u *UI) FilePasteSource() (PasteSource, error) {
 	if u.store() == nil {
-		return PasteSource{}, errors.New("no project")
+		return PasteSource{}, errors.New("没有项目")
 	}
 	clip := u.Clip()
 	remoteProject := u.store().IsRemote()
@@ -85,12 +85,12 @@ func (u *UI) FilePasteSource() (PasteSource, error) {
 				return PasteSource{}, fmt.Errorf("read the system clipboard: %w", err)
 			}
 			if len(files) > 0 {
-				return PasteSource{}, errors.New("a remote project cannot paste Finder files; copy them in the Explorer first")
+				return PasteSource{}, errors.New("远程项目无法粘贴系统的文件，请先在资源管理器里复制")
 			}
-			return PasteSource{}, errors.New("the clipboard has no files from this remote project")
+			return PasteSource{}, errors.New("剪贴板里没有来自这个远程项目的文件")
 		}
 		if clip.Host != u.serverAlias() || clip.Root != u.remotePath() {
-			return PasteSource{}, fmt.Errorf("the clipboard belongs to %s:%s", clip.Host, clip.Root)
+			return PasteSource{}, fmt.Errorf("剪贴板属于 %s:%s", clip.Host, clip.Root)
 		}
 		return PasteSource{paths: append([]string(nil), clip.Paths...), move: clip.Cut, remote: true}, nil
 	}
@@ -110,7 +110,7 @@ func (u *UI) FilePasteSource() (PasteSource, error) {
 	case len(files) > 0:
 		return PasteSource{paths: files}, nil
 	}
-	return PasteSource{}, errors.New("the clipboard has no files")
+	return PasteSource{}, errors.New("剪贴板里没有文件")
 }
 
 // PasteInto copies or moves the clipboard's files into the folder rel.
@@ -135,7 +135,7 @@ func (u *UI) PasteInto(rel string) {
 		case src.remote:
 			source := filepath.Clean(p)
 			if source == dest || dest != "" && strings.HasPrefix(dest, source+string(filepath.Separator)) {
-				err = errors.New("a folder cannot be copied into itself")
+				err = errors.New("文件夹不能复制到自身内部")
 				break
 			}
 			newRel = u.store().UniqueRel(dest, filepath.Base(p), true)

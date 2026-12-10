@@ -157,8 +157,8 @@ func (a *app) paneCardMode(c *ui.Context, k *colors, t *tab, p *pane, mode paneC
 				if p.Term.Term == nil {
 					a.startRestoredTerminal(p)
 					if p.Term.startErr != "" {
-						emptyState(c, k, "square-terminal", k.Danger, "Could not open the terminal", p.Term.startErr, func() {
-							if ui.Button(c, "Try Again").Clicked() {
+						emptyState(c, k, "square-terminal", k.Danger, "无法打开终端", p.Term.startErr, func() {
+							if ui.Button(c, "重试").Clicked() {
 								p.Term.startErr = ""
 								a.startRestoredTerminal(p)
 							}
@@ -167,9 +167,9 @@ func (a *app) paneCardMode(c *ui.Context, k *colors, t *tab, p *pane, mode paneC
 						ui.Column(c).Fill().Center().Padding(20).Children(func() {
 							ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
 								if p.Term.connecting {
-									ui.Spinner(c).Size(12, 12).Label("Attaching terminal")
+									ui.Spinner(c).Size(12, 12).Label("正在附加终端")
 								}
-								ui.Text(c, "Attaching…").FontSize(rowDetail).TextColor(k.TextFaint)
+								ui.Text(c, "正在附加…").FontSize(rowDetail).TextColor(k.TextFaint)
 							})
 						})
 					}
@@ -303,7 +303,7 @@ func (a *app) paneCardMode(c *ui.Context, k *colors, t *tab, p *pane, mode paneC
 										return
 									}
 									if dirty > 0 {
-										a.notifySuccess("Saved " + label)
+										a.notifySuccess("已保存 " + label)
 									}
 								})
 							})
@@ -435,13 +435,13 @@ func (a *app) paneCardMode(c *ui.Context, k *colors, t *tab, p *pane, mode paneC
 func (a *app) paneLoadingBody(c *ui.Context, k *colors, p *pane, name string, isNote bool) {
 	ui.Column(c).Fill().Center().Padding(24).Gap(12).Children(func() {
 		ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
-			ui.Spinner(c).Size(14, 14).Label("Loading " + name)
-			ui.Text(c, "Loading "+name+"…").FontSize(rowTitle).TextColor(k.TextMuted)
+			ui.Spinner(c).Size(14, 14).Label("正在载入 " + name)
+			ui.Text(c, "正在载入 "+name+"…").FontSize(rowTitle).TextColor(k.TextMuted)
 		})
 		if ui.Button(c, "Cancel").Clicked() {
 			a.later(func() {
 				p.cancelLoad()
-				p.loadErr = "Loading canceled."
+				p.loadErr = "已取消载入。"
 				a.invalidate()
 			})
 		}
@@ -449,7 +449,7 @@ func (a *app) paneLoadingBody(c *ui.Context, k *colors, p *pane, name string, is
 }
 
 func (a *app) paneLoadErrorBody(c *ui.Context, k *colors, p *pane, msg string, isNote bool) {
-	emptyState(c, k, "file-text", k.Danger, "Could not load file", msg, func() {
+	emptyState(c, k, "file-text", k.Danger, "无法载入文件", msg, func() {
 		if ui.Button(c, "Retry").Clicked() {
 			a.later(func() {
 				p.loadErr = ""
@@ -522,13 +522,13 @@ func (a *app) emptyPaneBody(c *ui.Context, k *colors, t *tab, p *pane) {
 	reveal := false
 	badge := formatLineColBadge(line, col, hasLine)
 	ui.Column(c).Fill().Padding(14, 16).Gap(8).Children(func() {
-		ui.Text(c, "Open a file in this pane").FontSize(c.Theme().Rem(1)).
+		ui.Text(c, "在此窗格打开文件").FontSize(c.Theme().Rem(1)).
 			FontWeight(600).TextColor(k.Text)
 		ui.Row(c).Children(func() {
 			in := ui.SearchField(c.Key("empty-pane-search:"+p.ID), &p.emptyQuery).Grow(1).
 				Height(32).Padding(0, 9).Gap(7).Radius(radius).Background(k.Hover).
-				Border(0, ui.Transparent).FontSize(c.Theme().Rem(1)).Placeholder("Type a file name…").
-				Label("Search files")
+				Border(0, ui.Transparent).FontSize(c.Theme().Rem(1)).Placeholder("输入文件名…").
+				Label("搜索文件")
 			if t.Focus == p {
 				in.AutoFocus()
 			}
@@ -550,7 +550,7 @@ func (a *app) emptyPaneBody(c *ui.Context, k *colors, t *tab, p *pane) {
 		})
 		ui.Scroll(c).Grow(1).MinHeight(0).Padding(2).Gap(2).Children(func() {
 			if len(choices) == 0 {
-				emptyLine(c, k, "No files match")
+				emptyLine(c, k, "没有匹配的文件")
 				return
 			}
 			for i, ch := range choices {
@@ -707,7 +707,7 @@ func formatLineColBadge(line, col int, hasLine bool) string {
 func paneName(p *pane) string {
 	switch {
 	case p == nil:
-		return "New Pane"
+		return "新窗格"
 	case p.Note != nil:
 		return p.Note.Title
 	case p.Asset != nil:
@@ -716,11 +716,11 @@ func paneName(p *pane) string {
 		return p.Term.displayTitle()
 	case p.Search != nil:
 		if p.Search.state != nil && strings.TrimSpace(p.Search.state.query) != "" {
-			return "Search · " + strings.TrimSpace(p.Search.state.query)
+			return "搜索 · " + strings.TrimSpace(p.Search.state.query)
 		}
 		return "Search"
 	default:
-		return "New Pane"
+		return "新窗格"
 	}
 }
 
@@ -731,8 +731,8 @@ func (a *app) paneHeader(c *ui.Context, k *colors, t *tab, p *pane, width float3
 	// characters. Compact before that happens, not only at the old 230px.
 	compact := width > 0 && width < 360
 	ultra := width > 0 && width < 160
-	name := "New Pane"
-	tooltip := "New Pane"
+	name := "新窗格"
+	tooltip := "新窗格"
 	ic := icons.Icon("file-plus")
 	switch {
 	case p.Note != nil:
@@ -746,7 +746,7 @@ func (a *app) paneHeader(c *ui.Context, k *colors, t *tab, p *pane, width float3
 		tooltip = name
 	case p.Search != nil:
 		name, ic = paneName(p), icons.Icon("search")
-		tooltip = "Search in Project"
+		tooltip = "在项目中搜索"
 	}
 	subtitle := ""
 	if !compact {
@@ -786,7 +786,7 @@ func (a *app) paneHeader(c *ui.Context, k *colors, t *tab, p *pane, width float3
 			iconSize, handleW, gripSize = 14, 12, 10
 		}
 		grip := ui.Row(c).Width(handleW).Height(headerH).Center().
-			Cursor(ui.CursorGrab).Role(ui.RoleButton).Label("Move Pane " + name)
+			Cursor(ui.CursorGrab).Role(ui.RoleButton).Label("移动窗格 " + name)
 		if !overlay {
 			grip.Drag(p)
 		}
@@ -802,7 +802,7 @@ func (a *app) paneHeader(c *ui.Context, k *colors, t *tab, p *pane, width float3
 		}
 		ui.Row(c).Grow(1).MinWidth(0).Gap(5).AlignItems(ui.Center).ClipX().Children(func() {
 			ui.Text(c, name).FontSize(c.Theme().Rem(12.5 / 13)).FontWeight(600).TextColor(k.Text).
-				Label("Pane title " + name).Tooltip(tooltip).SingleLine().Ellipsis("…").Shrink(1).MinWidth(0)
+				Label("窗格标题 " + name).Tooltip(tooltip).SingleLine().Ellipsis("…").Shrink(1).MinWidth(0)
 			if subtitle != "" {
 				ui.Text(c, subtitle).FontSize(c.Theme().Rem(11.0 / 13)).TextColor(k.TextFaint).
 					SingleLine().TruncateStart().Shrink(2).MinWidth(0)
@@ -810,7 +810,7 @@ func (a *app) paneHeader(c *ui.Context, k *colors, t *tab, p *pane, width float3
 			if !compact && p.Note != nil && !p.Preview && p.symCrumb != "" {
 				crumb := ui.Row(c.Key("crumb:"+p.ID)).Gap(4).AlignItems(ui.Center).
 					Padding(1, 5).Radius(5).Cursor(ui.CursorPointer).Shrink(2).MinWidth(0).ClipX().
-					Tooltip(a.tip("Go to Symbol", cmdSymbols))
+					Tooltip(a.tip("转到符号", cmdSymbols))
 				if !overlay && crumb.Hovered() {
 					crumb.Background(k.Hover)
 				}
@@ -828,9 +828,9 @@ func (a *app) paneHeader(c *ui.Context, k *colors, t *tab, p *pane, width float3
 			}
 			if p.Note != nil && p.Note.Dirty() {
 				ui.Box(c).Size(dotSize, dotSize).Radius(dotSize/2).Background(k.Attention).Margin(0, 0, 0, 2).
-					Tooltip("Unsaved edits")
+					Tooltip("有未保存的修改")
 			} else if p.Term != nil && p.Term.attention {
-				tip := "Needs attention"
+				tip := "需要注意"
 				if p.Term.attentionNote != "" {
 					tip = p.Term.attentionNote
 				}
@@ -842,8 +842,8 @@ func (a *app) paneHeader(c *ui.Context, k *colors, t *tab, p *pane, width float3
 			if p.Note == nil || !isMarkdownPath(p.Note.Path) || p.Preview {
 				return
 			}
-			sideBtn := iconButton(c, k, "layout-grid", "Preview to the Side"+suffix, btn, isize).
-				Tooltip(a.tip("Open Markdown Preview to the Side", cmdMarkdownPreviewSide)).Disabled(overlay)
+			sideBtn := iconButton(c, k, "layout-grid", "侧边预览"+suffix, btn, isize).
+				Tooltip(a.tip("在侧边打开 Markdown 预览", cmdMarkdownPreviewSide)).Disabled(overlay)
 			if !overlay && sideBtn.Clicked() {
 				a.later(func() {
 					t.Focus = p
@@ -855,8 +855,8 @@ func (a *app) paneHeader(c *ui.Context, k *colors, t *tab, p *pane, width float3
 			previewSideAction()
 		}
 		splitRightAction := func() {
-			if iconButton(c, k, "columns-2", "Split Right"+suffix, btn, isize).
-				Tooltip(a.tip("Split Right", cmdSplitRight)).Clicked() {
+			if iconButton(c, k, "columns-2", "向右拆分"+suffix, btn, isize).
+				Tooltip(a.tip("向右拆分", cmdSplitRight)).Clicked() {
 				a.later(func() {
 					t.Focus = p
 					a.splitFocusedSide(splitRight)
@@ -864,8 +864,8 @@ func (a *app) paneHeader(c *ui.Context, k *colors, t *tab, p *pane, width float3
 			}
 		}
 		splitDownAction := func() {
-			if iconButton(c, k, "rows-2", "Split Down"+suffix, btn, isize).
-				Tooltip(a.tip("Split Down", cmdSplitDown)).Clicked() {
+			if iconButton(c, k, "rows-2", "向下拆分"+suffix, btn, isize).
+				Tooltip(a.tip("向下拆分", cmdSplitDown)).Clicked() {
 				a.later(func() {
 					t.Focus = p
 					a.splitFocusedSide(splitDown)
@@ -885,8 +885,8 @@ func (a *app) paneHeader(c *ui.Context, k *colors, t *tab, p *pane, width float3
 			}
 		}
 		closeAction := func() {
-			if iconButton(c, k, "x", "Close Pane"+suffix, btn, isize).
-				Tooltip(a.tip("Close Pane", cmdClosePane)).Clicked() {
+			if iconButton(c, k, "x", "关闭窗格"+suffix, btn, isize).
+				Tooltip(a.tip("关闭窗格", cmdClosePane)).Clicked() {
 				a.laterPane(p)
 			}
 		}
@@ -903,7 +903,7 @@ func (a *app) paneHeader(c *ui.Context, k *colors, t *tab, p *pane, width float3
 				zoomAction()
 				closeAction()
 			}
-		}).Label("Pane actions" + suffix).Padding(0).Gap(1).Shrink(0)
+		}).Label("窗格操作" + suffix).Padding(0).Gap(1).Shrink(0)
 		if compact {
 			// Leave enough of the title to distinguish adjacent files. MyGo
 			// keeps the close action and moves the rest into its overflow.
@@ -927,50 +927,50 @@ func (a *app) editorContextMenu(m *ui.Menu, p *pane) {
 		return
 	}
 	m.Separator()
-	if m.Item("Find References").Chosen() {
+	if m.Item("查找引用").Chosen() {
 		a.later(func() { a.openReferences() })
 	}
-	if m.Item("Go to Implementation").Chosen() {
+	if m.Item("转到实现").Chosen() {
 		a.later(func() { a.gotoImplementation() })
 	}
-	if m.Item("Go to Type Definition").Chosen() {
+	if m.Item("转到类型定义").Chosen() {
 		a.later(func() { a.gotoTypeDefinition() })
 	}
-	if m.Item("Quick Fix / Code Actions…").Chosen() {
+	if m.Item("快速修复 / 代码操作…").Chosen() {
 		a.later(func() { a.openCodeActions() })
 	}
-	if m.Item("Signature Help").Chosen() {
+	if m.Item("参数提示").Chosen() {
 		a.later(func() { a.triggerSignatureHelp() })
 	}
-	if m.Item("Rename Symbol…").Chosen() {
+	if m.Item("重命名符号…").Chosen() {
 		a.later(func() { a.openRenameSymbol() })
 	}
-	if m.Item("Format Document").Chosen() {
+	if m.Item("格式化文档").Chosen() {
 		a.later(func() { a.formatDocument() })
 	}
 	m.Separator()
 	m.Submenu("Selection", func(sub *ui.Menu) {
-		if sub.Item("Add Next Occurrence").Chosen() {
+		if sub.Item("添加下一个匹配").Chosen() {
 			a.later(func() { a.runEditorCommand(editor.SelectNext) })
 		}
-		if sub.Item("Select All Occurrences").Chosen() {
+		if sub.Item("选中所有匹配").Chosen() {
 			a.later(func() { a.runEditorCommand(editor.SelectAllMatches) })
 		}
 		sub.Separator()
-		if sub.Item("Add Cursor Above").Chosen() {
+		if sub.Item("在上方添加光标").Chosen() {
 			a.later(func() { a.runEditorCommand(editor.AddCursorAbove) })
 		}
-		if sub.Item("Add Cursor Below").Chosen() {
+		if sub.Item("在下方添加光标").Chosen() {
 			a.later(func() { a.runEditorCommand(editor.AddCursorBelow) })
 		}
-		if sub.Item("Split Selection into Lines").Chosen() {
+		if sub.Item("把选区拆成多行").Chosen() {
 			a.later(func() { a.runEditorCommand(editor.SplitSelectionIntoLines) })
 		}
 		sub.Separator()
-		if sub.Item("Expand Selection").Chosen() {
+		if sub.Item("扩大选区").Chosen() {
 			a.later(func() { a.runEditorCommand(editor.SelectLarger) })
 		}
-		if sub.Item("Shrink Selection").Chosen() {
+		if sub.Item("缩小选区").Chosen() {
 			a.later(func() { a.runEditorCommand(editor.SelectSmaller) })
 		}
 	})
@@ -981,35 +981,35 @@ func (a *app) editorContextMenu(m *ui.Menu, p *pane) {
 		if sub.Item("Unfold").Chosen() {
 			a.later(func() { a.editorUnfold() })
 		}
-		if sub.Item("Toggle Fold").Chosen() {
+		if sub.Item("切换折叠").Chosen() {
 			a.later(func() { a.editorToggleFold() })
 		}
 		sub.Separator()
-		if sub.Item("Fold All").Chosen() {
+		if sub.Item("全部折叠").Chosen() {
 			a.later(func() { a.editorFoldAll() })
 		}
-		if sub.Item("Unfold All").Chosen() {
+		if sub.Item("全部展开").Chosen() {
 			a.later(func() { a.editorUnfoldAll() })
 		}
-		if sub.Item("Fold Imports").Chosen() {
+		if sub.Item("折叠导入块").Chosen() {
 			a.later(func() { a.editorFoldImports() })
 		}
 	})
 	if isMarkdownPath(p.Note.Path) {
 		m.Separator()
-		if m.Item("Open Markdown Preview to the Side").Chosen() {
+		if m.Item("在侧边打开 Markdown 预览").Chosen() {
 			a.later(func() { a.openMarkdownPreviewSide() })
 		}
 	}
 	if terminalsSupported() {
 		m.Separator()
-		if m.Item("Send Reference to Terminal").Chosen() {
+		if m.Item("发送引用到终端").Chosen() {
 			a.later(func() { a.sendReferenceToTerminal() })
 		}
 	}
 	if p.state.DiffBase != nil {
 		m.Separator()
-		if m.Item("Revert Git Change").Chosen() {
+		if m.Item("还原 Git 改动").Chosen() {
 			a.later(func() { a.editorRevertHunk() })
 		}
 	}

@@ -370,10 +370,10 @@ func (a *app) replaceFilesInState(st *searchState, rels []string) {
 	}
 	a.startSearchFor(st)
 	if totalCount > 0 {
-		st.notice = fmt.Sprintf("Replaced %d in %d %s · %s to save",
-			totalCount, totalFiles, pluralWord(totalFiles, "file", "files"), a.commandKeys(cmdSave))
+		st.notice = fmt.Sprintf("在 %d 个文件里替换了 %d 处 · 按 %s 保存",
+			totalFiles, totalCount, a.commandKeys(cmdSave))
 	} else {
-		st.notice = "No replacements applied"
+		st.notice = "没有应用任何替换"
 	}
 	if st.isModal {
 		a.syncModalSearchOut()
@@ -400,7 +400,7 @@ func (a *app) replaceSingleMatchInState(st *searchState, m session.SearchMatch) 
 		return
 	}
 	if !replaced || updated == cur {
-		st.notice = "Match is no longer current"
+		st.notice = "匹配位置已经失效"
 		if st.isModal {
 			a.syncModalSearchOut()
 		}
@@ -409,7 +409,7 @@ func (a *app) replaceSingleMatchInState(st *searchState, m session.SearchMatch) 
 	}
 	editNoteTextMinimal(n, cur, updated)
 	a.startSearchFor(st)
-	st.notice = fmt.Sprintf("Replaced 1 in %s · %s to save", filepath.Base(m.Rel), a.commandKeys(cmdSave))
+	st.notice = fmt.Sprintf("在 %s 里替换了 1 处 · 按 %s 保存", filepath.Base(m.Rel), a.commandKeys(cmdSave))
 	if st.isModal {
 		a.syncModalSearchOut()
 	}
@@ -470,13 +470,6 @@ func buildSearchRows(matches []session.SearchMatch, collapsed map[string]bool) [
 		}
 	}
 	return rows
-}
-
-func pluralWord(n int, singular, plural string) string {
-	if n == 1 {
-		return singular
-	}
-	return plural
 }
 
 func (a *app) openSearchInPaneFromModal() {
@@ -687,32 +680,32 @@ func (a *app) renderSearchUI(c *ui.Context, k *colors, st *searchState, isModal 
 			BorderWidth(0, 0, 1, 0).BorderColor(k.PanelBorder).Children(func() {
 			ui.Icon(c, icons.Icon("search")).Size(16, 16).TextColor(k.TextFaint)
 			in = ui.TextInputBase(c.Key("search-query-"+keyPrefix), &st.query).Grow(1).MinWidth(0).
-				FontSize(c.Theme().Rem(14.0 / 13)).Placeholder("Search in project…").
-				Label("Search in project")
+				FontSize(c.Theme().Rem(14.0 / 13)).Placeholder("在项目中搜索…").
+				Label("在项目中搜索")
 			if focusInput {
 				in.AutoFocus()
 			}
-			if searchToggleChip(c, k, "Aa", "Match Case", st.caseSens).Clicked() {
+			if searchToggleChip(c, k, "Aa", "区分大小写", st.caseSens).Clicked() {
 				st.caseSens = !st.caseSens
 				a.startSearchFor(st)
 			}
-			if searchToggleChip(c, k, "ab", "Match Whole Word", st.wholeWord).Clicked() {
+			if searchToggleChip(c, k, "ab", "全字匹配", st.wholeWord).Clicked() {
 				st.wholeWord = !st.wholeWord
 				a.startSearchFor(st)
 			}
-			if searchToggleChip(c, k, ".*", "Use Regular Expression", st.regex).Clicked() {
+			if searchToggleChip(c, k, ".*", "使用正则表达式", st.regex).Clicked() {
 				st.regex = !st.regex
 				a.startSearchFor(st)
 			}
-			if searchToggleChip(c, k, "Files", "Filter files by glob", st.filterOpen || st.include != "" || st.exclude != "").Clicked() {
+			if searchToggleChip(c, k, "Files", "按 glob 筛选文件", st.filterOpen || st.include != "" || st.exclude != "").Clicked() {
 				st.filterOpen = !st.filterOpen
 			}
-			if searchToggleChip(c, k, "Replace", "Toggle Replace", st.replaceOpen).Clicked() {
+			if searchToggleChip(c, k, "Replace", "切换替换", st.replaceOpen).Clicked() {
 				st.replaceOpen = !st.replaceOpen
 			}
 			if isModal {
-				if iconButton(c, k, "columns-2", "Open in Pane", iconBtnSm, iconGlyphSm).
-					Tooltip("Open search in a persistent pane").Clicked() {
+				if iconButton(c, k, "columns-2", "在窗格中打开", iconBtnSm, iconGlyphSm).
+					Tooltip("在常驻窗格中打开搜索").Clicked() {
 					a.later(func() { a.openSearchInPaneFromModal() })
 				}
 				if iconButton(c, k, "x", "Close", iconBtnSm, iconGlyphSm).Clicked() {
@@ -727,12 +720,12 @@ func (a *app) renderSearchUI(c *ui.Context, k *colors, st *searchState, isModal 
 			ui.Row(c).Height(36).Padding(0, 14).Gap(8).AlignItems(ui.Center).
 				BorderWidth(0, 0, 1, 0).BorderColor(k.PanelBorder).Children(func() {
 				ui.TextInputBase(c.Key("search-inc-"+keyPrefix), &st.include).Grow(1).MinWidth(0).
-					FontSize(c.Theme().Rem(12.0 / 13)).Placeholder("Include (e.g. *.go, internal/**)").
-					Label("Files to include")
+					FontSize(c.Theme().Rem(12.0 / 13)).Placeholder("包含（例如 *.go、internal/**）").
+					Label("要包含的文件")
 				ui.Box(c).Width(1).Height(16).Background(k.PanelBorder)
 				ui.TextInputBase(c.Key("search-exc-"+keyPrefix), &st.exclude).Grow(1).MinWidth(0).
-					FontSize(c.Theme().Rem(12.0 / 13)).Placeholder("Exclude (e.g. *_test.go)").
-					Label("Files to exclude")
+					FontSize(c.Theme().Rem(12.0 / 13)).Placeholder("排除（例如 *_test.go）").
+					Label("要排除的文件")
 			})
 		}
 		if st.replaceOpen {
@@ -740,10 +733,10 @@ func (a *app) renderSearchUI(c *ui.Context, k *colors, st *searchState, isModal 
 			ui.Row(c).Height(38).Padding(0, 14).Gap(8).AlignItems(ui.Center).
 				BorderWidth(0, 0, 1, 0).BorderColor(k.PanelBorder).Children(func() {
 				ui.TextInputBase(c.Key("search-replace-"+keyPrefix), &st.replace).Grow(1).MinWidth(0).
-					FontSize(c.Theme().Rem(13.0 / 13)).Placeholder("Replace with…").
-					Label("Replace with")
+					FontSize(c.Theme().Rem(13.0 / 13)).Placeholder("替换为…").
+					Label("替换为")
 				btn := ui.ButtonBase(c.Key("replace-all-"+keyPrefix)).Height(24).Padding(0, 10).Radius(radius - 2).
-					Cursor(ui.CursorPointer).Label("Replace All").
+					Cursor(ui.CursorPointer).Label("全部替换").
 					Disabled(st.busy || len(st.result.Matches) == 0).Transition(motion.Colors)
 				if btn.Hovered() {
 					btn.Background(k.Pressed)
@@ -751,7 +744,7 @@ func (a *app) renderSearchUI(c *ui.Context, k *colors, st *searchState, isModal 
 					btn.Background(k.Hover)
 				}
 				btn.Children(func() {
-					ui.Text(c, "Replace All").FontSize(c.Theme().Rem(11.5 / 13)).FontWeight(550).TextColor(k.Text)
+					ui.Text(c, "全部替换").FontSize(c.Theme().Rem(11.5 / 13)).FontWeight(550).TextColor(k.Text)
 				})
 				if btn.Clicked() {
 					a.later(func() { a.replaceAllInState(st) })
@@ -794,7 +787,7 @@ func (a *app) renderSearchUI(c *ui.Context, k *colors, st *searchState, isModal 
 				switch {
 				case st.busy:
 					ui.Spinner(c).Size(12, 12).Label("Searching")
-					ui.Text(c, "Searching…").FontSize(rowDetail).TextColor(k.TextFaint)
+					ui.Text(c, "正在搜索…").FontSize(rowDetail).TextColor(k.TextFaint)
 				case st.err != "":
 					ui.Text(c, st.err).FontSize(rowDetail).TextColor(k.Danger).
 						SingleLine().Ellipsis("…").Shrink(1).MinWidth(0)
@@ -850,7 +843,7 @@ func (a *app) renderSearchUI(c *ui.Context, k *colors, st *searchState, isModal 
 					if st.replaceOpen {
 						relCopy := r.rel
 						fbtn := ui.ButtonBase(c.Key("rep-file:"+keyPrefix+":"+relCopy)).Height(20).Padding(0, 7).
-							Radius(radius - 2).Cursor(ui.CursorPointer).Label("Replace File " + filepath.Base(relCopy)).
+							Radius(radius - 2).Cursor(ui.CursorPointer).Label("替换文件 " + filepath.Base(relCopy)).
 							Transition(motion.Colors)
 						if fbtn.Hovered() {
 							fbtn.Background(k.Pressed)
@@ -858,7 +851,7 @@ func (a *app) renderSearchUI(c *ui.Context, k *colors, st *searchState, isModal 
 							fbtn.Background(k.Hover)
 						}
 						fbtn.Children(func() {
-							ui.Text(c, "Replace File").FontSize(c.Theme().Rem(10.5 / 13)).TextColor(k.Text)
+							ui.Text(c, "替换文件").FontSize(c.Theme().Rem(10.5 / 13)).TextColor(k.Text)
 						})
 						if fbtn.Clicked() {
 							a.later(func() { a.replaceFileInState(st, relCopy) })
@@ -901,7 +894,7 @@ func (a *app) renderSearchUI(c *ui.Context, k *colors, st *searchState, isModal 
 					}
 					matchCopy := m
 					rbtn := ui.ButtonBase(c.Key("rep-one:"+mKey)).Height(20).Padding(0, 7).
-						Radius(radius - 2).Cursor(ui.CursorPointer).Label("Replace Match").
+						Radius(radius - 2).Cursor(ui.CursorPointer).Label("替换此匹配").
 						Transition(motion.Colors)
 					if rbtn.Hovered() {
 						rbtn.Background(k.Pressed)
@@ -930,9 +923,9 @@ func (a *app) renderSearchUI(c *ui.Context, k *colors, st *searchState, isModal 
 			list.Grow(1).MinHeight(0)
 		}
 		if len(rows) == 0 && !st.busy && st.err == "" {
-			msg := "Type to search across files"
+			msg := "输入内容即可跨文件搜索"
 			if st.query != "" {
-				msg = "No matches"
+				msg = "没有匹配项"
 			}
 			list.Children(func() { emptyLine(c, k, msg) })
 		}
@@ -984,12 +977,10 @@ func searchToggleChip(c *ui.Context, k *colors, text, label string, active bool)
 func searchSummary(r session.SearchResult) string {
 	n := len(r.Matches)
 	if n == 0 {
-		return "No matches"
+		return "没有匹配项"
 	}
-	matchWord := pluralWord(n, "match", "matches")
-	fileWord := pluralWord(r.Files, "file", "files")
 	if r.Truncated {
-		return fmt.Sprintf("First %d %s in %d %s", n, matchWord, r.Files, fileWord)
+		return fmt.Sprintf("前 %d 处匹配，共 %d 个文件", n, r.Files)
 	}
-	return fmt.Sprintf("%d %s in %d %s", n, matchWord, r.Files, fileWord)
+	return fmt.Sprintf("%d 处匹配，共 %d 个文件", n, r.Files)
 }

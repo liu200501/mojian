@@ -113,7 +113,7 @@ func TestPreviewPaneKeepsHeaderButtonsWhenUnfocused(t *testing.T) {
 	if a.tab().Focus.Asset != nil {
 		t.Fatal("the asset pane still has the focus")
 	}
-	if got := countText(tt.Texts(), "Close Pane"); got != 2 {
+	if got := countText(tt.Texts(), "关闭窗格"); got != 2 {
 		t.Fatalf("close buttons: %d, want 2 (preview and focused editor)", got)
 	}
 }
@@ -131,7 +131,7 @@ func TestMarkdownPreviewKeepsHeaderButtonsWhenUnfocused(t *testing.T) {
 	if a.tab().Focus == p {
 		t.Fatal("the preview pane still has the focus")
 	}
-	if got := countText(tt.Texts(), "Close Pane"); got != 2 {
+	if got := countText(tt.Texts(), "关闭窗格"); got != 2 {
 		t.Fatalf("close buttons: %d, want 2 (preview and focused editor)", got)
 	}
 	if got := countText(tt.Texts(), "Zoom"); got != 2 {
@@ -211,10 +211,10 @@ func TestEveryPaneKeepsHeaderButtonsWhenUnfocused(t *testing.T) {
 	if a.tab().Focus == first {
 		t.Fatal("the first pane still has the focus")
 	}
-	if got := countText(tt.Texts(), "Close Pane"); got != 2 {
+	if got := countText(tt.Texts(), "关闭窗格"); got != 2 {
 		t.Fatalf("close buttons: %d, want 2", got)
 	}
-	if got := countText(tt.Texts(), "Split Right"); got != 2 {
+	if got := countText(tt.Texts(), "向右拆分"); got != 2 {
 		t.Fatalf("split buttons: %d, want 2", got)
 	}
 }
@@ -411,7 +411,7 @@ func TestPaneDropOnEdgeMovesPane(t *testing.T) {
 		t.Fatalf("panes: %d", len(panes))
 	}
 	first, second := panes[0], panes[1]
-	handle, ok := tt.Find("Move Pane " + paneName(first))
+	handle, ok := tt.Find("移动窗格 " + paneName(first))
 	if !ok {
 		t.Fatal("no source drag handle")
 	}
@@ -440,7 +440,7 @@ func TestPaneHeaderStartsADrag(t *testing.T) {
 	a.splitWith(a.store.ByRelPath("Reading notes.md"))
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	handle, ok := tt.Find("Move Pane " + paneName(first))
+	handle, ok := tt.Find("移动窗格 " + paneName(first))
 	if !ok {
 		t.Fatal("no move handle for the pane")
 	}

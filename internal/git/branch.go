@@ -32,7 +32,7 @@ func ReadBranches(r Runner, project string) BranchData {
 	var d BranchData
 	root, _, ok := repoRoot(r, project)
 	if !ok {
-		d.Err = "This folder is not a Git repository."
+		d.Err = "这个文件夹不是 Git 仓库。"
 		return d
 	}
 	d.Root = root
@@ -89,7 +89,7 @@ func CreateBranch(r Runner, root, name string) error {
 		r = LocalRunner{}
 	}
 	if _, err := r.Run(root, "check-ref-format", "--branch", name); err != nil {
-		return fmt.Errorf("%q is not a valid branch name", name)
+		return fmt.Errorf("%q 不是有效的分支名", name)
 	}
 	if _, err := r.Run(root, "switch", "-c", name); err != nil {
 		return retryCheckout(r, err, root, "checkout", "-b", name)
@@ -102,7 +102,7 @@ func CreateBranch(r Runner, root, name string) error {
 func branchName(name string) (string, error) {
 	name = strings.TrimSpace(name)
 	if name == "" || strings.HasPrefix(name, "-") {
-		return "", errors.New("a branch needs a name")
+		return "", errors.New("分支需要名字")
 	}
 	return name, nil
 }
@@ -110,7 +110,7 @@ func branchName(name string) (string, error) {
 // retryCheckout falls back to checkout for Git older than 2.23, which has no
 // switch subcommand, and passes any other failure through.
 func retryCheckout(r Runner, err error, root string, args ...string) error {
-	if !strings.Contains(err.Error(), "not a git command") {
+	if !strings.Contains(err.Error(), "不是 git 命令") {
 		return err
 	}
 	_, err = r.Run(root, args...)

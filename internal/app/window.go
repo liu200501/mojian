@@ -44,14 +44,14 @@ func (a *app) installTray() {
 		return
 	}
 	menu := mygo.NewMenu([]*mygo.MenuItem{
-		{Label: "Show Mojian", Click: func(*mygo.MenuItem, *mygo.Window) {
+		{Label: "显示 Mojian", Click: func(*mygo.MenuItem, *mygo.Window) {
 			a.showMainWindow()
 		}},
-		{Label: "Settings…", Click: func(*mygo.MenuItem, *mygo.Window) {
+		{Label: "设置…", Click: func(*mygo.MenuItem, *mygo.Window) {
 			a.openSettingsWindow()
 		}},
 		mygo.Separator(),
-		{Label: "Quit Mojian", Click: func(*mygo.MenuItem, *mygo.Window) {
+		{Label: "退出 Mojian", Click: func(*mygo.MenuItem, *mygo.Window) {
 			mygo.App.Quit()
 		}},
 	})

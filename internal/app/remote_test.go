@@ -21,7 +21,7 @@ func TestRemoteBusyCoversTheWindow(t *testing.T) {
 	a.remoteBusyMsg = "Connecting to Buildbox…"
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if !tt.HasText("Connecting to a server") {
+	if !tt.HasText("正在连接服务器") {
 		t.Fatalf("loading text: %q", tt.Texts())
 	}
 	if !tt.HasText("Connecting to Buildbox…") {
@@ -630,7 +630,7 @@ func TestSSHConfigImportInSettings(t *testing.T) {
 
 	tt := ui.NewTester(a.settingsWindowView, 900, 640)
 	tt.Frame()
-	if !tt.HasText("Hosts from ~/.ssh/config") || !tt.HasText("beta") {
+	if !tt.HasText("来自 ~/.ssh/config 的主机") || !tt.HasText("beta") {
 		t.Fatalf("expected import panel in Settings > Hosts, texts=%q", tt.Texts())
 	}
 

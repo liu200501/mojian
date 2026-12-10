@@ -39,17 +39,17 @@ func relativeAge(d time.Duration) string {
 	}
 	switch {
 	case d < time.Minute:
-		return "just now"
+		return "刚刚"
 	case d < time.Hour:
-		return fmt.Sprintf("%dm ago", int(d.Minutes()))
+		return fmt.Sprintf("%d 分钟前", int(d.Minutes()))
 	case d < 24*time.Hour:
-		return fmt.Sprintf("%dh ago", int(d.Hours()))
+		return fmt.Sprintf("%d 小时前", int(d.Hours()))
 	case d < 30*24*time.Hour:
-		return fmt.Sprintf("%dd ago", int(d.Hours()/24))
+		return fmt.Sprintf("%d 天前", int(d.Hours()/24))
 	case d < 365*24*time.Hour:
-		return fmt.Sprintf("%dmo ago", int(d.Hours()/(24*30)))
+		return fmt.Sprintf("%d 个月前", int(d.Hours()/(24*30)))
 	default:
-		return fmt.Sprintf("%dy ago", int(d.Hours()/(24*365)))
+		return fmt.Sprintf("%d 年前", int(d.Hours()/(24*365)))
 	}
 }
 

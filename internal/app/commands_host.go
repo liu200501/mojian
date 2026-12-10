@@ -36,7 +36,7 @@ func (a *app) initCommands() {
 				return
 			}
 			if dirty > 0 {
-				a.notifySuccess("Saved " + label)
+				a.notifySuccess("已保存 " + label)
 			}
 		})
 	})
@@ -172,7 +172,7 @@ func (a *app) setShortcutValue(id, accel string) string {
 			}
 			if sameAccel(a.commandAccel(other), accel) {
 				sc[other.ID] = ""
-				notice = shortcutDisplay(accel) + " was used by " + strings.TrimSuffix(other.Title, "…") + "; it is now unbound."
+				notice = shortcutDisplay(accel) + " 原来是“" + strings.TrimSuffix(other.Title, "…") + "”的，现在已解除绑定。"
 			}
 		}
 	}

@@ -75,7 +75,7 @@ func (a *app) symbolsModal(c *ui.Context, k *colors) {
 	reveal := false
 	chosen := -1
 	a.commandDialog(c, k, &a.symbolsOpen, func() {
-		in := sheetHeader(c, k, &a.symbolsQuery, "Go to symbol…", "Go to symbol", &a.symbolsOpen)
+		in := sheetHeader(c, k, &a.symbolsQuery, "转到符号…", "转到符号", &a.symbolsOpen)
 		if listNav(in, &a.symbolsSel, len(filtered), &reveal) && len(filtered) > 0 {
 			chosen = a.symbolsSel
 		}
@@ -114,7 +114,7 @@ func (a *app) symbolsModal(c *ui.Context, k *colors) {
 			})
 		}).MaxHeight(sheetListHeight(c)).Padding(6)
 		if len(filtered) == 0 {
-			list.Children(func() { emptyLine(c, k, "No symbols found") })
+			list.Children(func() { emptyLine(c, k, "没有找到符号") })
 		}
 		if reveal {
 			a.symbolsList.ScrollIntoView(a.symbolsSel)

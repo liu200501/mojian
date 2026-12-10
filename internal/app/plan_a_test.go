@@ -38,7 +38,7 @@ func TestSaveConflictModalReloadAndOverwrite(t *testing.T) {
 	}
 	tt := ui.NewTester(a.view, 1100, 720)
 	tt.Frame()
-	if !tt.HasText("Reload from Disk") || !tt.HasText("Overwrite Disk") {
+	if !tt.HasText("从磁盘重新载入") || !tt.HasText("覆盖磁盘文件") {
 		t.Fatalf("conflict modal buttons missing: %v", tt.Texts())
 	}
 	a.resolveConflictReload()

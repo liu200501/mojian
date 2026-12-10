@@ -118,11 +118,11 @@ func fileManagerNameFor(goos string) string {
 func ThisComputerName() string {
 	switch runtime.GOOS {
 	case "darwin":
-		return "This Mac"
+		return "这台 Mac"
 	case "windows":
-		return "This PC"
+		return "这台电脑"
 	}
-	return "This Computer"
+	return "这台电脑"
 }
 
 // RevealLabel is the menu item that shows an item in the file manager.
@@ -131,5 +131,5 @@ func RevealLabel() string {
 }
 
 func revealLabelFor(goos string) string {
-	return "Reveal in " + fileManagerNameFor(goos)
+	return "在以下位置显示：" + fileManagerNameFor(goos)
 }

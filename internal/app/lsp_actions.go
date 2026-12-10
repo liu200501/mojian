@@ -56,7 +56,7 @@ func (a *app) openReferences() {
 	n := p.Note
 	cl := a.lspClientForNote(ws, n)
 	if cl == nil {
-		a.fail(fmt.Errorf("no language server active for %s", n.Title))
+		a.fail(fmt.Errorf("没有为 %s 启用语言服务", n.Title))
 		return
 	}
 	a.closeModals()
@@ -142,7 +142,7 @@ func (a *app) refsModal(c *ui.Context, k *colors) {
 		if title == "" {
 			title = "References"
 		}
-		in := sheetHeader(c, k, &a.refsQuery, "Filter "+strings.ToLower(title)+"…", title, &a.refsOpen)
+		in := sheetHeader(c, k, &a.refsQuery, "筛选 "+strings.ToLower(title)+"…", title, &a.refsOpen)
 		if listNav(in, &a.refsSel, len(filtered), &reveal) && len(filtered) > 0 {
 			chosen = a.refsSel
 		}
@@ -177,9 +177,9 @@ func (a *app) refsModal(c *ui.Context, k *colors) {
 			})
 		}).MaxHeight(sheetListHeight(c)).Padding(6)
 		if len(filtered) == 0 {
-			msg := "No references found"
+			msg := "没有找到引用"
 			if a.refsBusy {
-				msg = "Finding references…"
+				msg = "正在查找引用…"
 			} else if a.refsErr != "" {
 				msg = a.refsErr
 			}
@@ -209,7 +209,7 @@ func (a *app) gotoImplementation() {
 }
 
 func (a *app) gotoTypeDefinition() {
-	a.openLocationQuery("Type Definitions", func(ctx context.Context, cl *lsp.Client, uri string, pos lsp.Position) ([]lsp.Location, error) {
+	a.openLocationQuery("类型定义", func(ctx context.Context, cl *lsp.Client, uri string, pos lsp.Position) ([]lsp.Location, error) {
 		return cl.TypeDefinition(ctx, uri, pos)
 	})
 }
@@ -223,7 +223,7 @@ func (a *app) openLocationQuery(title string, query func(context.Context, *lsp.C
 	n := p.Note
 	cl := a.lspClientForNote(ws, n)
 	if cl == nil {
-		a.fail(fmt.Errorf("no language server active for %s", n.Title))
+		a.fail(fmt.Errorf("没有为 %s 启用语言服务", n.Title))
 		return
 	}
 	post := a.uiPoster()
@@ -267,7 +267,7 @@ func (a *app) openLocationQuery(title string, query func(context.Context, *lsp.C
 				})
 			}
 			if len(items) == 0 {
-				a.fail(fmt.Errorf("no %s found", strings.ToLower(title)))
+				a.fail(fmt.Errorf("没有找到 %s", strings.ToLower(title)))
 				return
 			}
 			if len(items) == 1 {
@@ -425,7 +425,7 @@ func (a *app) workspaceSymbolsModal(c *ui.Context, k *colors) {
 	reveal := false
 	chosen := -1
 	a.commandDialog(c, k, &a.wsSymbolsOpen, func() {
-		in := sheetHeader(c, k, &a.wsSymbolsQuery, "Search workspace symbols…", "Workspace symbols", &a.wsSymbolsOpen)
+		in := sheetHeader(c, k, &a.wsSymbolsQuery, "搜索工作区符号…", "工作区符号", &a.wsSymbolsOpen)
 		if listNav(in, &a.wsSymbolsSel, len(items), &reveal) && len(items) > 0 {
 			chosen = a.wsSymbolsSel
 		}
@@ -461,9 +461,9 @@ func (a *app) workspaceSymbolsModal(c *ui.Context, k *colors) {
 			})
 		}).MaxHeight(sheetListHeight(c)).Padding(6)
 		if len(items) == 0 {
-			msg := "No workspace symbols found"
+			msg := "没有找到工作区符号"
 			if a.wsSymbolsBusy {
-				msg = "Searching symbols…"
+				msg = "正在搜索符号…"
 			}
 			list.Children(func() { emptyLine(c, k, msg) })
 		}
@@ -551,7 +551,7 @@ func (a *app) problemsModal(c *ui.Context, k *colors) {
 	reveal := false
 	chosen := -1
 	a.commandDialog(c, k, &a.problemsOpen, func() {
-		in := sheetHeader(c, k, &a.problemsQuery, "Filter problems…", "Problems", &a.problemsOpen)
+		in := sheetHeader(c, k, &a.problemsQuery, "筛选问题…", "Problems", &a.problemsOpen)
 		if listNav(in, &a.problemsSel, len(filtered), &reveal) && len(filtered) > 0 {
 			chosen = a.problemsSel
 		}
@@ -597,7 +597,7 @@ func (a *app) problemsModal(c *ui.Context, k *colors) {
 			})
 		}).MaxHeight(sheetListHeight(c)).Padding(6)
 		if len(filtered) == 0 {
-			list.Children(func() { emptyLine(c, k, "No problems in workspace") })
+			list.Children(func() { emptyLine(c, k, "工作区没有发现问题") })
 		}
 		if reveal {
 			a.problemsList.ScrollIntoView(a.problemsSel)
@@ -674,7 +674,7 @@ func (a *app) openRenameSymbol() {
 		return
 	}
 	if a.lspClientForNote(a.workspace, p.Note) == nil {
-		a.fail(fmt.Errorf("no language server active for %s", p.Note.Title))
+		a.fail(fmt.Errorf("没有为 %s 启用语言服务", p.Note.Title))
 		return
 	}
 	a.closeModals()
@@ -692,15 +692,15 @@ func (a *app) renameSymbolModal(c *ui.Context, k *colors) {
 	was := a.symRenameOpen
 	submit := false
 	a.commandDialog(c, k, &a.symRenameOpen, func() {
-		in := sheetHeader(c, k, &a.symRenameText, "New symbol name…", "Rename symbol", &a.symRenameOpen)
+		in := sheetHeader(c, k, &a.symRenameText, "新符号名称…", "重命名符号", &a.symRenameOpen)
 		if in.Submitted() {
 			submit = true
 		}
 		ui.Row(c).Padding(8, 12).Gap(8).AlignItems(ui.Center).Children(func() {
-			msg := "Press Enter to rename across project (edits stay in memory until saved)"
+			msg := "按 Enter 在整个项目中重命名（保存前修改只留在内存里）"
 			col := k.TextFaint
 			if a.symRenameBusy {
-				msg = "Renaming…"
+				msg = "正在重命名…"
 			} else if a.symRenameErr != "" {
 				msg = a.symRenameErr
 				col = k.Danger
@@ -744,7 +744,7 @@ func (a *app) applyLSPRename(newName string) {
 	n := p.Note
 	cl := a.lspClientForNote(ws, n)
 	if cl == nil {
-		a.symRenameErr = "Language server unavailable"
+		a.symRenameErr = "语言服务不可用"
 		a.invalidate()
 		return
 	}
@@ -829,7 +829,7 @@ func (a *app) openCodeActions() {
 	cl := a.lspClientForNote(ws, n)
 	if cl == nil {
 		a.codeActionsBusy = false
-		a.codeActionsErr = "No language server active for " + n.Title
+		a.codeActionsErr = "没有为以下文件启用语言服务：" + n.Title
 		a.invalidate()
 		return
 	}
@@ -924,15 +924,15 @@ func (a *app) codeActionsModal(c *ui.Context, k *colors) {
 	reveal := false
 	chosen := -1
 	a.commandDialog(c, k, &a.codeActionsOpen, func() {
-		in := sheetHeader(c, k, &a.codeActionsQuery, "Filter code actions…",
-			"Code actions", &a.codeActionsOpen)
+		in := sheetHeader(c, k, &a.codeActionsQuery, "筛选代码操作…",
+			"代码操作", &a.codeActionsOpen)
 		if listNav(in, &a.codeActionsSel, len(items), &reveal) {
 			chosen = a.codeActionsSel
 		}
 		if a.codeActionsBusy {
 			ui.Row(c).Padding(12, rowPadX).Gap(8).AlignItems(ui.Center).Children(func() {
-				ui.Spinner(c).Size(12, 12).Label("Loading code actions")
-				ui.Text(c, "Fetching code actions…").FontSize(rowDetail).TextColor(k.TextFaint)
+				ui.Spinner(c).Size(12, 12).Label("正在载入代码操作")
+				ui.Text(c, "正在获取代码操作…").FontSize(rowDetail).TextColor(k.TextFaint)
 			})
 			return
 		}
@@ -966,7 +966,7 @@ func (a *app) codeActionsModal(c *ui.Context, k *colors) {
 			})
 		}).MaxHeight(sheetListHeight(c)).Padding(6)
 		if len(items) == 0 {
-			list.Children(func() { emptyLine(c, k, "No code actions available here") })
+			list.Children(func() { emptyLine(c, k, "这里没有可用的代码操作") })
 		}
 		if reveal {
 			a.codeActionsList.ScrollIntoView(a.codeActionsSel)
@@ -1088,7 +1088,7 @@ func (a *app) formatDocument() {
 	n := p.Note
 	cl := a.lspClientForNote(ws, n)
 	if cl == nil {
-		a.fail(fmt.Errorf("no language server active for %s", n.Title))
+		a.fail(fmt.Errorf("没有为 %s 启用语言服务", n.Title))
 		return
 	}
 	post := a.uiPoster()
@@ -1113,11 +1113,11 @@ func (a *app) formatDocument() {
 				return
 			}
 			if len(edits) == 0 {
-				a.notify("Already formatted")
+				a.notify("已经是格式化的样子")
 				return
 			}
 			applyLSPTextEditsToNote(n, edits)
-			a.notifySuccess("Formatted " + n.Title)
+			a.notifySuccess("已格式化 " + n.Title)
 			a.invalidate()
 		})
 	}()
@@ -1130,7 +1130,7 @@ func (a *app) restartLSP() {
 		return
 	}
 	a.closeWorkspaceLSP(a.workspace)
-	a.notify("Restarting language servers…")
+	a.notify("正在重启语言服务…")
 	a.invalidate()
 }
 

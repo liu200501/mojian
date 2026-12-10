@@ -44,7 +44,7 @@ func (a *app) gpuCapabilityDetail() string {
 	case caps.HasGPU && caps.GPUName != "":
 		return caps.GPUName
 	case !caps.HasGPU && caps.Detail != "":
-		return "Unavailable locally: " + caps.Detail
+		return "本机不可用：" + caps.Detail
 	default:
 		return caps.Detail
 	}

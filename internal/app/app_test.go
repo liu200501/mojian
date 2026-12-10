@@ -79,7 +79,7 @@ func TestSplitOpensEmptyPaneThenFile(t *testing.T) {
 	if panes[1].Note != nil || panes[1].Asset != nil || panes[1].Term != nil {
 		t.Fatal("the split should start with an empty pane")
 	}
-	if !tt.HasText("Open a file in this pane") {
+	if !tt.HasText("在此窗格打开文件") {
 		t.Fatalf("empty pane texts: %q", tt.Texts())
 	}
 
@@ -239,7 +239,7 @@ func TestFolderThroughUI(t *testing.T) {
 	a := newProjectApp(t)
 	a.treeSel = ""
 	tt := ui.NewTester(a.view, 1100, 700)
-	if err := tt.Click("New Folder"); err != nil {
+	if err := tt.Click("新建文件夹"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -267,7 +267,7 @@ func TestNewFileThroughUI(t *testing.T) {
 	a := newProjectApp(t)
 	a.treeSel = "scripts"
 	tt := ui.NewTester(a.view, 1100, 700)
-	if err := tt.Click("New File"); err != nil {
+	if err := tt.Click("新建文件"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -299,7 +299,7 @@ func TestNewFileDraftBlurCommitsAfterClick(t *testing.T) {
 	a := newProjectApp(t)
 	a.treeSel = "scripts"
 	tt := ui.NewTester(a.view, 1100, 700)
-	if err := tt.Click("New File"); err != nil {
+	if err := tt.Click("新建文件"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -543,7 +543,7 @@ func TestBinaryFilesAppearOpenAndRestore(t *testing.T) {
 	}
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if !tt.HasText("archive.zip") || !tt.HasText("Binary") || !tt.HasText("This file cannot be edited as text.") {
+	if !tt.HasText("archive.zip") || !tt.HasText("Binary") || !tt.HasText("这个文件不能按文本编辑。") {
 		t.Fatalf("binary pane texts: %q", tt.Texts())
 	}
 	a.layoutPath = filepath.Join(t.TempDir(), "layout.json")
@@ -568,7 +568,7 @@ func TestSettingsAppearanceAndEditor(t *testing.T) {
 		t.Fatal(err)
 	}
 	settings.Frame()
-	if err := settings.Click("Dark"); err != nil {
+	if err := settings.Click("深色"); err != nil {
 		t.Fatal(err)
 	}
 	settings.Frame()
@@ -636,13 +636,13 @@ func TestFileTreeButtonSitsAtTheFarLeft(t *testing.T) {
 	a := newProjectApp(t)
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	tree, ok := tt.Find("File Tree")
+	tree, ok := tt.Find("文件树")
 	if !ok {
 		t.Fatal("no File Tree button")
 	}
 	chip, ok := tt.Find("Switch server: Local")
 	if !ok {
-		chip, ok = tt.Find("Switch project: " + a.projectName())
+		chip, ok = tt.Find("切换项目：" + a.projectName())
 	}
 	if !ok {
 		t.Fatal("no header chip")
@@ -680,7 +680,7 @@ func TestTabCloseButtonIsAlwaysVisible(t *testing.T) {
 	if len(a.tabs) != 1 {
 		t.Fatalf("tabs: %d", len(a.tabs))
 	}
-	if !tt.HasText("Close Tab") {
+	if !tt.HasText("关闭标签页") {
 		t.Fatalf("the only tab shows no close button: %q", tt.Texts())
 	}
 	name, detail := a.tab().label()
@@ -690,10 +690,10 @@ func TestTabCloseButtonIsAlwaysVisible(t *testing.T) {
 	}
 	tt.Move(r.X+r.W/2, r.Y+r.H/2)
 	tt.Frame()
-	if !tt.HasText("Close Tab") {
+	if !tt.HasText("关闭标签页") {
 		t.Fatalf("the close button disappeared on hover: %q", tt.Texts())
 	}
-	if err := tt.Click("Close Tab"); err != nil {
+	if err := tt.Click("关闭标签页"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()

@@ -316,7 +316,7 @@ func byteOffsetLine(text string, off int) int {
 // split terminal beside the editor if none is open yet.
 func (a *app) sendReferenceToTerminal() {
 	if !terminalsSupported() {
-		a.fail(errors.New("terminals are unavailable in this build"))
+		a.fail(errors.New("此版本不支持终端"))
 		return
 	}
 	ref, ok := a.formatEditorReference()
@@ -337,7 +337,7 @@ func (a *app) sendReferenceToTerminal() {
 			} else {
 				tp.Term.pendingPaste += ref
 			}
-			a.notify("Sent " + strings.TrimSpace(ref) + " to terminal")
+			a.notify("已发送 " + strings.TrimSpace(ref) + " 到终端")
 			a.changed()
 			a.invalidate()
 			return
@@ -345,7 +345,7 @@ func (a *app) sendReferenceToTerminal() {
 	}
 	// No terminal in this tab: split one to the right and queue the paste.
 	a.newTerminalWithPaste(ref)
-	a.notify("Sent " + strings.TrimSpace(ref) + " to terminal")
+	a.notify("已发送 " + strings.TrimSpace(ref) + " 到终端")
 }
 
 func (a *app) newTerminalWithPaste(paste string) {
@@ -406,7 +406,7 @@ func (a *app) terminalSearchBar(c *ui.Context, k *colors, p *pane) {
 	bar.Children(func() {
 		ui.Icon(c, icons.Icon("search")).Size(13, 13).TextColor(k.TextMuted).Shrink(0)
 		in := ui.TextInputBase(c.Key("term-find-in:"+p.ID), &tt.findQuery).
-			Placeholder("Find in terminal…").Label("Find in terminal").
+			Placeholder("在终端中查找…").Label("在终端中查找").
 			Width(180).Height(24).Padding(0, 4).
 			FontSize(rowDetail)
 		if tt.findFocus {
@@ -441,13 +441,13 @@ func (a *app) terminalSearchBar(c *ui.Context, k *colors, p *pane) {
 			ui.Text(c, count).Font(noteFont.Family).FontSize(c.Theme().Rem(11.0/13)).
 				TextColor(k.TextFaint).Padding(0, 4).Shrink(0)
 		}
-		if iconButton(c.Key("term-find-prev:"+p.ID), k, "chevron-left", "Previous match", iconBtnSm, iconGlyphSm).Clicked() {
+		if iconButton(c.Key("term-find-prev:"+p.ID), k, "chevron-left", "上一个匹配", iconBtnSm, iconGlyphSm).Clicked() {
 			tt.Term.SearchPrevious()
 		}
-		if iconButton(c.Key("term-find-next:"+p.ID), k, "chevron-right", "Next match", iconBtnSm, iconGlyphSm).Clicked() {
+		if iconButton(c.Key("term-find-next:"+p.ID), k, "chevron-right", "下一个匹配", iconBtnSm, iconGlyphSm).Clicked() {
 			tt.Term.SearchNext()
 		}
-		if iconButton(c.Key("term-find-close:"+p.ID), k, "x", "Close find", iconBtnSm, iconGlyphSm).Clicked() {
+		if iconButton(c.Key("term-find-close:"+p.ID), k, "x", "关闭查找", iconBtnSm, iconGlyphSm).Clicked() {
 			a.later(func() { a.closeTerminalSearch(tt, p) })
 		}
 	})

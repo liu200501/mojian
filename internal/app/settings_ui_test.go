@@ -322,7 +322,7 @@ func TestSettingsShortcutPersistenceAndConflict(t *testing.T) {
 	if got := a.commandAccel(cmdPalette); got != "" {
 		t.Fatalf("palette kept the taken keys: %q", got)
 	}
-	if !strings.Contains(a.settings.Notice, "Command Palette") {
+	if !strings.Contains(a.settings.Notice, "命令面板") {
 		t.Fatalf("conflict notice: %q", a.settings.Notice)
 	}
 	a.shortcutKeys = nil
@@ -363,7 +363,7 @@ func TestSettingsHostRemoveButtons(t *testing.T) {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if !tt.HasText("Remove this server?") {
+	if !tt.HasText("移除这个服务器？") {
 		t.Fatalf("confirmation missing: %q", tt.Texts())
 	}
 	if err := tt.Click("Remove"); err != nil {
@@ -405,14 +405,14 @@ func TestSettingsHostActionsDisabledDuringAnySetup(t *testing.T) {
 			continue
 		}
 		switch access.Name {
-		case "Set Up Server", "Start Server", "Stop Server", "Stop":
+		case "配置服务器", "启动服务器", "停止服务器", "Stop":
 			found[access.Name] = true
 			if !access.Disabled {
 				t.Errorf("%q stayed enabled during the Fedora operation", access.Name)
 			}
 		}
 	}
-	for _, name := range []string{"Set Up Server", "Start Server", "Stop Server", "Stop"} {
+	for _, name := range []string{"配置服务器", "启动服务器", "停止服务器", "Stop"} {
 		if !found[name] {
 			t.Errorf("test did not render %q: %q", name, tt.Texts())
 		}
@@ -441,7 +441,7 @@ func TestSettingsDuplicateHostNamesHaveUniqueControls(t *testing.T) {
 	tt := ui.NewTester(a.settingsWindowView, 900, 1000)
 	tt.Frame()
 	for _, address := range []string{"me@devbox", longAddress} {
-		for _, action := range []string{"Server", "Edit server", "Remove server"} {
+		for _, action := range []string{"Server", "编辑服务器", "移除服务器"} {
 			name := action + " Dev (" + address + ")"
 			if _, ok := tt.AccessByRole(ui.RoleButton, name); !ok {
 				t.Errorf("missing unique host control %q", name)
@@ -553,10 +553,10 @@ func TestSettingsInstallSearchAlwaysHasVisibleRow(t *testing.T) {
 	if a.settings.Cat != settingsAbout || !a.settings.Hits["Install"] {
 		t.Fatalf("Install search did not select its About row: cat=%d hits=%v", a.settings.Cat, a.settings.Hits)
 	}
-	if !tt.HasText("Install") || !tt.HasText("Check for updates before installing.") {
+	if !tt.HasText("Install") || !tt.HasText("安装前请先检查更新。") {
 		t.Fatalf("Install search has no visible needs-check row: %q", tt.Texts())
 	}
-	install, ok := tt.AccessByRole(ui.RoleButton, "Install Update")
+	install, ok := tt.AccessByRole(ui.RoleButton, "安装更新")
 	if !ok || !install.Disabled {
 		t.Fatalf("Install Update without a pending release: %+v, found %v", install, ok)
 	}
@@ -601,10 +601,10 @@ func TestHostSetUpButtonInstallsAndShowsStatus(t *testing.T) {
 	a.settings.Cat = settingsHosts
 	tt := ui.NewTester(a.settingsWindowView, 900, 1400)
 	tt.Frame()
-	if !tt.HasText("Set Up Server") {
+	if !tt.HasText("配置服务器") {
 		t.Fatalf("the host row has no setup button (cat=%d): %q", a.settings.Cat, tt.Texts())
 	}
-	if err := tt.Click("Set Up Server"); err != nil {
+	if err := tt.Click("配置服务器"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -639,18 +639,18 @@ func TestHostStopServerButton(t *testing.T) {
 	a.settings.Cat = settingsHosts
 	tt := ui.NewTester(a.settingsWindowView, 900, 1400)
 	tt.Frame()
-	if err := tt.Click("Set Up Server"); err != nil {
+	if err := tt.Click("配置服务器"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if !tt.HasText("Stop Server") {
+	if !tt.HasText("停止服务器") {
 		t.Fatalf("a running server has no stop button: %q", tt.Texts())
 	}
-	if err := tt.Click("Stop Server"); err != nil {
+	if err := tt.Click("停止服务器"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if !tt.HasText("Stop this server? Its terminals and the processes in them end.") {
+	if !tt.HasText("停止这个服务器？它的终端和终端里的进程都会结束。") {
 		t.Fatalf("stopping has no confirmation: %q", tt.Texts())
 	}
 	if err := tt.Click("Stop"); err != nil {
@@ -666,10 +666,10 @@ func TestHostStopServerButton(t *testing.T) {
 	if !a.hostStateFor("fedora").stopped {
 		t.Fatal("the stopped server is not remembered as stopped")
 	}
-	if !tt.HasText("Start Server") {
+	if !tt.HasText("启动服务器") {
 		t.Fatalf("a stopped server has no start button: %q", tt.Texts())
 	}
-	if !tt.HasText("Server stopped") {
+	if !tt.HasText("服务器已停止") {
 		t.Fatalf("the stop status is not on the page: %q", tt.Texts())
 	}
 }
@@ -697,10 +697,10 @@ func TestRunningServerShowsStopAfterRestart(t *testing.T) {
 	if !a.hostStateFor("fedora").running {
 		t.Fatalf("the probe did not find the running server: %+v", a.hostStates)
 	}
-	if _, ok := tt.Find("Stop Server"); !ok {
+	if _, ok := tt.Find("停止服务器"); !ok {
 		t.Fatalf("a server left running has no stop button: %q", tt.Texts())
 	}
-	if _, ok := tt.Find("Set Up Server"); ok {
+	if _, ok := tt.Find("配置服务器"); ok {
 		t.Fatalf("a running server still offers setup: %q", tt.Texts())
 	}
 }
@@ -755,7 +755,7 @@ func TestSettingsAppearanceThemes(t *testing.T) {
 	a.settings.Cat = settingsAppearance
 	tt := ui.NewTester(a.settingsWindowView, 900, 720)
 	tt.Frame()
-	for _, label := range []string{"System", "Light", "Dark"} {
+	for _, label := range []string{"跟随系统", "浅色", "深色"} {
 		if !tt.HasText(label) {
 			t.Fatalf("the appearance page is missing %q: %q", label, tt.Texts())
 		}
@@ -765,14 +765,14 @@ func TestSettingsAppearanceThemes(t *testing.T) {
 			t.Fatalf("the appearance page is missing the %s theme: %q", ch.ID, tt.Texts())
 		}
 	}
-	if err := tt.Click("Dark"); err != nil {
+	if err := tt.Click("深色"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
 	if a.Appearance != 2 {
 		t.Fatalf("appearance after Dark: %d", a.Appearance)
 	}
-	if err := tt.Click("System"); err != nil {
+	if err := tt.Click("跟随系统"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()

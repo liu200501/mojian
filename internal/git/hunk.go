@@ -64,7 +64,7 @@ func runWithStdin(r Runner, dir, stdin string, args ...string) (string, error) {
 	}
 	sr, ok := r.(StdinRunner)
 	if !ok {
-		return "", errors.New("hunk actions are unavailable on this runner")
+		return "", errors.New("这个运行环境不支持改动操作")
 	}
 	return sr.RunWithStdin(dir, stdin, args...)
 }
@@ -75,7 +75,7 @@ func StageHunk(r Runner, root string, c Change, hunkIndex int) error {
 		r = LocalRunner{}
 	}
 	if root == "" {
-		return errors.New("not a Git repository")
+		return errors.New("不是 Git 仓库")
 	}
 	if c.Status == "U" {
 		return Stage(r, root, c.Path)
@@ -86,7 +86,7 @@ func StageHunk(r Runner, root string, c Change, hunkIndex int) error {
 	}
 	hunks := SplitHunks(raw)
 	if hunkIndex < 0 || hunkIndex >= len(hunks) {
-		return fmt.Errorf("hunk %d is no longer available", hunkIndex+1)
+		return fmt.Errorf("第 %d 处改动已经不存在了", hunkIndex+1)
 	}
 	_, err = runWithStdin(r, root, hunks[hunkIndex].Patch, "apply", "--cached", "--unidiff-zero", "-")
 	return err
@@ -98,7 +98,7 @@ func UnstageHunk(r Runner, root string, c Change, hunkIndex int) error {
 		r = LocalRunner{}
 	}
 	if root == "" {
-		return errors.New("not a Git repository")
+		return errors.New("不是 Git 仓库")
 	}
 	raw, err := r.Run(root, "--literal-pathspecs", "diff", "--cached", "--no-color", "--", c.Path)
 	if err != nil {
@@ -106,7 +106,7 @@ func UnstageHunk(r Runner, root string, c Change, hunkIndex int) error {
 	}
 	hunks := SplitHunks(raw)
 	if hunkIndex < 0 || hunkIndex >= len(hunks) {
-		return fmt.Errorf("staged hunk %d is no longer available", hunkIndex+1)
+		return fmt.Errorf("第 %d 处已暂存的改动已经不存在了", hunkIndex+1)
 	}
 	_, err = runWithStdin(r, root, hunks[hunkIndex].Patch, "apply", "--cached", "-R", "--unidiff-zero", "-")
 	return err
@@ -118,7 +118,7 @@ func DiscardHunk(r Runner, root string, c Change, hunkIndex int) error {
 		r = LocalRunner{}
 	}
 	if root == "" {
-		return errors.New("not a Git repository")
+		return errors.New("不是 Git 仓库")
 	}
 	raw, err := r.Run(root, "--literal-pathspecs", "diff", "--no-color", "--", c.Path)
 	if err != nil {
@@ -126,7 +126,7 @@ func DiscardHunk(r Runner, root string, c Change, hunkIndex int) error {
 	}
 	hunks := SplitHunks(raw)
 	if hunkIndex < 0 || hunkIndex >= len(hunks) {
-		return fmt.Errorf("hunk %d is no longer available", hunkIndex+1)
+		return fmt.Errorf("第 %d 处改动已经不存在了", hunkIndex+1)
 	}
 	_, err = runWithStdin(r, root, hunks[hunkIndex].Patch, "apply", "-R", "--unidiff-zero", "-")
 	return err

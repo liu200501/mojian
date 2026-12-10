@@ -11,7 +11,7 @@ func Stage(r Runner, root string, paths ...string) error {
 		r = LocalRunner{}
 	}
 	if root == "" {
-		return errors.New("not a Git repository")
+		return errors.New("不是 Git 仓库")
 	}
 	args := []string{"--literal-pathspecs", "add", "--"}
 	if len(paths) == 0 {
@@ -29,7 +29,7 @@ func Unstage(r Runner, root string, paths ...string) error {
 		r = LocalRunner{}
 	}
 	if root == "" {
-		return errors.New("not a Git repository")
+		return errors.New("不是 Git 仓库")
 	}
 	args := []string{"--literal-pathspecs", "reset", "-q", "HEAD", "--"}
 	if len(paths) == 0 {
@@ -56,7 +56,7 @@ func Discard(r Runner, root string, c Change) error {
 		r = LocalRunner{}
 	}
 	if root == "" {
-		return errors.New("not a Git repository")
+		return errors.New("不是 Git 仓库")
 	}
 	if c.Status == "U" {
 		_, err := r.Run(root, "--literal-pathspecs", "clean", "-fd", "--", c.Path)
@@ -84,11 +84,11 @@ func CreateCommit(r Runner, root, message string) error {
 		r = LocalRunner{}
 	}
 	if root == "" {
-		return errors.New("not a Git repository")
+		return errors.New("不是 Git 仓库")
 	}
 	msg := strings.TrimSpace(message)
 	if msg == "" {
-		return errors.New("enter a commit message")
+		return errors.New("请填写提交信息")
 	}
 	_, err := r.Run(root, "commit", "-m", msg)
 	return err
@@ -100,7 +100,7 @@ func Fetch(r Runner, root string) error {
 		r = LocalRunner{}
 	}
 	if root == "" {
-		return errors.New("not a Git repository")
+		return errors.New("不是 Git 仓库")
 	}
 	_, err := r.Run(root, "fetch", "--prune")
 	return err
@@ -112,7 +112,7 @@ func Pull(r Runner, root string) error {
 		r = LocalRunner{}
 	}
 	if root == "" {
-		return errors.New("not a Git repository")
+		return errors.New("不是 Git 仓库")
 	}
 	_, err := r.Run(root, "pull")
 	return err
@@ -124,7 +124,7 @@ func Push(r Runner, root string) error {
 		r = LocalRunner{}
 	}
 	if root == "" {
-		return errors.New("not a Git repository")
+		return errors.New("不是 Git 仓库")
 	}
 	_, err := r.Run(root, "push")
 	return err
@@ -136,7 +136,7 @@ func Stash(r Runner, root string) error {
 		r = LocalRunner{}
 	}
 	if root == "" {
-		return errors.New("not a Git repository")
+		return errors.New("不是 Git 仓库")
 	}
 	_, err := r.Run(root, "stash", "push")
 	return err
@@ -148,7 +148,7 @@ func StashPop(r Runner, root string) error {
 		r = LocalRunner{}
 	}
 	if root == "" {
-		return errors.New("not a Git repository")
+		return errors.New("不是 Git 仓库")
 	}
 	_, err := r.Run(root, "stash", "pop")
 	return err
@@ -391,10 +391,10 @@ func (p *Page) PushRemote() {
 
 // StashChanges stashes working-tree edits and reloads clean notes.
 func (p *Page) StashChanges() {
-	p.runAction(true, Stash, func() { p.ActionInfo = "Stashed changes" })
+	p.runAction(true, Stash, func() { p.ActionInfo = "已贮藏改动" })
 }
 
 // StashPopChanges pops the top stash entry and reloads clean notes.
 func (p *Page) StashPopChanges() {
-	p.runAction(true, StashPop, func() { p.ActionInfo = "Popped stash" })
+	p.runAction(true, StashPop, func() { p.ActionInfo = "已取出贮藏" })
 }
