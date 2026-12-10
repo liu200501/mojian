@@ -115,7 +115,7 @@ func (u *UI) settingsTitleBar(c *ui.Context, k *colors) {
 		ui.Box(c).Width(dragW).Height(44).DragWindow().
 			Cursor(ui.CursorGrab).Description("拖动窗口")
 		ui.Icon(c, brandMark(c)).Size(20, 20)
-		ui.Text(c, "Settings").FontSize(c.Theme().Rem(1)).FontWeight(600).TextColor(k.Text)
+		ui.Text(c, "设置").FontSize(c.Theme().Rem(1)).FontWeight(600).TextColor(k.Text)
 	})
 }
 

@@ -74,8 +74,8 @@ func (p *Page) header(c *ui.Context, k *theme.Colors) {
 		theme.TrackSurface(ui.Row(c).Height(28).Padding(2).Gap(4).Radius(theme.Radius), k.Track).
 			Border(0.5, k.TrackBorder).AlignItems(ui.Center).
 			Children(func() {
-				p.modeTab(c, k, "Changes", ModeChanges)
-				p.modeTab(c, k, "History", ModeHistory)
+				p.modeTab(c, k, "改动", ModeChanges)
+				p.modeTab(c, k, "历史", ModeHistory)
 				if p.Branch != "" {
 					p.branchChip(c, k)
 				}
@@ -103,12 +103,12 @@ func (p *Page) header(c *ui.Context, k *theme.Colors) {
 			p.SplitDiff = !p.SplitDiff
 			p.h.Invalidate()
 		}
-		if iconButton(c, k, "refresh-cw", "Refresh", 26, 16).
-			Tooltip("Refresh").Clicked() {
+		if iconButton(c, k, "refresh-cw", "刷新", 26, 16).
+			Tooltip("刷新").Clicked() {
 			p.Refresh()
 		}
 		if iconButton(c, k, "x", "关闭 "+p.Title(), 26, 16).
-			Tooltip("Close").Clicked() {
+			Tooltip("关闭").Clicked() {
 			p.h.CloseGit()
 			p.h.Invalidate()
 		}
@@ -207,7 +207,7 @@ func (p *Page) syncMenuButton(c *ui.Context, k *theme.Colors) {
 	}
 	drop = b.AnimateTo("git-sync-menu", drop, motion.PopoverIn)
 	b.Children(func() {
-		ui.Text(c, "Sync").FontSize(c.Theme().Rem(11.5 / 13)).FontWeight(500).TextColor(k.TextMuted)
+		ui.Text(c, "同步").FontSize(c.Theme().Rem(11.5 / 13)).FontWeight(500).TextColor(k.TextMuted)
 		ui.Icon(c, icons.Icon("chevron-down")).Size(12, 12).TextColor(k.TextFaint)
 	})
 	m.Popup(func(panel ui.Element) {
@@ -359,7 +359,7 @@ func (p *Page) commitBox(c *ui.Context, k *theme.Colors) {
 			ui.Text(c, note).FontSize(c.Theme().Rem(11.0 / 13)).TextColor(k.TextFaint).
 				SingleLine().Ellipsis("…").Grow(1).MinWidth(0)
 			btn := ui.ButtonBase(c).Height(26).Padding(0, 10).Radius(theme.Radius).
-				Cursor(ui.CursorPointer).Label("Commit").Disabled(!canCommit).
+				Cursor(ui.CursorPointer).Label("提交").Disabled(!canCommit).
 				Transition(motion.Colors)
 			if canCommit {
 				btn.Background(c.Theme().Accent)
@@ -374,7 +374,7 @@ func (p *Page) commitBox(c *ui.Context, k *theme.Colors) {
 				fg = c.Theme().AccentText
 			}
 			btn.Children(func() {
-				ui.Text(c, "Commit").FontSize(c.Theme().Rem(11.5 / 13)).FontWeight(600).TextColor(fg)
+				ui.Text(c, "提交").FontSize(c.Theme().Rem(11.5 / 13)).FontWeight(600).TextColor(fg)
 			})
 		})
 	})
@@ -431,7 +431,7 @@ func statusLabel(status string) string {
 	case "U":
 		return "Untracked"
 	default:
-		return "Modified"
+		return "已修改"
 	}
 }
 
@@ -657,7 +657,7 @@ func compactActionMenu(c *ui.Context, k *theme.Colors, label string, open *bool,
 		b.Background(k.Hover)
 	}
 	b.Children(func() {
-		ui.Text(c, "Actions").FontSize(c.Theme().Rem(11.0 / 13)).FontWeight(500).TextColor(k.TextMuted)
+		ui.Text(c, "操作").FontSize(c.Theme().Rem(11.0 / 13)).FontWeight(500).TextColor(k.TextMuted)
 		ui.Icon(c, icons.Icon("chevron-down")).Size(11, 11).TextColor(k.TextFaint)
 	})
 	return m
@@ -689,13 +689,13 @@ func (p *Page) fileActionsMenu(c *ui.Context, k *theme.Colors, path string, ch C
 			Shadow(0, 12, 32, 0, k.ShadowFocused).Gap(2)
 		panel.Margin(4, 0, 0, 0)
 		if !ch.Staged || ch.Unstaged {
-			actionMenuItem(c, k, m, "stage", "Stage", false, func() {
+			actionMenuItem(c, k, m, "stage", "暂存", false, func() {
 				p.FileActionsMenu = false
 				p.StageSelected()
 			})
 		}
 		if ch.Staged {
-			actionMenuItem(c, k, m, "unstage", "Unstage", false, func() {
+			actionMenuItem(c, k, m, "unstage", "取消暂存", false, func() {
 				p.FileActionsMenu = false
 				p.UnstageSelected()
 			})
@@ -705,13 +705,13 @@ func (p *Page) fileActionsMenu(c *ui.Context, k *theme.Colors, path string, ch C
 				p.FileActionsMenu = false
 				p.DiscardSelected()
 			})
-			actionMenuItem(c, k, m, "cancel-discard", "Cancel", false, func() {
+			actionMenuItem(c, k, m, "cancel-discard", "取消", false, func() {
 				p.discardPrompt = ""
 				p.FileActionsMenu = false
 				p.h.Invalidate()
 			})
 		} else {
-			actionMenuItem(c, k, m, "discard", "Discard", false, func() {
+			actionMenuItem(c, k, m, "discard", "丢弃", false, func() {
 				p.discardPrompt = ch.Path
 				p.FileActionsMenu = true
 				p.h.Invalidate()
@@ -744,7 +744,7 @@ func (p *Page) hunkActionsMenu(c *ui.Context, k *theme.Colors, ch Change, idx in
 					p.HunkMenu = false
 					p.DiscardHunkSelected(idx)
 				})
-				actionMenuItem(c, k, m, "cancel-discard-hunk", "Cancel", false, func() {
+				actionMenuItem(c, k, m, "cancel-discard-hunk", "取消", false, func() {
 					p.hunkDiscard = -1
 					p.HunkMenu = false
 					p.h.Invalidate()

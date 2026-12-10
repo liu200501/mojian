@@ -16,7 +16,7 @@ func SheetHeader(c *ui.Context, k *theme.Colors, query *string, placeholder, lab
 		ui.Icon(c, icons.Icon("search")).Size(17, 17).TextColor(k.TextFaint)
 		in = ui.TextInputBase(c, query).Grow(1).FontSize(c.Theme().Rem(15.0 / 13)).
 			Placeholder(placeholder).Label(label).AutoFocus()
-		if IconButton(c, k, "x", "Close", IconBtnSm, IconGlyphSm).Clicked() {
+		if IconButton(c, k, "x", "关闭", IconBtnSm, IconGlyphSm).Clicked() {
 			*open = false
 		}
 	})

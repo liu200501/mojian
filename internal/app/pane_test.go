@@ -134,7 +134,7 @@ func TestMarkdownPreviewKeepsHeaderButtonsWhenUnfocused(t *testing.T) {
 	if got := countText(tt.Texts(), "关闭窗格"); got != 2 {
 		t.Fatalf("close buttons: %d, want 2 (preview and focused editor)", got)
 	}
-	if got := countText(tt.Texts(), "Zoom"); got != 2 {
+	if got := countText(tt.Texts(), "放大"); got != 2 {
 		t.Fatalf("zoom buttons: %d, want 2 (preview and focused editor)", got)
 	}
 }
@@ -148,11 +148,11 @@ func TestCompactPaneKeepsTitle(t *testing.T) {
 	tt := ui.NewTester(a.view, 760, 460)
 	tt.Frame()
 	tt.Frame()
-	header, ok := tt.Find("Move Pane Reading notes")
+	header, ok := tt.Find("移动窗格 阅读笔记")
 	if !ok {
 		t.Fatalf("compact pane header not found: %q", tt.Texts())
 	}
-	title, ok := tt.Find("Pane title Reading notes")
+	title, ok := tt.Find("窗格标题 阅读笔记")
 	if !ok {
 		t.Fatal("compact pane has no file title")
 	}
@@ -162,7 +162,7 @@ func TestCompactPaneKeepsTitle(t *testing.T) {
 	if title.W < 80 {
 		t.Fatalf("compact title has no useful visible width: %+v", title)
 	}
-	actions, ok := tt.Find("Pane actions Reading notes")
+	actions, ok := tt.Find("窗格操作 阅读笔记")
 	if !ok || actions.W > 44 {
 		t.Fatalf("compact pane kept the full toolbar: %+v", actions)
 	}
@@ -176,14 +176,14 @@ func TestUltraCompactPaneKeepsTitleAndDragHandle(t *testing.T) {
 	tt := ui.NewTester(a.view, 760, 460)
 	tt.Frame()
 	tt.Frame()
-	title, ok := tt.Find("Pane title Reading notes")
+	title, ok := tt.Find("窗格标题 阅读笔记")
 	if !ok || title.W < 56 {
 		t.Fatalf("ultra compact pane lost its readable title: %+v", title)
 	}
-	if _, ok := tt.Find("Move Pane Reading notes"); !ok {
+	if _, ok := tt.Find("移动窗格 阅读笔记"); !ok {
 		t.Fatal("ultra compact pane lost its drag handle")
 	}
-	actions, ok := tt.Find("Pane actions Reading notes")
+	actions, ok := tt.Find("窗格操作 阅读笔记")
 	if !ok || actions.W > 22 {
 		t.Fatalf("ultra compact pane kept more than overflow: %+v", actions)
 	}
@@ -695,7 +695,7 @@ func TestZoomMarkdownPreviewDoesNotDoubleBindScrollHandle(t *testing.T) {
 	// Click the Zoom button on the second pane while the first pane is a
 	// Markdown preview; this previously double-bound p.previewScroll in the
 	// same frame when the hidden pane overlay rendered.
-	if err := tt.Click("Zoom Reading notes"); err != nil {
+	if err := tt.Click("放大 阅读笔记"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()

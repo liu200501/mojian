@@ -438,7 +438,7 @@ func (a *app) paneLoadingBody(c *ui.Context, k *colors, p *pane, name string, is
 			ui.Spinner(c).Size(14, 14).Label("正在载入 " + name)
 			ui.Text(c, "正在载入 "+name+"…").FontSize(rowTitle).TextColor(k.TextMuted)
 		})
-		if ui.Button(c, "Cancel").Clicked() {
+		if ui.Button(c, "取消").Clicked() {
 			a.later(func() {
 				p.cancelLoad()
 				p.loadErr = "已取消载入。"
@@ -450,7 +450,7 @@ func (a *app) paneLoadingBody(c *ui.Context, k *colors, p *pane, name string, is
 
 func (a *app) paneLoadErrorBody(c *ui.Context, k *colors, p *pane, msg string, isNote bool) {
 	emptyState(c, k, "file-text", k.Danger, "无法载入文件", msg, func() {
-		if ui.Button(c, "Retry").Clicked() {
+		if ui.Button(c, "重试").Clicked() {
 			a.later(func() {
 				p.loadErr = ""
 				if isNote && p.Note != nil {
@@ -873,7 +873,7 @@ func (a *app) paneHeader(c *ui.Context, k *colors, t *tab, p *pane, width float3
 			}
 		}
 		zoomAction := func() {
-			zoom, label := "maximize-2", "Zoom"
+			zoom, label := "maximize-2", "放大"
 			if t.Zoom == p {
 				zoom, label = "minimize-2", "Unzoom"
 			}

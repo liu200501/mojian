@@ -195,7 +195,7 @@ func (a *app) remotePickerModal(c *ui.Context, k *colors) {
 						TextColor(k.TextFaint)
 				})
 				ui.Spacer(c)
-				if iconButton(c, k, "x", "Close", iconBtnMd, iconGlyphMd).Clicked() {
+				if iconButton(c, k, "x", "关闭", iconBtnMd, iconGlyphMd).Clicked() {
 					a.remotePicker = false
 				}
 			})
@@ -225,7 +225,7 @@ func (a *app) remotePickerModal(c *ui.Context, k *colors) {
 						}
 					}
 				})
-				if ui.PrimaryButton(c, "Open").Clicked() {
+				if ui.PrimaryButton(c, "打开").Clicked() {
 					target := strings.TrimSpace(a.remoteQuery)
 					if target != "" {
 						a.remotePicker = false
@@ -344,7 +344,7 @@ func (a *app) serverChip(c *ui.Context, k *colors) {
 	m.Popup(func(panel ui.Element) {
 		a.menuSurface(panel, k, drop)
 		panel.Margin(4, 0, 0, 0)
-		menuHeader(c, k, "Servers", "")
+		menuHeader(c, k, "服务器", "")
 		menuList(c, func() {
 			a.serverRow(c, k, m, "", "Local")
 			for _, h := range a.hosts() {

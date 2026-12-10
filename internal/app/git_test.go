@@ -37,7 +37,7 @@ func TestGitPage(t *testing.T) {
 	if !a.git.Open {
 		t.Fatal("the diff page did not open")
 	}
-	if !tt.HasText("Changes") || !tt.HasText("a.md") {
+	if !tt.HasText("改动") || !tt.HasText("a.md") {
 		t.Fatalf("diff page texts: %q", tt.Texts())
 	}
 	if a.git.Diff == "" || !strings.Contains(a.git.Diff, "+new") {
@@ -222,7 +222,7 @@ func TestGitHistoryPage(t *testing.T) {
 	if !tt.HasText("最近提交") || !tt.HasText("rewrite a") || !tt.HasText("a.md") {
 		t.Fatalf("texts: %q", tt.Texts())
 	}
-	if got := a.git.Title(); got != "History" {
+	if got := a.git.Title(); got != "历史" {
 		t.Fatalf("title: %q", got)
 	}
 
@@ -241,7 +241,7 @@ func TestGitHistoryPage(t *testing.T) {
 	for range 3 {
 		tt.Frame()
 	}
-	if !a.git.BranchMenu || a.branch.open || !tt.HasText("BRANCHES") {
+	if !a.git.BranchMenu || a.branch.open || !tt.HasText("分支") {
 		t.Fatalf("branch menu: page=%v title=%v texts=%q", a.git.BranchMenu, a.branch.open, tt.Texts())
 	}
 	if !tt.HasText("feature") {
@@ -322,13 +322,13 @@ func TestGitPageStageCommitAndSplitDiff(t *testing.T) {
 	for range 3 {
 		tt.Frame()
 	}
-	if !tt.HasText("Commit") {
+	if !tt.HasText("提交") {
 		t.Fatalf("expected commit action in view: %q", tt.Texts())
 	}
 	if err := tt.Click("文件操作"); err != nil {
 		t.Fatal(err)
 	}
-	if !tt.HasText("Stage") || !tt.HasText("Discard") {
+	if !tt.HasText("暂存") || !tt.HasText("丢弃") {
 		t.Fatalf("expected file actions in menu: %q", tt.Texts())
 	}
 	if err := tt.Click("文件操作"); err != nil {

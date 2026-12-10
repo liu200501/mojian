@@ -217,7 +217,7 @@ func (a *app) openSettingsWindow() {
 		return
 	}
 	win := mygo.NewWindow(mygo.WindowOptions{
-		Title:                "Settings",
+		Title:                "设置",
 		Width:                900,
 		Height:               640,
 		MinWidth:             720,

@@ -133,7 +133,7 @@ func TestWelcomeOpenFileShowsAPicker(t *testing.T) {
 	if err := tt.Click("新建标签页"); err != nil {
 		t.Fatal(err)
 	}
-	if err := tt.Click("Open File…"); err != nil {
+	if err := tt.Click("打开文件…"); err != nil {
 		t.Fatal(err)
 	}
 	if !a.quickOpen {
@@ -159,7 +159,7 @@ func TestWelcomeOpenFileShowsAPicker(t *testing.T) {
 	}
 	// The other tab still shows Welcome.md, so check the welcome page's
 	// own subtitle rather than its heading.
-	if tt.HasText("A quiet editor for the files in your project.") {
+	if tt.HasText("一个安静的编辑器，专心编辑项目里的文件。") {
 		t.Fatal("the welcome page stayed after opening a file")
 	}
 }

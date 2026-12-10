@@ -48,7 +48,7 @@ func ReadHistory(r Runner, project string) HistoryData {
 	}
 	out, err := r.Run(root, args...)
 	if err != nil {
-		if !strings.Contains(err.Error(), "还没有任何提交") {
+		if !strings.Contains(err.Error(), "does not have any commits yet") {
 			d.Err = err.Error()
 		}
 		return d

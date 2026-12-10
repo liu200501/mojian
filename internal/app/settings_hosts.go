@@ -38,7 +38,7 @@ func (a *app) settingsHostsPage(c *ui.Context, k *colors) {
 					if addr.Submitted() || name.Submitted() {
 						a.addHostChecked()
 					}
-					if settingsButton(c, "Add", true).Clicked() {
+					if settingsButton(c, "添加", true).Clicked() {
 						a.addHostChecked()
 					}
 				})
@@ -172,7 +172,7 @@ func (a *app) sshImportPanel(c *ui.Context, k *colors) {
 			if settingsButton(c, "全部导入", true).Clicked() {
 				a.importAllSSHHosts()
 			}
-			if settingsButton(c, "Cancel", false).Clicked() {
+			if settingsButton(c, "取消", false).Clicked() {
 				a.sshImportOpen = false
 				a.sshImportCandidates = nil
 				a.invalidate()
@@ -184,7 +184,7 @@ func (a *app) sshImportPanel(c *ui.Context, k *colors) {
 				ui.Icon(c, icons.Icon("server")).Size(13, 13).TextColor(k.TextMuted)
 				ui.Text(c, cand.Address).FontSize(c.Theme().Rem(12.0 / 13)).TextColor(k.Text).
 					SingleLine().Ellipsis("…").Grow(1).MinWidth(0)
-				if settingsButton(c, "Import", false).Label("导入 " + cand.Address).Clicked() {
+				if settingsButton(c, "导入", false).Label("导入 " + cand.Address).Clicked() {
 					a.importSSHHost(cand)
 				}
 			})
@@ -243,11 +243,11 @@ func (a *app) hostSettingsRow(c *ui.Context, k *colors, host, rawName, label, de
 		if host != "" && a.hostRemoveAddr == host {
 			ui.Row(c).Padding(0, 6, 10, 6).Gap(8).AlignItems(ui.Center).Children(func() {
 				ui.Text(c, "移除这个服务器？").FontSize(c.Theme().Rem(12.0 / 13)).TextColor(k.TextMuted).Grow(1)
-				if settingsButton(c, "Cancel", false).Clicked() {
+				if settingsButton(c, "取消", false).Clicked() {
 					a.hostRemoveAddr = ""
 					a.invalidate()
 				}
-				if settingsButton(c, "Remove", false).TextColor(k.Danger).Clicked() {
+				if settingsButton(c, "移除", false).TextColor(k.Danger).Clicked() {
 					a.removeHost(host)
 				}
 			})
@@ -329,10 +329,10 @@ func (a *app) serverControlRow(c *ui.Context, k *colors, s serverRowSpec) {
 		if s.stopAsk {
 			ui.Row(c).Padding(0, 6, 10, 6).Gap(8).AlignItems(ui.Center).Children(func() {
 				ui.Text(c, "停止这个服务器？它的终端和终端里的进程都会结束。").FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.TextMuted).Grow(1).LineHeight(1.35)
-				if settingsButton(c, "Cancel", false).Clicked() {
+				if settingsButton(c, "取消", false).Clicked() {
 					s.cancel()
 				}
-				if settingsButton(c, "Stop", false).TextColor(k.Danger).Disabled(s.disabled).Clicked() {
+				if settingsButton(c, "停止", false).TextColor(k.Danger).Disabled(s.disabled).Clicked() {
 					s.stop()
 				}
 			})
@@ -541,11 +541,11 @@ func (a *app) hostEditRow(c *ui.Context, k *colors, host, label string) {
 					a.saveHostEdit(host)
 				}
 			})
-			if settingsButton(c, "Cancel", false).Clicked() {
+			if settingsButton(c, "取消", false).Clicked() {
 				a.hostEditAddr, a.settings.Notice = "", ""
 				a.invalidate()
 			}
-			if settingsButton(c, "Save", true).Clicked() {
+			if settingsButton(c, "保存", true).Clicked() {
 				a.saveHostEdit(host)
 			}
 		})

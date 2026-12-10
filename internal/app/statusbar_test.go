@@ -19,7 +19,7 @@ func TestSettingsStatusBarFlatRowsAligned(t *testing.T) {
 	// Editor keeps only the top-level Status bar toggle under WRITING.
 	a.settings.Cat = settingsEditor
 	tt.Frame()
-	if !tt.HasText("Status bar") {
+	if !tt.HasText("状态栏") {
 		t.Fatalf("missing Status bar on Editor page: %q", tt.Texts())
 	}
 	if tt.HasText("CPU usage") || tt.HasText("System status") {
@@ -121,7 +121,7 @@ func TestStatusBarTerminalAndEditorTelemetryRender(t *testing.T) {
 	if tt.HasText("CPU 42%") || tt.HasText("GPU 25%") {
 		t.Fatalf("editor pane status bar must not render CPU/GPU telemetry: %q", tt.Texts())
 	}
-	if !tt.HasText("Ln 1, Col 1") {
+	if !tt.HasText("第 1 行，第 1 列") {
 		t.Fatalf("expected editor cursor on status bar: %q", tt.Texts())
 	}
 
@@ -144,7 +144,7 @@ func TestStatusBarTerminalAndEditorTelemetryRender(t *testing.T) {
 		GPUName:       "Test GPU",
 	}
 	tt.Frame()
-	if tt.HasText("Ln 1, Col 1") {
+	if tt.HasText("第 1 行，第 1 列") {
 		t.Fatalf("terminal pane status bar should not show Ln/Col: %q", tt.Texts())
 	}
 	for _, want := range []string{"ssh · prod", "CPU 42%", "MEM 8.0G/16.0G (50%)", "GPU 25%"} {

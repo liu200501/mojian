@@ -34,7 +34,7 @@ func TestFileManagerNames(t *testing.T) {
 		}
 	}
 	for goos, want := range map[string]string{
-		"darwin": "Reveal in Finder", "linux": "Reveal in Files", "windows": "Reveal in Explorer",
+		"darwin": "在以下位置显示：Finder", "linux": "在以下位置显示：Files", "windows": "在以下位置显示：Explorer",
 	} {
 		if got := revealLabelFor(goos); got != want {
 			t.Errorf("%s: %q, want %q", goos, got, want)

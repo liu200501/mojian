@@ -429,7 +429,7 @@ func (a *app) sessionPickerModal(c *ui.Context, k *colors) {
 				title = info.Shell
 			}
 			if title == "" {
-				title = "Terminal"
+				title = "终端"
 			}
 			detailParts := []string{"#" + info.ID}
 			if info.Dir != "" {
@@ -472,7 +472,7 @@ func (a *app) sessionPickerModal(c *ui.Context, k *colors) {
 						if selected {
 							badgeBg = fg.Alpha(0.16)
 						}
-						ui.Text(c, "Open").FontSize(c.Theme().Rem(10.0/13)).FontWeight(600).
+						ui.Text(c, "打开").FontSize(c.Theme().Rem(10.0/13)).FontWeight(600).
 							TextColor(muted).Padding(2, 6).Radius(radius).Background(badgeBg).Shrink(0)
 					}
 				})

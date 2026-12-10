@@ -226,7 +226,7 @@ func (a *app) projectChip(c *ui.Context, k *colors) {
 		if keys == "None" {
 			keys = ""
 		}
-		menuHeader(c, k, "Projects", keys)
+		menuHeader(c, k, "项目", keys)
 		recent := a.recentProjects()
 		menuList(c, func() {
 			for _, p := range recent {

@@ -25,12 +25,12 @@ func (u *UI) settingsAdvancedPage(c *ui.Context, k *colors) {
 			detail = "还没保存"
 		}
 		u.settingRowMono(c, k, "设置文件", detail, func() {
-			reveal := settingsButton(c, "Reveal", false).Disabled(path == "")
+			reveal := settingsButton(c, "显示", false).Disabled(path == "")
 			if reveal.Clicked() {
 				u.saveSettings()
 				mygo.Shell.ShowItemInFolder(path)
 			}
-			if settingsButton(c, "Open", false).Disabled(path == "").Clicked() {
+			if settingsButton(c, "打开", false).Disabled(path == "").Clicked() {
 				u.openSettingsFile()
 			}
 		})
@@ -59,7 +59,7 @@ func (u *UI) settingsAdvancedPage(c *ui.Context, k *colors) {
 			return
 		}
 		u.settingRow(c, k, "重置所有设置", "这里只恢复偏好，不动项目和服务器。", func() {
-			if settingsButton(c, "Cancel", false).Clicked() {
+			if settingsButton(c, "取消", false).Clicked() {
 				u.ResetAsk = false
 				u.invalidate()
 			}
@@ -121,7 +121,7 @@ func installUpdateAction(state UpdateState) (detail string, disabled bool) {
 	case version == "":
 		return "安装前请先检查更新。", true
 	default:
-		return "下载并安装 Mojian " + version + ".", false
+		return "下载并安装 Mojian " + version + "。", false
 	}
 }
 
@@ -158,13 +158,13 @@ func (u *UI) settingsAboutPage(c *ui.Context, k *colors) {
 			}
 		})
 		detail, disabled := installUpdateAction(u.UpdateState())
-		u.settingRow(c, k, "Install", detail, func() {
+		u.settingRow(c, k, "安装", detail, func() {
 			install := ui.PrimaryButton(c, "安装更新").Disabled(disabled)
 			if install.Clicked() {
 				u.installAvailableUpdate()
 			}
 		})
-		u.settingRow(c, k, "Restart", "重启并进入已安装的更新。", func() {
+		u.settingRow(c, k, "重启", "重启并进入已安装的更新。", func() {
 			restart := ui.PrimaryButton(c, "重启以完成更新").Disabled(!u.updateReady())
 			if restart.Clicked() {
 				u.restartForUpdate()
@@ -183,8 +183,8 @@ func (u *UI) settingsAboutPage(c *ui.Context, k *colors) {
 		if u.projectPath() != "" {
 			project = u.projectPath()
 		}
-		u.settingsInfoRow(c, k, "Project", project)
-		u.settingsInfoRow(c, k, "Fonts",
+		u.settingsInfoRow(c, k, "项目", project)
+		u.settingsInfoRow(c, k, "字体",
 			fmt.Sprintf("已安装 %d 个字族", len(u.installedFonts())))
 	})
 	u.settingsSection(c, k, "链接", func() {

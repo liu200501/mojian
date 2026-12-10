@@ -36,7 +36,7 @@ func (a *app) tabStrip(c *ui.Context, k *colors) {
 	// when it changes.
 	track := a.trackSurface(ui.ScrollHorizontal(c).Basis(total).Shrink(1).MinWidth(min(total, tabMinW)).Height(tabH+4).
 		Radius(radius), k.Track).Border(0.5, k.TrackBorder).
-		ClipX().DragWindow().Role(ui.RoleTabList).Label("Tabs").Scrollbars(false).
+		ClipX().DragWindow().Role(ui.RoleTabList).Label("标签页").Scrollbars(false).
 		TrackScroll(&a.tabScroll)
 	tabs := append([]*tab(nil), a.tabs...)
 	viewport := track.Bounds().W

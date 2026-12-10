@@ -167,7 +167,7 @@ func (a *app) pickerHeader(c *ui.Context, k *colors) {
 			ui.Text(c, "选择要作为项目打开的文件夹").FontSize(c.Theme().Rem(11.5 / 13)).TextColor(k.TextFaint)
 		})
 		ui.Spacer(c)
-		if iconButton(c, k, "x", "Close", iconBtnMd, iconGlyphMd).Clicked() {
+		if iconButton(c, k, "x", "关闭", iconBtnMd, iconGlyphMd).Clicked() {
 			a.projectPicker = false
 		}
 	})
@@ -175,7 +175,7 @@ func (a *app) pickerHeader(c *ui.Context, k *colors) {
 
 func (a *app) pickerRail(c *ui.Context, k *colors) {
 	ui.Scroll(c).Width(190).Shrink(0).FillHeight().Padding(12, 10).Gap(2).Children(func() {
-		sectionLabel(c, k, "Places").Padding(2, 8, 4, 8)
+		sectionLabel(c, k, "位置").Padding(2, 8, 4, 8)
 		home, _ := os.UserHomeDir()
 		for _, place := range []struct{ label, path string }{
 			{"Home", home},
@@ -188,7 +188,7 @@ func (a *app) pickerRail(c *ui.Context, k *colors) {
 		recent := a.recentProjects()
 		if len(recent) > 0 {
 			ui.Divider(c).Margin(6, 4)
-			sectionLabel(c, k, "Recent").Padding(2, 8, 4, 8)
+			sectionLabel(c, k, "最近").Padding(2, 8, 4, 8)
 			for i, p := range recent {
 				if i >= 5 {
 					break
@@ -322,15 +322,15 @@ func (a *app) pickerFooter(c *ui.Context, k *colors) {
 	ui.Row(c).Height(58).Padding(0, 18).Gap(8).AlignItems(ui.Center).Children(func() {
 		target := a.pickerTarget()
 		ui.Column(c).Grow(1).MinWidth(0).Gap(1).Children(func() {
-			sectionLabel(c, k, "Open")
+			sectionLabel(c, k, "打开")
 			ui.Text(c, shortPath(target)).FontSize(c.Theme().Rem(12.0 / 13)).TextColor(k.TextMuted).
 				SingleLine().TruncateStart()
 		})
 		a.pickerHiddenSwitch(c, k)
-		if ui.Button(c, "Cancel").Clicked() {
+		if ui.Button(c, "取消").Clicked() {
 			a.projectPicker = false
 		}
-		if ui.PrimaryButton(c, "Open").Clicked() {
+		if ui.PrimaryButton(c, "打开").Clicked() {
 			a.later(func() { a.pickerOpen() })
 		}
 	})

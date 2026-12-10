@@ -322,7 +322,7 @@ func TestView(t *testing.T) {
 	a := newProjectApp(t)
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if !tt.HasText("Welcome to Mojian") {
+	if !tt.HasText("欢迎使用 Mojian") {
 		t.Fatalf("texts: %q", tt.Texts())
 	}
 	if err := tt.Click("向右拆分"); err != nil {
@@ -387,7 +387,7 @@ func TestNewTabIsEmpty(t *testing.T) {
 	if len(tb.panes()) != 0 || a.currentNote() != nil {
 		t.Fatalf("the new tab copied a scene: %+v", tb)
 	}
-	if !tt.HasText("Welcome to Mojian") {
+	if !tt.HasText("欢迎使用 Mojian") {
 		t.Fatalf("welcome tab texts: %q", tt.Texts())
 	}
 }

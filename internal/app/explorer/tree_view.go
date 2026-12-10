@@ -99,7 +99,7 @@ func (u *UI) sidebarHeader(c *ui.Context, k *colors) {
 	}
 	hdr.Children(func() {
 		ui.Icon(c, icons.FolderIcon()).Size(16, 16).TextColor(k.TextMuted)
-		ui.Text(c, "Explorer").FontSize(c.Theme().Rem(12.5 / 13)).FontWeight(600).TextColor(k.Text)
+		ui.Text(c, "资源管理器").FontSize(c.Theme().Rem(12.5 / 13)).FontWeight(600).TextColor(k.Text)
 		ui.Spacer(c)
 		ui.Toolbar(c, func() {
 			if iconButton(c, k, "file-plus", "新建文件", 22, 13).

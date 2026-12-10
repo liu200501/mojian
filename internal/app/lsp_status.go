@@ -130,7 +130,7 @@ func (a *app) lspStatusModal(c *ui.Context, k *colors) {
 			if restartAll.Clicked() {
 				a.later(func() { a.restartLSP() })
 			}
-			if iconButton(c, k, "x", "Close", iconBtnSm, iconGlyphSm).Clicked() {
+			if iconButton(c, k, "x", "关闭", iconBtnSm, iconGlyphSm).Clicked() {
 				a.lspStatusOpen = false
 			}
 		})
@@ -204,7 +204,7 @@ func (a *app) lspStatusModal(c *ui.Context, k *colors) {
 							rbtn.Background(k.Hover)
 						}
 						rbtn.Children(func() {
-							ui.Text(c, "Restart").FontSize(c.Theme().Rem(11.0 / 13)).TextColor(k.Text)
+							ui.Text(c, "重启").FontSize(c.Theme().Rem(11.0 / 13)).TextColor(k.Text)
 						})
 						if rbtn.Clicked() {
 							grp := st.group

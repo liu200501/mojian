@@ -27,7 +27,7 @@ func TestRemoteBusyCoversTheWindow(t *testing.T) {
 	if !tt.HasText("Connecting to Buildbox…") {
 		t.Fatalf("loading detail: %q", tt.Texts())
 	}
-	if !tt.HasText("Cancel") {
+	if !tt.HasText("取消") {
 		t.Fatalf("no cancel button: %q", tt.Texts())
 	}
 }
@@ -38,7 +38,7 @@ func TestRemoteBusyCancelStopsTask(t *testing.T) {
 	seq, _, ctx := a.beginRemoteTask("buildbox", "Connecting to Buildbox…")
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if err := tt.Click("Cancel"); err != nil {
+	if err := tt.Click("取消"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -111,13 +111,13 @@ func TestRemotePickerScrollsItsFolders(t *testing.T) {
 	}
 	tt := ui.NewTester(a.view, 900, 640)
 	tt.Frame()
-	before, ok := tt.Find("Open /home/me/FolderF0")
+	before, ok := tt.Find("打开 /home/me/FolderF0")
 	if !ok {
 		t.Fatal("no folder row")
 	}
 	tt.Scroll(450, 400, 0, 240)
 	tt.Frame()
-	after, ok := tt.Find("Open /home/me/FolderF0")
+	after, ok := tt.Find("打开 /home/me/FolderF0")
 	if !ok {
 		t.Fatal("the folder row disappeared")
 	}

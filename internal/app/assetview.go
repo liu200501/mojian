@@ -314,7 +314,7 @@ func (a *app) openButton(c *ui.Context, k *colors, p *pane) {
 		}
 	}
 	b.Children(func() {
-		ui.Text(c, "Open").FontSize(c.Theme().Rem(11.5 / 13)).FontWeight(550).TextColor(k.Text)
+		ui.Text(c, "打开").FontSize(c.Theme().Rem(11.5 / 13)).FontWeight(550).TextColor(k.Text)
 	})
 }
 

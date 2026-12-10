@@ -46,7 +46,7 @@ func TestProjectSearchFindsAndJumps(t *testing.T) {
 	if len(a.searchResult.Matches) != 2 {
 		t.Fatalf("got %d matches, want 2: %+v", len(a.searchResult.Matches), a.searchResult.Matches)
 	}
-	if !tt.HasText("2 matches in 2 files") {
+	if !tt.HasText("2 处匹配，共 2 个文件") {
 		t.Fatalf("expected summary in search modal, texts=%v", tt.Texts())
 	}
 
@@ -309,7 +309,7 @@ func TestStatusBarAndVimToggle(t *testing.T) {
 	if !tt.HasText("NORMAL") {
 		t.Fatalf("expected Vim NORMAL badge in status bar, texts=%v", tt.Texts())
 	}
-	if !tt.HasText("Ln 1, Col 1") {
+	if !tt.HasText("第 1 行，第 1 列") {
 		t.Fatalf("expected cursor position in status bar, texts=%v", tt.Texts())
 	}
 	p := a.focusPane()

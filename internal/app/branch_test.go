@@ -124,7 +124,7 @@ func TestBranchChipSwitchesAndReloads(t *testing.T) {
 	tt.Frame()
 	tt.Type("hotfix")
 	tt.Frame()
-	if !tt.HasText("Creates a branch from feature") {
+	if !tt.HasText("基于 feature 创建新分支") {
 		t.Fatalf("create hint missing: %q", tt.Texts())
 	}
 	tt.Key(0, ui.KeyEnter)

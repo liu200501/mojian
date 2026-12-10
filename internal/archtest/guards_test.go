@@ -168,7 +168,7 @@ func TestAppImportsStayBehindTheBridges(t *testing.T) {
 // TestAppWritesAndCommandsStayBehindStorage keeps file writes and child
 // processes out of the window package.
 func TestAppWritesAndCommandsStayBehindStorage(t *testing.T) {
-	writeCalls := map[string]bool{"WriteFile": true, "Create": true, "Rename": true, "Remove": true}
+	writeCalls := map[string]bool{"WriteFile": true, "Create": true, "Rename": true, "移除": true}
 	var violations []string
 	for _, path := range appFiles(t) {
 		f, fset := parseFile(t, path)

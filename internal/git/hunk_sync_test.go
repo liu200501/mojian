@@ -88,7 +88,7 @@ func TestHunkNavigationMapsGitHunksToViewerRuns(t *testing.T) {
 		tt.Frame()
 	}
 	current, inside := p.diffView.CurrentHunk()
-	if p.HunkSel != 1 || current != 2 || !inside || p.gitHunkForRun(current) != 1 || !tt.HasText("Hunk 2/2") {
+	if p.HunkSel != 1 || current != 2 || !inside || p.gitHunkForRun(current) != 1 || !tt.HasText("第 2/2 处改动") {
 		t.Fatalf("selected Git hunk=%d viewer run=%d inside=%v", p.HunkSel, current, inside)
 	}
 }
@@ -129,7 +129,7 @@ func TestNarrowWindowKeepsActionsReachable(t *testing.T) {
 	if err := tt.Click("文件操作"); err != nil {
 		t.Fatal(err)
 	}
-	if !tt.HasText("Unstage") {
+	if !tt.HasText("取消暂存") {
 		t.Fatalf("file menu: %q", tt.Texts())
 	}
 	if err := tt.Click("文件操作"); err != nil {

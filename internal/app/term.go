@@ -37,10 +37,10 @@ type termTab struct {
 }
 
 // displayTitle returns the terminal program's live OSC title when set,
-// otherwise the fallback spec title ("Terminal" or "SSH · host").
+// otherwise the fallback spec title ("终端" or "SSH · host").
 func (t *termTab) displayTitle() string {
 	if t == nil {
-		return "Terminal"
+		return "终端"
 	}
 	if t.Term != nil {
 		if title := strings.TrimSpace(t.Term.Title()); title != "" {
@@ -75,7 +75,7 @@ func (s termSpec) title() string {
 	if s.Host != "" {
 		return "SSH · " + s.Host
 	}
-	return "Terminal"
+	return "终端"
 }
 
 // warmSessionServer starts the local session server before the first
@@ -400,7 +400,7 @@ func (a *app) terminalOptions(conn *session.Stream, tt *termTab) terminal.Option
 			update(func() {
 				a.markTerminalAttention(tt, "响铃")
 				if a.NotifyBell && !a.harness && !a.quitting && (a.win == nil || !a.win.IsFocused()) {
-					a.notifyTerminal("Terminal", tt, "")
+					a.notifyTerminal("终端", tt, "")
 				}
 				a.invalidate()
 			})

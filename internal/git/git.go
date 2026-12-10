@@ -196,9 +196,9 @@ type Page struct {
 // Title names the page for the window.
 func (p *Page) Title() string {
 	if p.Mode == ModeHistory {
-		return "History"
+		return "历史"
 	}
-	return "Changes"
+	return "改动"
 }
 
 type StatusData struct {

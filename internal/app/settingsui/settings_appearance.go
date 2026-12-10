@@ -30,7 +30,7 @@ func (u *UI) settingsAppearancePage(c *ui.Context, k *colors) {
 		u.settingsChoiceRow(c, k, "appearance-mode", "Mode", modeDetail,
 			func() int { return u.Appearance }, func(n int) { u.setAppearance(n) }, themeLabels)
 	})
-	u.settingsSection(c, k, "THEME", func() {
+	u.settingsSection(c, k, "主题", func() {
 		dark := u.dark(c)
 		ui.RadioGroup(c, func() {
 			for _, ch := range theme.Choices {

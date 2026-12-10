@@ -697,10 +697,10 @@ func (a *app) renderSearchUI(c *ui.Context, k *colors, st *searchState, isModal 
 				st.regex = !st.regex
 				a.startSearchFor(st)
 			}
-			if searchToggleChip(c, k, "Files", "按 glob 筛选文件", st.filterOpen || st.include != "" || st.exclude != "").Clicked() {
+			if searchToggleChip(c, k, "文件", "按 glob 筛选文件", st.filterOpen || st.include != "" || st.exclude != "").Clicked() {
 				st.filterOpen = !st.filterOpen
 			}
-			if searchToggleChip(c, k, "Replace", "切换替换", st.replaceOpen).Clicked() {
+			if searchToggleChip(c, k, "替换", "切换替换", st.replaceOpen).Clicked() {
 				st.replaceOpen = !st.replaceOpen
 			}
 			if isModal {
@@ -708,7 +708,7 @@ func (a *app) renderSearchUI(c *ui.Context, k *colors, st *searchState, isModal 
 					Tooltip("在常驻窗格中打开搜索").Clicked() {
 					a.later(func() { a.openSearchInPaneFromModal() })
 				}
-				if iconButton(c, k, "x", "Close", iconBtnSm, iconGlyphSm).Clicked() {
+				if iconButton(c, k, "x", "关闭", iconBtnSm, iconGlyphSm).Clicked() {
 					a.searchOpen = false
 				}
 			}
@@ -902,7 +902,7 @@ func (a *app) renderSearchUI(c *ui.Context, k *colors, st *searchState, isModal 
 						rbtn.Background(k.Hover)
 					}
 					rbtn.Children(func() {
-						ui.Text(c, "Replace").FontSize(c.Theme().Rem(10.5 / 13)).TextColor(k.Text)
+						ui.Text(c, "替换").FontSize(c.Theme().Rem(10.5 / 13)).TextColor(k.Text)
 					})
 					if rbtn.Clicked() {
 						a.later(func() { a.replaceSingleMatchInState(st, matchCopy) })

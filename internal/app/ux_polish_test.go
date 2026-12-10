@@ -218,12 +218,12 @@ func TestAsyncRemoteLoadNoteAndCancel(t *testing.T) {
 		t.Fatal("background read did not start")
 	}
 	tt.Frame()
-	if !tt.HasText("Loading slow…") {
+	if !tt.HasText("正在载入 slow…") {
 		t.Fatalf("expected loading UI, got %q", tt.Texts())
 	}
 
 	// Test Cancel button stops loading without freezing.
-	if err := tt.Click("Cancel"); err != nil {
+	if err := tt.Click("取消"); err != nil {
 		t.Fatal(err)
 	}
 	drain(tt)
@@ -233,7 +233,7 @@ func TestAsyncRemoteLoadNoteAndCancel(t *testing.T) {
 	}
 
 	// Retry and complete with content -> should load text and apply pending line 3.
-	if err := tt.Click("Retry"); err != nil {
+	if err := tt.Click("重试"); err != nil {
 		t.Fatal(err)
 	}
 	drain(tt)
@@ -358,14 +358,14 @@ func TestToastNotifyAndBranchFilter(t *testing.T) {
 	a, tt := branchTestApp(t, dir)
 
 	// Toast appears when no error banner is active, and hides behind errorBanner.
-	a.notifySuccess("Saved a.md")
+	a.notifySuccess("已保存 a.md")
 	tt.Frame()
-	if !tt.HasText("Saved a.md") {
+	if !tt.HasText("已保存 a.md") {
 		t.Fatalf("expected toast banner, got %q", tt.Texts())
 	}
 	a.fail(errors.New("disk full"))
 	tt.Frame()
-	if tt.HasText("Saved a.md") || !tt.HasText("disk full") {
+	if tt.HasText("已保存 a.md") || !tt.HasText("disk full") {
 		t.Fatalf("expected error banner to supersede toast, got %q", tt.Texts())
 	}
 	a.err = ""
@@ -395,7 +395,7 @@ func TestToastNotifyAndBranchFilter(t *testing.T) {
 	if a.branch.data.Current != "release-v2" {
 		t.Fatalf("expected checkout release-v2 via filter+Enter, got %+v", a.branch.data)
 	}
-	if !tt.HasText("Switched to release-v2") {
+	if !tt.HasText("已切换到 release-v2") {
 		t.Fatalf("expected toast after branch switch, got %q", tt.Texts())
 	}
 }

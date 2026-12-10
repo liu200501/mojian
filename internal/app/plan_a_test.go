@@ -203,14 +203,14 @@ end_of_line = lf
 	// Interactive status bar: override indent and toggle EOL.
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if !tt.HasText("Spaces: 2") || !tt.HasText("LF") {
+	if !tt.HasText("空格: 2") || !tt.HasText("LF") {
 		t.Fatalf("expected status bar to display Spaces: 2 and LF, got %v", tt.Texts())
 	}
 	p.indentOverride = editor.IndentTabs
 	p.tabSizeOverride = 8
 	n.Buffer().SetLineEnding("\r\n")
 	tt.Frame()
-	if !tt.HasText("Tabs: 8") || !tt.HasText("CRLF") {
+	if !tt.HasText("制表符: 8") || !tt.HasText("CRLF") {
 		t.Fatalf("expected status bar to reflect overrides Tabs: 8 and CRLF, got %v", tt.Texts())
 	}
 }
@@ -388,7 +388,7 @@ func TestLiquidGlassRendersFloatingChrome(t *testing.T) {
 	a.openPalette()
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	if !tt.HasText("Open Project…") {
+	if !tt.HasText("打开项目…") {
 		t.Fatalf("expected palette rendered with Liquid Glass, got %v", tt.Texts())
 	}
 }

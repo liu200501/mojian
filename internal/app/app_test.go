@@ -427,10 +427,10 @@ func TestSettingsPageAndPersistence(t *testing.T) {
 	a.settingsPath = filepath.Join(t.TempDir(), "settings.json")
 	tt := ui.NewTester(a.settingsWindowView, 900, 640)
 	tt.Frame()
-	if !tt.HasText("General") || !tt.HasText("Appearance") {
+	if !tt.HasText("常规") || !tt.HasText("外观") {
 		t.Fatalf("settings window texts: %q", tt.Texts())
 	}
-	if terminalsSupported() && !tt.HasText("Hosts") {
+	if terminalsSupported() && !tt.HasText("主机") {
 		t.Fatalf("settings window texts: %q", tt.Texts())
 	}
 	a.EditorFontSize = 15
@@ -463,7 +463,7 @@ func TestMarkdownPreviewRendersWithoutToggleButton(t *testing.T) {
 	p := a.tab().Focus
 	p.Preview = true
 	tt.Frame()
-	if !tt.HasText("Welcome to Mojian") {
+	if !tt.HasText("欢迎使用 Mojian") {
 		t.Fatalf("rendered Markdown texts: %q", tt.Texts())
 	}
 	for _, txt := range tt.Texts() {
@@ -564,7 +564,7 @@ func TestSettingsAppearanceAndEditor(t *testing.T) {
 	tt := ui.NewTester(a.view, 1100, 700)
 	settings := ui.NewTester(a.settingsWindowView, 900, 640)
 	settings.Frame()
-	if err := settings.Click("Appearance"); err != nil {
+	if err := settings.Click("外观"); err != nil {
 		t.Fatal(err)
 	}
 	settings.Frame()
@@ -596,18 +596,18 @@ func TestSettingsCategoriesAndFontFamily(t *testing.T) {
 	settings := ui.NewTester(a.settingsWindowView, 900, 640)
 	settings.Frame()
 	if terminalsSupported() {
-		if err := settings.Click("Terminal"); err != nil {
+		if err := settings.Click("终端"); err != nil {
 			t.Fatal(err)
 		}
 		settings.Frame()
 		if a.settings.Cat != settingsTerminal {
 			t.Fatalf("category after Terminal: %d", a.settings.Cat)
 		}
-		if got := settings.HasText("Option as Alt"); got != (runtime.GOOS == "darwin") {
+		if got := settings.HasText("Option 键当 Alt 用"); got != (runtime.GOOS == "darwin") {
 			t.Fatalf("Option as Alt visibility = %v, platform %s: %q", got, runtime.GOOS, settings.Texts())
 		}
 	}
-	if err := settings.Click("Editor"); err != nil {
+	if err := settings.Click("编辑器"); err != nil {
 		t.Fatal(err)
 	}
 	settings.Frame()
@@ -640,7 +640,7 @@ func TestFileTreeButtonSitsAtTheFarLeft(t *testing.T) {
 	if !ok {
 		t.Fatal("no File Tree button")
 	}
-	chip, ok := tt.Find("Switch server: Local")
+	chip, ok := tt.Find("切换服务器：Local")
 	if !ok {
 		chip, ok = tt.Find("切换项目：" + a.projectName())
 	}

@@ -77,7 +77,7 @@ func (u *UI) fontPicker(c *ui.Context, k *colors) {
 				ui.Text(c, title).FontSize(c.Theme().Rem(1)).FontWeight(600).TextColor(k.Text)
 				ui.Spacer(c)
 				closeBtn := ui.ButtonBase(c).Size(24, 24).Radius(radius).Center().
-					Cursor(ui.CursorPointer).Label("Close")
+					Cursor(ui.CursorPointer).Label("关闭")
 				if closeBtn.Hovered() {
 					closeBtn.Background(k.Hover)
 				}

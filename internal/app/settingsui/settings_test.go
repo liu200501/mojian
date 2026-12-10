@@ -57,7 +57,7 @@ func TestSettingsCategoryMetadataMatchesPlatform(t *testing.T) {
 	}
 
 	advanced := settingsCategory(settingsAdvanced, "windows")
-	if advanced.Detail != "Data, settings file and reset" {
+	if advanced.Detail != "数据、设置文件和重置" {
 		t.Fatalf("Windows Advanced detail: %q", advanced.Detail)
 	}
 	assertSearchWordsAbsent(t, advanced.Words, "shell", "command", "zsh", "bash", "alias")
@@ -105,13 +105,13 @@ func TestInstallUpdateActionStates(t *testing.T) {
 		{
 			name:     "installable",
 			state:    UpdateState{PendingVersion: "1.2.3"},
-			detail:   "Download and install Mojian 1.2.3.",
+			detail:   "下载并安装 Mojian 1.2.3。",
 			disabled: false,
 		},
 		{
 			name:     "ready to restart",
 			state:    UpdateState{PendingVersion: "1.2.3", Ready: true},
-			detail:   "Mojian 1.2.3 is installed and ready to restart.",
+			detail:   "Mojian 1.2.3 已安装，重启即可生效。",
 			disabled: true,
 		},
 		{
@@ -123,7 +123,7 @@ func TestInstallUpdateActionStates(t *testing.T) {
 		{
 			name:     "installing",
 			state:    UpdateState{PendingVersion: "1.2.3", Installing: true},
-			detail:   "Installing Mojian 1.2.3…",
+			detail:   "正在安装 Mojian 1.2.3…",
 			disabled: true,
 		},
 	}

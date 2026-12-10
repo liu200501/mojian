@@ -544,7 +544,7 @@ func TestLocalServerSettingsButtons(t *testing.T) {
 	if !tt.HasText("停止这个服务器？它的终端和终端里的进程都会结束。") {
 		t.Fatalf("stopping the local server has no confirmation: %q", tt.Texts())
 	}
-	if err := tt.Click("Stop"); err != nil {
+	if err := tt.Click("停止"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()

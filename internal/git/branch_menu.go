@@ -161,7 +161,7 @@ func (p *Page) branchMenuBody(c *ui.Context, k *theme.Colors, m ui.MenuParts) {
 		return
 	}
 	ui.Row(c).Padding(6, branchMenuInset, 4, branchMenuInset).AlignItems(ui.Center).Children(func() {
-		ui.Text(c, "BRANCHES").FontSize(c.Theme().Rem(10.0 / 13)).FontWeight(650).TextColor(k.TextFaint)
+		ui.Text(c, "分支").FontSize(c.Theme().Rem(10.0 / 13)).FontWeight(650).TextColor(k.TextFaint)
 	})
 	d := p.Branches
 	filtered := filterPageBranches(d.Branches, p.branchQuery)

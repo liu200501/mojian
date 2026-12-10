@@ -550,7 +550,7 @@ func (a *app) remoteBusyView(c *ui.Context, k *colors) {
 					ui.Text(c, a.remoteBusyMsg).FontSize(c.Theme().Rem(12.0 / 13)).TextColor(k.TextMuted).
 						LineHeight(1.35)
 				})
-				if ui.Button(c, "Cancel").Clicked() {
+				if ui.Button(c, "取消").Clicked() {
 					a.cancelRemoteTask()
 				}
 			})

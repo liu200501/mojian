@@ -171,8 +171,8 @@ func (a *app) titleBar(c *ui.Context, k *colors) {
 					a.later(func() { a.toggleTerminal() })
 				}
 			}
-			if iconButton(c, k, "settings", "Settings", iconBtnLg, iconGlyphLg).
-				Tooltip(a.tip("Settings", cmdSettings)).Clicked() {
+			if iconButton(c, k, "settings", "设置", iconBtnLg, iconGlyphLg).
+				Tooltip(a.tip("设置", cmdSettings)).Clicked() {
 				a.later(func() { a.openSettingsWindow() })
 			}
 		}).Label("View").Padding(0).Gap(2).Shrink(0)
