@@ -299,6 +299,13 @@ func TestNewFileDraftBlurCommitsAfterClick(t *testing.T) {
 	a := newProjectApp(t)
 	a.treeSel = "scripts"
 	tt := ui.NewTester(a.view, 1100, 700)
+	tt.Frame()
+	// A fresh tab keeps the welcome page (which lists the same files) out of
+	// the window, so "app.js" can only mean the tree row.
+	if err := tt.Click("新建标签页"); err != nil {
+		t.Fatal(err)
+	}
+	tt.Frame()
 	if err := tt.Click("新建文件"); err != nil {
 		t.Fatal(err)
 	}

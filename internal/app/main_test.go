@@ -342,7 +342,7 @@ func TestView(t *testing.T) {
 	}
 	a.openPalette()
 	tt.Frame()
-	tt.Type("Split Left")
+	tt.Type("向左拆分")
 	tt.Key(0, ui.KeyEnter)
 	tt.Frame()
 	if got := len(a.tab().panes()); got != 3 {
