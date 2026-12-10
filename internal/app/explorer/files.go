@@ -161,7 +161,7 @@ func (u *UI) NodeMenu(m *ui.Menu, rel string, dir bool) {
 			u.later(func() { u.startTreeDraft(DraftFolder, rel, "", "") })
 		}
 		m.Separator()
-		if m.Item("Paste").Chosen() {
+		if m.Item("粘贴").Chosen() {
 			u.later(func() { u.PasteInto(rel) })
 		}
 	} else {
@@ -189,14 +189,14 @@ func (u *UI) NodeMenu(m *ui.Menu, rel string, dir bool) {
 	if m.Item("重命名…").Shortcut(0, ui.KeyF2).Chosen() {
 		u.later(func() { u.StartRenameNode(rel) })
 	}
-	if m.Item("Duplicate").Chosen() {
+	if m.Item("创建副本").Chosen() {
 		u.later(func() { u.Duplicate(rel) })
 	}
 	m.Separator()
-	if m.Item("Copy").Chosen() {
+	if m.Item("复制").Chosen() {
 		u.later(func() { u.CopySelectionTo(rel, false) })
 	}
-	if m.Item("Cut").Chosen() {
+	if m.Item("剪切").Chosen() {
 		u.later(func() { u.CopySelectionTo(rel, true) })
 	}
 	m.Separator()

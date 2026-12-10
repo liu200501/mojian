@@ -949,7 +949,7 @@ func (a *app) editorContextMenu(m *ui.Menu, p *pane) {
 		a.later(func() { a.formatDocument() })
 	}
 	m.Separator()
-	m.Submenu("Selection", func(sub *ui.Menu) {
+	m.Submenu("选区", func(sub *ui.Menu) {
 		if sub.Item("添加下一个匹配").Chosen() {
 			a.later(func() { a.runEditorCommand(editor.SelectNext) })
 		}
@@ -974,11 +974,11 @@ func (a *app) editorContextMenu(m *ui.Menu, p *pane) {
 			a.later(func() { a.runEditorCommand(editor.SelectSmaller) })
 		}
 	})
-	m.Submenu("Folding", func(sub *ui.Menu) {
-		if sub.Item("Fold").Chosen() {
+	m.Submenu("折叠", func(sub *ui.Menu) {
+		if sub.Item("折叠").Chosen() {
 			a.later(func() { a.editorFold() })
 		}
-		if sub.Item("Unfold").Chosen() {
+		if sub.Item("展开").Chosen() {
 			a.later(func() { a.editorUnfold() })
 		}
 		if sub.Item("切换折叠").Chosen() {
