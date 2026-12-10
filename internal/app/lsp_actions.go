@@ -716,7 +716,7 @@ func (a *app) renameSymbolModal(c *ui.Context, k *colors) {
 				btn.Background(k.Hover)
 			}
 			btn.Children(func() {
-				ui.Text(c, "Rename").FontSize(c.Theme().Rem(11.5 / 13)).FontWeight(550).TextColor(k.Text)
+				ui.Text(c, "重命名").FontSize(c.Theme().Rem(11.5 / 13)).FontWeight(550).TextColor(k.Text)
 			})
 			if btn.Clicked() {
 				submit = true

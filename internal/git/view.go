@@ -313,7 +313,7 @@ func (p *Page) files(c *ui.Context, k *theme.Colors) {
 					if i == p.Sel {
 						col = fg
 					}
-					ui.Icon(c, icons.Icon("check")).Size(12, 12).TextColor(col).Tooltip("Staged")
+					ui.Icon(c, icons.Icon("check")).Size(12, 12).TextColor(col).Tooltip("已暂存")
 				}
 				p.statusBadge(c, k, ch.Status, i == p.Sel)
 			})
@@ -632,9 +632,9 @@ func (p *Page) diffHeader(c *ui.Context, k *theme.Colors) {
 }
 
 func (p *Page) diffSourceButton(c *ui.Context, k *theme.Colors) {
-	current, next := "Unstaged", "显示已暂存"
+	current, next := "未暂存", "显示已暂存"
 	if p.DiffStaged {
-		current, next = "Staged", "显示未暂存"
+		current, next = "已暂存", "显示未暂存"
 	}
 	b := ui.ButtonBase(c.Key("git-diff-source")).Height(22).Padding(0, 7).Radius(theme.Radius - 2).
 		Cursor(ui.CursorPointer).Label(next).Tooltip(next).Shrink(0).Transition(motion.Colors)

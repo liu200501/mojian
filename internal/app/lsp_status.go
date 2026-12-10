@@ -97,7 +97,7 @@ func (a *app) lspStatusModal(c *ui.Context, k *colors) {
 				FontWeight(600).TextColor(k.Text).Grow(1).MinWidth(0)
 			if a.settingsPath != "" {
 				cfg := ui.ButtonBase(c.Key("lsp-config-btn")).Height(24).Padding(0, 10).Radius(radius - 2).
-					Cursor(ui.CursorPointer).Label("Configure").Tooltip("打开 settings.json 可自定义 lspServers").
+					Cursor(ui.CursorPointer).Label("配置").Tooltip("打开 settings.json 可自定义 lspServers").
 					Transition(motion.Colors)
 				if cfg.Hovered() {
 					cfg.Background(k.Pressed)
@@ -105,7 +105,7 @@ func (a *app) lspStatusModal(c *ui.Context, k *colors) {
 					cfg.Background(k.Hover)
 				}
 				cfg.Children(func() {
-					ui.Text(c, "Configure").FontSize(c.Theme().Rem(11.5 / 13)).FontWeight(550).TextColor(k.Text)
+					ui.Text(c, "配置").FontSize(c.Theme().Rem(11.5 / 13)).FontWeight(550).TextColor(k.Text)
 				})
 				if cfg.Clicked() {
 					a.later(func() {
@@ -231,7 +231,7 @@ func (a *app) lspStatusModal(c *ui.Context, k *colors) {
 						copyBtn.Background(k.Hover)
 					}
 					copyBtn.Children(func() {
-						ui.Text(c, "Copy").FontSize(c.Theme().Rem(11.0 / 13)).TextColor(k.Text)
+						ui.Text(c, "复制").FontSize(c.Theme().Rem(11.0 / 13)).TextColor(k.Text)
 					})
 					if copyBtn.Clicked() {
 						joined := strings.Join(selected.logs, "\n")
