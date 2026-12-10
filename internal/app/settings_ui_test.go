@@ -156,7 +156,7 @@ func TestSettingsCloseRestoresShowTabAccelerators(t *testing.T) {
 	a.settings.Recording = cmdSave.ID
 	for i := 1; i <= 9; i++ {
 		if got := a.menuAccel(showTabAccel(i)); got != "" {
-			t.Fatalf("Show Tab %d accelerator while recording = %q, want empty", i, got)
+			t.Fatalf("显示标签页 %d accelerator while recording = %q, want empty", i, got)
 		}
 	}
 
@@ -167,7 +167,7 @@ func TestSettingsCloseRestoresShowTabAccelerators(t *testing.T) {
 	}
 	for i := 1; i <= 9; i++ {
 		if got, want := a.menuAccel(showTabAccel(i)), showTabAccel(i); got != want {
-			t.Fatalf("Show Tab %d accelerator after close = %q, want %q", i, got, want)
+			t.Fatalf("显示标签页 %d accelerator after close = %q, want %q", i, got, want)
 		}
 	}
 }
@@ -197,7 +197,7 @@ func TestShowTabShortcutPrecedesConflictingCommand(t *testing.T) {
 	tt.Key(mods, key)
 	tt.Frame()
 	if a.active != 0 {
-		t.Fatalf("the conflicting command took precedence over Show Tab 1: active=%d", a.active)
+		t.Fatalf("the conflicting command took precedence over 显示标签页 1: active=%d", a.active)
 	}
 	if !second.Dirty() {
 		t.Fatal("the conflicting Save All command ran")
@@ -222,7 +222,7 @@ func TestShowTabMenuAcceleratorsYieldToShortcutRecording(t *testing.T) {
 		t.Helper()
 		menu := a.menu()
 		for i := 1; i <= 9; i++ {
-			label := fmt.Sprintf("Show Tab %d", i)
+			label := fmt.Sprintf("显示标签页 %d", i)
 			want := showTabAccel(i)
 			if recording {
 				want = ""
@@ -441,7 +441,7 @@ func TestSettingsDuplicateHostNamesHaveUniqueControls(t *testing.T) {
 	tt := ui.NewTester(a.settingsWindowView, 900, 1000)
 	tt.Frame()
 	for _, address := range []string{"me@devbox", longAddress} {
-		for _, action := range []string{"Server", "编辑服务器", "移除服务器"} {
+		for _, action := range []string{"服务器", "编辑服务器", "移除服务器"} {
 			name := action + " Dev (" + address + ")"
 			if _, ok := tt.AccessByRole(ui.RoleButton, name); !ok {
 				t.Errorf("missing unique host control %q", name)
@@ -611,7 +611,7 @@ func TestHostSetUpButtonInstallsAndShowsStatus(t *testing.T) {
 	if !a.hostStateFor("fedora").ready {
 		t.Fatal("the host was not marked ready")
 	}
-	if !strings.Contains(a.hostSetupMsg, "uploaded") {
+	if !strings.Contains(a.hostSetupMsg, "已上传") {
 		t.Fatalf("setup message: %q", a.hostSetupMsg)
 	}
 	if !tt.HasText("服务器已上传 · /home/me/.local/share/mojian/mojian-server") {
@@ -809,7 +809,7 @@ func TestSettingsPagesHaveHeaders(t *testing.T) {
 		tt.Frame()
 		detail := category.Detail
 		if cat == settingsAdvanced && runtime.GOOS == "windows" {
-			detail = "Data, settings file and reset"
+			detail = "数据、设置文件和重置"
 		}
 		if !tt.HasText(detail) {
 			t.Fatalf("%s has no header: %q", category.Title, tt.Texts())

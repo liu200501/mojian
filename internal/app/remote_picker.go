@@ -517,12 +517,12 @@ func (a *app) finishHostSetup(host string, seq, windowSeq int, setup *remote.Set
 	a.setHostRunning(host, true)
 	state := "已在运行"
 	if setup.Uploaded {
-		state = "uploaded"
+		state = "已上传"
 	}
 	if setup.Path == "" {
 		a.hostSetupMsg = "服务器已就绪"
 	} else {
-		a.hostSetupMsg = "服务器 " + state + " · " + setup.Path
+		a.hostSetupMsg = "服务器" + state + " · " + setup.Path
 	}
 	a.invalidate()
 }

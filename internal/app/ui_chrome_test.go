@@ -139,7 +139,7 @@ func TestWelcomeOpenFileShowsAPicker(t *testing.T) {
 	if !a.quickOpen {
 		t.Fatal("Open File did not show the picker")
 	}
-	if !tt.Focused("Open a file") {
+	if !tt.Focused("打开文件") {
 		t.Fatal("the picker's field did not take focus")
 	}
 	tt.Type("tasks")

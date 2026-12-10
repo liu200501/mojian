@@ -226,7 +226,7 @@ func TestMarkdownPreviewSideScrollSyncAndTaskToggle(t *testing.T) {
 	}
 	panes := a.tab().panes()
 	if len(panes) != 2 {
-		t.Fatalf("expected 2 panes after opening preview to side, got %d", len(panes))
+		t.Fatalf("expected 2 panes after opening preview to side, got %d (note=%q root=%v)", len(panes), n.Rel, a.tab().Root != nil)
 	}
 	if panes[0].Preview || !panes[1].Preview || panes[0].Note != panes[1].Note {
 		t.Fatalf("expected source + preview panes sharing same note")

@@ -22,14 +22,14 @@ func TestSettingsStatusBarFlatRowsAligned(t *testing.T) {
 	if !tt.HasText("状态栏") {
 		t.Fatalf("missing Status bar on Editor page: %q", tt.Texts())
 	}
-	if tt.HasText("CPU usage") || tt.HasText("System status") {
+	if tt.HasText("CPU 占用") || tt.HasText("System status") {
 		t.Fatalf("terminal telemetry settings leaked into Editor page: %q", tt.Texts())
 	}
 
 	// Terminal holds flat CPU / Memory / GPU / Refresh interval rows by default.
 	a.settings.Cat = settingsTerminal
 	tt.Frame()
-	for _, want := range []string{"CPU usage", "Memory usage", "GPU usage", "Refresh interval"} {
+	for _, want := range []string{"CPU 占用", "内存占用", "GPU 占用", "刷新间隔"} {
 		if !tt.HasText(want) {
 			t.Fatalf("missing %q on Terminal page: %q", want, tt.Texts())
 		}
@@ -38,12 +38,12 @@ func TestSettingsStatusBarFlatRowsAligned(t *testing.T) {
 		t.Fatalf("removed setting System status still rendered: %q", tt.Texts())
 	}
 
-	ref, ok := tt.Find("Notify on a bell toggle")
+	ref, ok := tt.Find("响铃时通知 开关")
 	if !ok {
 		t.Fatalf("missing reference Terminal toggle: %q", tt.Texts())
 	}
 	refRight := ref.X + ref.W
-	for _, label := range []string{"CPU usage toggle", "Memory usage toggle", "GPU usage toggle"} {
+	for _, label := range []string{"CPU 占用 开关", "内存占用 开关", "GPU 占用 开关"} {
 		got, ok := tt.Find(label)
 		if !ok {
 			t.Fatalf("missing switch %q", label)
@@ -147,7 +147,7 @@ func TestStatusBarTerminalAndEditorTelemetryRender(t *testing.T) {
 	if tt.HasText("第 1 行，第 1 列") {
 		t.Fatalf("terminal pane status bar should not show Ln/Col: %q", tt.Texts())
 	}
-	for _, want := range []string{"ssh · prod", "CPU 42%", "MEM 8.0G/16.0G (50%)", "GPU 25%"} {
+	for _, want := range []string{"SSH · prod", "CPU 42%", "MEM 8.0G/16.0G (50%)", "GPU 25%"} {
 		if !tt.HasText(want) {
 			t.Fatalf("missing terminal status bar item %q: %q", want, tt.Texts())
 		}

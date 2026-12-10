@@ -33,7 +33,7 @@ func (a *app) settingsHostsPage(c *ui.Context, k *colors) {
 						Radius(radius).Background(k.Hover).AlignItems(ui.Center)
 					nameField.Children(func() {
 						name = ui.TextInputBase(c, &a.hostDraftName).Grow(1).FontSize(c.Theme().Rem(12.0 / 13)).
-							Placeholder("Name").Label("主机名称")
+							Placeholder("名称").Label("主机名称")
 					})
 					if addr.Submitted() || name.Submitted() {
 						a.addHostChecked()
@@ -205,7 +205,7 @@ func (a *app) hostSettingsRow(c *ui.Context, k *colors, host, rawName, label, de
 		row := ui.Row(c).MinHeight(48).Padding(0, 6).Gap(10).AlignItems(ui.Center)
 		row.Children(func() {
 			info := ui.ButtonBase(c).Grow(1).MinWidth(0).Gap(10).Justify(ui.Start).
-				Cursor(ui.CursorPointer).Label(hostControlLabel("Server", label, detail)).Tooltip(detail)
+				Cursor(ui.CursorPointer).Label(hostControlLabel("服务器", label, detail)).Tooltip(detail)
 			info.Children(func() {
 				ui.Icon(c, icons.Icon("server")).Size(16, 16).TextColor(k.TextMuted)
 				ui.Column(c).Grow(1).MinWidth(0).Children(func() {
@@ -536,7 +536,7 @@ func (a *app) hostEditRow(c *ui.Context, k *colors, host, label string) {
 				Radius(radius).Background(k.Hover).AlignItems(ui.Center)
 			nameField.Children(func() {
 				name := ui.TextInputBase(c, &a.hostEditName).Grow(1).FontSize(c.Theme().Rem(12.0 / 13)).
-					Placeholder("Name").Label("主机名称")
+					Placeholder("名称").Label("主机名称")
 				if name.Submitted() {
 					a.saveHostEdit(host)
 				}

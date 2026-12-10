@@ -402,7 +402,7 @@ func TestEmptyExplorerPromptIsCentered(t *testing.T) {
 	a := &app{workspace: &workspace{store: s, treeOpen: true, openDirs: map[string]bool{}}}
 	tt := ui.NewTester(a.view, 1100, 700)
 	tt.Frame()
-	header, ok := tt.Find("Explorer")
+	header, ok := tt.Find("资源管理器")
 	if !ok {
 		t.Fatalf("no Explorer header: %q", tt.Texts())
 	}

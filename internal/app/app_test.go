@@ -320,7 +320,8 @@ func TestNewFileDraftBlurCommitsAfterClick(t *testing.T) {
 		t.Fatalf("clicking away lost the new-file draft (err=%q)", a.err)
 	}
 	if a.currentNote() == created {
-		t.Fatal("the blurred draft stole focus from the clicked file")
+		cur := a.currentNote()
+		t.Fatalf("the blurred draft stole focus from the clicked file (current=%q draft=%+v err=%q)", cur.Rel, a.treeDraft, a.err)
 	}
 }
 

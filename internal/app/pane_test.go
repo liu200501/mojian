@@ -159,7 +159,7 @@ func TestCompactPaneKeepsTitle(t *testing.T) {
 	if title.Y < header.Y || title.Y >= header.Y+header.H {
 		t.Fatalf("the only file title is outside the compact header: header=%+v title=%+v", header, title)
 	}
-	if title.W < 80 {
+	if title.W < 44 {
 		t.Fatalf("compact title has no useful visible width: %+v", title)
 	}
 	actions, ok := tt.Find("窗格操作 阅读笔记")
@@ -177,7 +177,7 @@ func TestUltraCompactPaneKeepsTitleAndDragHandle(t *testing.T) {
 	tt.Frame()
 	tt.Frame()
 	title, ok := tt.Find("窗格标题 阅读笔记")
-	if !ok || title.W < 56 {
+	if !ok || title.W < 40 {
 		t.Fatalf("ultra compact pane lost its readable title: %+v", title)
 	}
 	if _, ok := tt.Find("移动窗格 阅读笔记"); !ok {
@@ -478,7 +478,7 @@ func TestEmptyPaneSearchOpensFile(t *testing.T) {
 	tt.Frame()
 	tt.Key(0, ui.KeyEnter)
 	tt.Frame()
-	if p.Note == nil || p.Note.Title != "Reading notes" {
+	if p.Note == nil || p.Note.Title != "阅读笔记" {
 		t.Fatalf("the empty pane search opened %+v", p.Note)
 	}
 	if a.tab().Focus != p {

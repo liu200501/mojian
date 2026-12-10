@@ -337,7 +337,7 @@ func TestView(t *testing.T) {
 	}
 	a.openNote(a.store.ByRelPath("Reading notes.md"))
 	tt.Frame()
-	if got := a.tab().Focus.Note; got == nil || got.Title != "Reading notes" {
+	if got := a.tab().Focus.Note; got == nil || got.Title != "阅读笔记" {
 		t.Fatal("the file did not open in the new pane")
 	}
 	a.openPalette()

@@ -175,7 +175,7 @@ func (a *app) titleBar(c *ui.Context, k *colors) {
 				Tooltip(a.tip("设置", cmdSettings)).Clicked() {
 				a.later(func() { a.openSettingsWindow() })
 			}
-		}).Label("View").Padding(0).Gap(2).Shrink(0)
+		}).Label("视图").Padding(0).Gap(2).Shrink(0)
 		if compactContext {
 			tools.MaxWidth(62)
 		}
