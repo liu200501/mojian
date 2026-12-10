@@ -217,7 +217,11 @@ end_of_line = lf
 
 func TestMarkdownPreviewSideScrollSyncAndTaskToggle(t *testing.T) {
 	a := newProjectApp(t)
-	n := a.currentNote()
+	n := a.store.ByRelPath("Welcome.md")
+	if n == nil {
+		t.Fatal("the welcome note is missing")
+	}
+	a.openNote(n)
 	n.Buffer().Set("# Tasks\n\n- [ ] First task\n- [x] Done task\n")
 	a.focusPane().Preview = false
 

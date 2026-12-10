@@ -69,7 +69,7 @@ func TestExplorerSearchFindsAndOpensAssets(t *testing.T) {
 func TestRevealRelClearsExplorerSearch(t *testing.T) {
 	registerFonts()
 	a := newProjectApp(t)
-	a.treeQuery = "tasks"
+	a.treeQuery = "安静"
 	tt := ui.NewTester(a.view, 900, 500)
 	tt.Frame()
 	if _, ok := tt.Find("app.js"); ok {
@@ -97,7 +97,7 @@ func TestRevealRelClearsExplorerSearch(t *testing.T) {
 func TestSelectRelRevealsFilteredFile(t *testing.T) {
 	registerFonts()
 	a := newProjectApp(t)
-	a.treeQuery = "tasks"
+	a.treeQuery = "安静"
 	delete(a.openDirs, "scripts")
 	tt := ui.NewTester(a.view, 900, 500)
 	tt.Frame()
